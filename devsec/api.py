@@ -1,3 +1,7 @@
+from typing import Literal
+import httpx
+from . import reruns
+from .database import RerunDecision
 import hashlib
 import hmac
 import json
@@ -191,12 +195,21 @@ def create_app(config=None):
                               .order_by(CIIncident.updated.desc()).limit(50))
             items = []
             for row, category in rows:
+                decision = db.get(RerunDecision, (row.run_id, row.attempt))
                 category = category or ("test" if row.test else "unknown")
                 cause, correction = DESCRIPTIONS[category]
                 items.append({**{c.name: getattr(row, c.name) for c in CIIncident.__table__.columns},
+                              "decision": reruns.as_dict(decision) if decision else None,
                               "category": category, "cause": cause, "correction": correction,
                               "url": f"https://github.com/{row.repo}/actions/runs/{row.run_id}/attempts/{row.attempt}"})
             return {"items": items}
+
+    @app.post("/ci/incidents/{run_id}/{attempt}/rerun/{decision}", dependencies=[Depends(viewer)])
+    def rerun_decision(run_id: int, attempt: int, decision: Literal["approve", "refuse"], request: Request):
+        check_origin(request)
+        # The local login authenticates only the configured administrator.
+        with httpx.Client(timeout=15, trust_env=False) as client:
+            return reruns.decide(sessions, run_id, attempt, config["admin_username"], decision == "approve", client)
 
     def incident_json(row):
         return {column.name: getattr(row, column.name) for column in Incident.__table__.columns}

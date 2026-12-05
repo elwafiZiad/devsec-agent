@@ -1,0 +1,98 @@
+name: devsec-stack
+x-app: &app
+  image: devsec-stack-app
+  pull_policy: never
+  volumes: [state:/app/.local]
+  environment: &base-env
+    DEVSEC_STACK: "1"
+    DEVSEC_API_URL: http://127.0.0.1:8020
+    DEVSEC_DEMO_URL: http://127.0.0.1:8021
+  healthcheck:
+    disable: true
+  restart: unless-stopped
+  depends_on:
+    api: {condition: service_healthy}
+
+services:
+  init:
+    <<: *app
+    restart: "no"
+    depends_on: []
+    command: [python, -m, devsec.stack_setup]
+    volumes: [state:/app/.local, db_bootstrap:/app/db-bootstrap]
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: devsec
+      POSTGRES_USER: devsec
+      POSTGRES_PASSWORD_FILE: /bootstrap/password
+    volumes: [db_data:/var/lib/postgresql/data, db_bootstrap:/bootstrap:ro]
+    depends_on:
+      init: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U devsec -d devsec"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+  api:
+    <<: *app
+    build: .
+    command: [python, -m, uvicorn, "devsec.api:create_app", --factory, --host, 0.0.0.0, --port, "8010"]
+    environment:
+      <<: *base-env
+      DEVSEC_OLLAMA_URL: http://ollama:11434
+      DEVSEC_RERUN_TOKEN: ${DEVSEC_RERUN_TOKEN:-}
+    depends_on:
+      db: {condition: service_healthy}
+    ports: ["127.0.0.1:8020:8010"]
+    healthcheck:
+      disable: false
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8010/health',timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+  demo:
+    <<: *app
+    ports: ["127.0.0.1:8021:8011"]
+    command: [python, -m, uvicorn, "devsec.demo:create_demo", --factory, --host, 0.0.0.0, --port, "8011", --no-proxy-headers, --no-access-log]
+  collector:
+    <<: *app
+    environment:
+      <<: *base-env
+      DEVSEC_COLLECTOR_API: http://api:8010
+    command: [python, -m, devsec.collector]
+  rules:
+    <<: *app
+    command: [python, -m, devsec.rules]
+  anomalies:
+    <<: *app
+    command: [python, -m, devsec.anomalies]
+  ci:
+    <<: *app
+    environment:
+      <<: *base-env
+      DEVSEC_GITHUB_TOKEN: ${DEVSEC_GITHUB_TOKEN:-}
+    command: [python, -m, devsec.ci]
+  ollama:
+    image: ollama/ollama:0.13.5
+    volumes: [models:/root/.ollama]
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD, ollama, list]
+      interval: 5s
+      retries: 40
+  model-init:
+    image: ollama/ollama:0.13.5
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    command: [pull, qwen3-vl:2b]
+    depends_on:
+      ollama: {condition: service_healthy}
+    restart: on-failure:3
+
+volumes:
+  state:
+  db_bootstrap:
+  db_data:
+  models:

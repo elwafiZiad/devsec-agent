@@ -63,6 +63,17 @@ class CIIncident(Base):
     updated = Column(String(40), nullable=False)
 
 
+class RerunDecision(Base):
+    __tablename__ = "rerun_decisions"
+    run_id = Column(BigInteger, primary_key=True)
+    attempt = Column(Integer, primary_key=True)
+    operator = Column(Text, nullable=False)
+    decided = Column(String(40), nullable=False)
+    state = Column(String(32), nullable=False)
+    message = Column(Text, nullable=False)
+    conclusion = Column(String(32))
+
+
 class CIDiagnosis(Base):
     __tablename__ = "ci_diagnoses"
     run_id = Column(BigInteger, primary_key=True)

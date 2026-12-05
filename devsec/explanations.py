@@ -63,7 +63,7 @@ def generate(facts, advice):
         prompt = "<|im_start|>user\n" + prompt + "<|im_end|>\n<|im_start|>assistant\n<think>\n</think>\n"
     try:
         with httpx.Client(trust_env=False, timeout=httpx.Timeout(120, connect=2)) as client:
-            response = client.post("http://127.0.0.1:11434/api/generate",
+            response = client.post(os.getenv("DEVSEC_OLLAMA_URL", "http://127.0.0.1:11434") + "/api/generate",
                                    json={"model": model, "prompt": prompt, "format": schema,
                                          "stream": False, "raw": raw, "think": False,
                                          "options": {"temperature": 0, "num_ctx": 3072, "num_predict": 420}})

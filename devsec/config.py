@@ -17,6 +17,11 @@ def settings():
     if not path.exists():
         raise RuntimeError("Configuration absente : python -m devsec.setup")
     config = json.loads(path.read_text(encoding="utf-8"))
+    if os.environ.get("DEVSEC_STACK") == "1":
+        from sqlalchemy.engine import make_url
+        config["database_url"] = make_url(config["postgres_url"]).set(host="db", port=5432).render_as_string(hide_password=False)
+    for field in ("api_url", "demo_url"):
+        config[field] = os.environ.get("DEVSEC_" + field.upper(), config[field])
     config["database_url"] = os.environ.get("DATABASE_URL", config["database_url"])
     return config
 

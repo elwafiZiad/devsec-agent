@@ -1,5 +1,49 @@
 # DevSec Lab — collecte et règle R1
 
+## Lancer la plateforme complète depuis un clone neuf
+
+Prérequis : Docker avec Compose, ports 8020 et 8021 libres et accès réseau pour
+les images et le premier téléchargement du modèle Ollama.
+
+```sh
+docker compose -f compose.stack.yaml up -d --build
+```
+
+Ouvrir http://127.0.0.1:8020 pour DevSec et http://127.0.0.1:8021 pour
+l’application observée. Pour consulter les identifiants de cette installation
+dans un terminal personnel :
+
+```sh
+docker compose -f compose.stack.yaml exec api cat /app/.local/ACCESS_LOCAL.md
+```
+
+Les services utilisent des volumes propres à cette installation. La commande
+`docker compose -f compose.stack.yaml ps -a` affiche l’état des composants.
+L’initialisation des secrets et le téléchargement du modèle sont des tâches
+qui se terminent. Le LLM devient disponible après le téléchargement.
+Pour arrêter l’environnement en conservant les données, utiliser
+`docker compose -f compose.stack.yaml down`. Le lancement historique du
+Bureau reste disponible sur 8010/8011.
+
+### Décider d’une relance GitHub
+
+Dans « CI et déploiements », sélectionner une tentative, puis autoriser ou
+refuser la relance. L’administrateur authentifié confirme le dépôt, la branche
+et la version. Le serveur vérifie que le workflow, le dépôt source, la version
+et la tentative correspondent encore à l’échec courant avant de demander à
+GitHub de relancer ses jobs en échec. Une décision par tentative est conservée
+avec l’opérateur, la date, la réponse GitHub et le résultat ultérieur. Un délai
+réseau ambigu ne déclenche pas de deuxième envoi.
+
+Pour Compose, fournir au service API `DEVSEC_RERUN_TOKEN` (jeton limité au dépôt
+avec Actions en écriture) avant le démarrage pour activer les approbations.
+Le worker utilise séparément `DEVSEC_GITHUB_TOKEN` (lecture Actions et Deployments)
+si nécessaire. Le refus fonctionne sans jeton. Le lancement natif peut utiliser
+le gestionnaire d’identifiants Git local pour le dépôt. Ne pas commiter les jetons.
+
+Les mesures de détection sur les scénarios HTTP étiquetés et les conditions
+de reproduction sont dans [le rapport d’évaluation](evaluation/RESULTATS.md).
+
 Application de test → fichier JSONL → collecteur persistant → API FastAPI → base SQL → tableau de bord.
 
 Le prototype collecte les événements, applique R1 à R4 et C1, suit les incidents CI et les déploiements, et explique les incidents à la demande via un LLM local.

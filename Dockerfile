@@ -1,7 +1,7 @@
 FROM python:3.10-slim
 WORKDIR /app
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt && useradd --create-home app && chown app:app /app
+RUN pip install --no-cache-dir -r requirements.txt && useradd --create-home app && mkdir -p /app/.local /app/db-bootstrap && chown app:app /app /app/.local /app/db-bootstrap
 COPY devsec devsec
 USER app
 EXPOSE 8011

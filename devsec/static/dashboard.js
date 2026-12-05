@@ -109,6 +109,31 @@ function renderCI(items) {
    const advice = document.createElement('p');
    advice.textContent = 'Action proposée · ' + item.correction;
    article.append(title, meta, proof, advice, link, explainButton('/ci/incidents/'+item.run_id+'/'+item.attempt, 'CI #'+item.run_id+' · tentative '+item.attempt));
+   const action = document.createElement('div');
+   if (item.decision) {
+     const d = item.decision;
+     action.textContent = [d.operator, fmt(d.decided), d.message, d.conclusion && 'Résultat GitHub · '+d.conclusion].filter(Boolean).join(' · ');
+   } else {
+     for (const [choice,label] of [['approve','Autoriser la relance'],['refuse','Refuser']]) {
+       const button = document.createElement('button');
+       button.className = 'subtle';
+       button.textContent = label;
+       button.onclick = async () => {
+         const target = item.repo+' · '+item.branch+' · '+item.sha.slice(0,8)+' · tentative '+item.attempt;
+         if (!window.confirm(label+' pour '+target+' ?')) return;
+         button.disabled = true;
+         try {
+           const response = await fetch('/ci/incidents/'+item.run_id+'/'+item.attempt+'/rerun/'+choice, {method:'POST'});
+           const result = await response.json();
+           if (!response.ok) throw Error(result.detail || 'Action indisponible');
+           action.textContent = result.message;
+           refresh();
+         } catch (err) { window.alert(err.message); button.disabled = false; }
+       };
+       action.append(button,' ');
+     }
+   }
+   article.appendChild(action);
    list.appendChild(article);
  }
 }

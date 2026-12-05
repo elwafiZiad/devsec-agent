@@ -25,7 +25,7 @@ class Collector:
             CREATE TABLE IF NOT EXISTS pending (id INTEGER PRIMARY KEY, event_id TEXT NOT NULL, payload TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS quarantine (id INTEGER PRIMARY KEY, reason TEXT NOT NULL, created_at TEXT DEFAULT CURRENT_TIMESTAMP);
         """)
-        self.client = client or httpx.Client(base_url=config["api_url"], timeout=10)
+        self.client = client or httpx.Client(base_url=os.getenv("DEVSEC_COLLECTOR_API", config["api_url"]), timeout=10)
         self.headers = {"Authorization": "Bearer " + config["collector_token"]}
 
     def counts(self):

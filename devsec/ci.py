@@ -1,6 +1,7 @@
 """Import failed GitHub Actions attempts for this repository, using read-only requests."""
 import logging
 import os
+import shutil
 import subprocess
 import time
 
@@ -15,17 +16,20 @@ REPO = "elwafiZiad/devsec-agent"
 API = f"https://api.github.com/repos/{REPO}"
 
 
+def repository_git_token():
+    if not shutil.which("git") or not (ROOT / ".git").exists():
+        return None
+    result = subprocess.run(
+        ["git", "credential", "fill"], cwd=ROOT, capture_output=True, text=True,
+        input=f"protocol=https\nhost=github.com\npath={REPO}.git\n\n", timeout=10,
+        env={**os.environ, "GIT_TERMINAL_PROMPT": "0", "GCM_INTERACTIVE": "Never"},
+    )
+    fields = dict(line.split("=", 1) for line in result.stdout.splitlines() if "=" in line)
+    return fields.get("password")
+
+
 def credentials():
-    token = os.environ.get("DEVSEC_GITHUB_TOKEN")
-    if not token:
-        # Reuse the local Git login for this repository without opening prompts.
-        result = subprocess.run(
-            ["git", "credential", "fill"], cwd=ROOT, capture_output=True, text=True,
-            input=f"protocol=https\nhost=github.com\npath={REPO}.git\n\n", timeout=10,
-            env={**os.environ, "GIT_TERMINAL_PROMPT": "0", "GCM_INTERACTIVE": "Never"},
-        )
-        fields = dict(line.split("=", 1) for line in result.stdout.splitlines() if "=" in line)
-        token = fields.get("password")
+    token = os.environ.get("DEVSEC_GITHUB_TOKEN") or repository_git_token()
     return {"Authorization": f"Bearer {token}"} if token else {}
 
 
@@ -98,12 +102,13 @@ def synchronize(client, sessions, headers):
 
 def main():
     from .deployments import synchronize_deployments
+    from .reruns import synchronize_reruns
 
     engine, sessions = database(settings()["database_url"])
     try:
         with httpx.Client(timeout=25) as client:
             while True:
-                for sync in (synchronize, synchronize_deployments):
+                for sync in (synchronize, synchronize_deployments, synchronize_reruns):
                     try:
                         sync(client, sessions, credentials())
                     except httpx.HTTPStatusError as exc:

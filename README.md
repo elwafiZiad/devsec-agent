@@ -20,7 +20,8 @@ docker compose -f compose.stack.yaml exec api cat /app/.local/ACCESS_LOCAL.md
 Les services utilisent des volumes propres à cette installation. La commande
 `docker compose -f compose.stack.yaml ps -a` affiche l’état des composants.
 L’initialisation des secrets et le téléchargement du modèle sont des tâches
-qui se terminent. Le LLM devient disponible après le téléchargement.
+qui se terminent. Le LLM devient disponible après le téléchargement. Sur CPU, le premier chargement
+peut prendre plusieurs minutes ; l’API Compose attend jusqu’à 300 secondes.
 Pour arrêter l’environnement en conservant les données, utiliser
 `docker compose -f compose.stack.yaml down`. Le lancement historique du
 Bureau reste disponible sur 8010/8011.

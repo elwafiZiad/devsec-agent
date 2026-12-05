@@ -1,5 +1,5 @@
 from datetime import datetime, timezone
-from sqlalchemy import BigInteger, create_engine, Column, String, Integer, Text, UniqueConstraint, ForeignKey, event
+from sqlalchemy import Float, BigInteger, create_engine, Column, String, Integer, Text, UniqueConstraint, ForeignKey, ForeignKeyConstraint, event
 from sqlalchemy.orm import declarative_base, sessionmaker
 
 Base = declarative_base()
@@ -23,6 +23,32 @@ class Event(Base):
     __table_args__ = (UniqueConstraint("source", "external_id", name="uq_source_event"),)
 
 
+class TrafficWindow(Base):
+    __tablename__ = "traffic_windows"
+    id = Column(Integer, primary_key=True)
+    minute = Column(String(40), nullable=False, index=True)
+    service = Column(String(64), nullable=False)
+    environment = Column(String(32), nullable=False)
+    source_ip = Column(String(64), nullable=False)
+    requests = Column(Integer, nullable=False)
+    routes = Column(Integer, nullable=False)
+    errors = Column(Integer, nullable=False)
+    model_run = Column(String(32), nullable=False)
+    score = Column(Float, nullable=False)
+    evidence = Column(Text, nullable=False)
+    __table_args__ = (UniqueConstraint("minute", "service", "environment", "source_ip"),)
+
+
+class Deployment(Base):
+    __tablename__ = "deployments"
+    id = Column(BigInteger, primary_key=True)
+    sha = Column(String(64), nullable=False)
+    environment = Column(Text, nullable=False)
+    state = Column(String(24), nullable=False)
+    updated = Column(String(40), nullable=False)
+    status_id = Column(BigInteger, nullable=False)
+
+
 class CIIncident(Base):
     __tablename__ = "ci_incidents"
     run_id = Column(BigInteger, primary_key=True)
@@ -35,6 +61,16 @@ class CIIncident(Base):
     test = Column(Text, nullable=False)
     evidence = Column(Text, nullable=False)
     updated = Column(String(40), nullable=False)
+
+
+class CIDiagnosis(Base):
+    __tablename__ = "ci_diagnoses"
+    run_id = Column(BigInteger, primary_key=True)
+    attempt = Column(Integer, primary_key=True)
+    category = Column(String(32), nullable=False)
+    checked_at = Column(BigInteger, nullable=False)
+    __table_args__ = (ForeignKeyConstraint(["run_id", "attempt"],
+                                           ["ci_incidents.run_id", "ci_incidents.attempt"]),)
 
 
 class LoginSession(Base):

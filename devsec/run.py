@@ -36,10 +36,11 @@ def main():
         [sys.executable, "-m", "devsec.collector"],
         [sys.executable, "-m", "devsec.rules"],
         [sys.executable, "-m", "devsec.ci"],
+        [sys.executable, "-m", "devsec.anomalies"],
     ]
     children, streams = [], []
     try:
-        for name, command in zip(["api", "demo", "collector", "rules", "ci"], commands):
+        for name, command in zip(["api", "demo", "collector", "rules", "ci", "anomalies"], commands):
             stream = (LOCAL / f"{name}.log").open("a", encoding="utf-8")
             streams.append(stream)
             children.append(subprocess.Popen(command, cwd=ROOT, env=env, stdout=stream, stderr=stream))

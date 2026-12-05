@@ -20,3 +20,29 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Tester le prototype
         run: python -m pytest -q
+
+  deploy:
+    name: deploy-test
+    needs: tests
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: devsec-test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construire la version testée
+        run: docker build --label "org.opencontainers.image.revision=$GITHUB_SHA" -t "devsec-demo:$GITHUB_SHA" .
+      - name: Déployer sur le runner de test
+        run: docker run -d --name devsec-stage "devsec-demo:$GITHUB_SHA"
+      - name: Vérifier la santé de l’application
+        run: |
+          for i in {1..20}; do
+            state=$(docker inspect --format '{{.State.Health.Status}}' devsec-stage)
+            case "$state" in
+              healthy) exit 0 ;;
+              unhealthy) break ;;
+            esac
+            sleep 2
+          done
+          echo "La sonde HTTP /health ne confirme pas la disponibilité de la version."
+          exit 1

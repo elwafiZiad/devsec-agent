@@ -5,9 +5,10 @@ import hmac
 import json
 import os
 from pathlib import Path
+import secrets
 import threading
 import uuid
-from fastapi import FastAPI, Request, HTTPException
+from fastapi import FastAPI, Request, Response, HTTPException
 from starlette.concurrency import run_in_threadpool
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
@@ -15,6 +16,7 @@ from pydantic import BaseModel, Field
 from .schedules import Schedules, account_id
 from .config import settings
 from .database import utcnow
+from .schemas import DEMO_SESSION_LIFETIME, SESSION_PATH
 
 
 class Credentials(BaseModel):
@@ -27,6 +29,8 @@ def create_demo(config=None):
     app = FastAPI(title="Application de laboratoire", docs_url=None, redoc_url=None)
     schedules = Schedules(config)
     lock = threading.Lock()
+    session_lock = threading.Lock()
+    demo_sessions = {}
     templates = Jinja2Templates(directory=str(Path(__file__).parent / "templates"))
     app.mount("/static", StaticFiles(directory=str(Path(__file__).parent / "static")), name="static")
 
@@ -55,6 +59,7 @@ def create_demo(config=None):
                 "event_time": started, "service": "demo-app", "environment": "lab",
                 "source_ip": request.client.host, "method": request.method,
                 "path": path, "status_code": status, "synthetic": True,
+                **getattr(request.state, "access_context", {}),
             })
 
     @app.get("/")
@@ -66,21 +71,41 @@ def create_demo(config=None):
         return {"status": "ok", "component": "demo-app"}
 
     @app.post("/auth/login")
-    def login(data: Credentials, request: Request):
+    def login(data: Credentials, request: Request, response: Response):
         if request.headers.get("origin") != config["demo_url"]:
             raise HTTPException(403, "Origine non autorisée")
         success = hmac.compare_digest(data.username.encode(), b"etudiant") and hmac.compare_digest(data.password.encode(), b"demo-lab")
-        return log_auth(request, data.username, success, utcnow())
+        now = datetime.now(timezone.utc)
+        actor = None
+        if success:
+            token = secrets.token_urlsafe(32)
+            actor = {"session_id": "sid-" + uuid.uuid4().hex, "user_id": account_id(config, data.username)}
+            with session_lock:
+                for key in [k for k, (_, expiry) in demo_sessions.items() if expiry <= now]:
+                    del demo_sessions[key]
+                demo_sessions[token] = (actor, now + DEMO_SESSION_LIFETIME)
+            response.set_cookie("devsec_demo", token, path=SESSION_PATH, httponly=True, samesite="strict",
+                                secure=config["demo_url"].startswith("https"), max_age=int(DEMO_SESSION_LIFETIME.total_seconds()))
+        return log_auth(request, data.username, success, now.isoformat(), actor["session_id"] if actor else None)
 
-    def log_auth(request, username, success, event_time):
+    @app.get(SESSION_PATH)
+    def read_admin_status(request: Request):
+        with session_lock:
+            session = demo_sessions.get(request.cookies.get("devsec_demo"))
+        if session is None or datetime.now(timezone.utc) >= session[1]:
+            raise HTTPException(403, "Connexion de test requise")
+        request.state.access_context = {"actor": session[0]}
+        return {"service": "demo-app", "statut": "opérationnel", "accès": "consultation"}
+
+
+    def log_auth(request, username, success, event_time, session_id=None):
         event_id = str(uuid.uuid4())
         event = {"schema_version": "1.0", "event_id": event_id, "source": "demo-auth", "event_type": "auth.success" if success else "auth.failure",
                  "event_time": event_time, "service": "demo-app", "environment": "lab", "source_ip": request.client.host,
                  "user_id": account_id(config, username),
-                 "session_id": None, "request_id": request.state.request_id, "outcome": "success" if success else "failure", "synthetic": True,
+                 "session_id": session_id, "request_id": request.state.request_id, "outcome": "success" if success else "failure", "synthetic": True,
                  "raw_redacted": "authentication succeeded" if success else "authentication failed"}
         write_event(event)
-        # This is a deliberate login simulator, not a session for protected resources.
         return {"success": success, "event_id": event_id, "message": "Connexion de test acceptée." if success else "Connexion de test refusée."}
 
     @app.post("/simulation/horaire")

@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator, TypeAdapter, model_validator
 import ipaddress
@@ -28,16 +28,29 @@ class BaseEvent(BaseModel):
         return str(ipaddress.ip_address(value))
 
 
+DEMO_SESSION_LIFETIME = timedelta(hours=16)
+SESSION_PATH = "/administration/statut"
+SessionId = Annotated[str, Field(pattern=r"^sid-[0-9a-f]{32}$")]
+
+
+class SessionActor(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    session_id: SessionId
+    user_id: str = Field(pattern=r"^usr-[0-9a-f]{24}$")
+
+
 class AuthEvent(BaseEvent):
     source: Literal["demo-auth"]
     event_type: Literal["auth.failure", "auth.success"]
     user_id: str = Field(pattern=r"^usr-[0-9a-f]{24}$")
-    session_id: None = None
+    session_id: SessionId | None = None
     outcome: Literal["failure", "success"]
     raw_redacted: Literal["authentication failed", "authentication succeeded"]
 
     @model_validator(mode="after")
     def consistent_result(self):
+        if self.outcome == "failure" and self.session_id is not None:
+            raise ValueError("Session sur un échec de connexion")
         expected = "authentication failed" if self.outcome == "failure" else "authentication succeeded"
         if self.event_type != "auth." + self.outcome or self.raw_redacted != expected:
             raise ValueError("Résultat incohérent")
@@ -45,6 +58,7 @@ class AuthEvent(BaseEvent):
 
 
 class AccessEvent(BaseEvent):
+    actor: SessionActor | None = None
     source: Literal["demo-http"]
     event_type: Literal["http.access"]
     method: str = Field(pattern=r"^[A-Za-z0-9!#$%&'*+.^_`|~-]+$")

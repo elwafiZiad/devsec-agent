@@ -1,7 +1,6 @@
 """Import failed GitHub Actions attempts for this repository, using read-only requests."""
 import logging
 import os
-import re
 import subprocess
 import time
 
@@ -9,12 +8,11 @@ import httpx
 from sqlalchemy.exc import IntegrityError
 
 from .config import ROOT, settings
-from .database import CIIncident, database
+from .ci_diagnosis import classify
+from .database import CIDiagnosis, CIIncident, database
 
 REPO = "elwafiZiad/devsec-agent"
 API = f"https://api.github.com/repos/{REPO}"
-TEST_FAILURE = re.compile(r"\b(FAILED|ERROR) (tests/[\w./-]+\.py::[\w:.-]+)")
-ANSI = re.compile(r"\x1b\[[0-9;]*m")
 
 
 def credentials():
@@ -31,23 +29,21 @@ def credentials():
     return {"Authorization": f"Bearer {token}"} if token else {}
 
 
-def extract_evidence(log):
-    # Retain only the pytest result and numeric assertion, never the full raw log.
-    for n, line in enumerate(ANSI.sub("", log).splitlines(), start=1):
-        match = TEST_FAILURE.search(line)
-        if match:
-            excerpt = f"Ligne {n} · {match[0]}"
-            assertion = re.search(r"\bassert (-?\d+) == (-?\d+)(?:\s|$)", line[match.end():])
-            if assertion:
-                excerpt += f" · {assertion[0].strip()}"
-            return match[2], excerpt
-    return "", ""
-
-
 def get_json(client, path, headers, **params):
     response = client.get(API + path, headers=headers, params=params)
     response.raise_for_status()
     return response.json()
+
+
+def first_failed_job(client, run_id, attempt, headers):
+    path = f"/actions/runs/{run_id}/attempts/{attempt}/jobs"
+    page = 1
+    while True:
+        jobs = get_json(client, path, headers, per_page=100, page=page)["jobs"]
+        failed = next((job for job in jobs if job["conclusion"] == "failure" and job["name"] != "deploy-test"), None)
+        if failed or len(jobs) < 100:
+            return failed
+        page += 1
 
 
 def synchronize(client, sessions, headers):
@@ -55,46 +51,65 @@ def synchronize(client, sessions, headers):
     for run in runs["workflow_runs"]:
         run_id, attempt = int(run["id"]), int(run["run_attempt"])
         with sessions() as db:
-            if db.get(CIIncident, (run_id, attempt)):
+            previous = db.get(CIDiagnosis, (run_id, attempt))
+            if previous and (previous.category != "unavailable" or time.time() - previous.checked_at < 3600):
                 continue
-        jobs = get_json(client, f"/actions/runs/{run_id}/attempts/{attempt}/jobs", headers)
-        job = next((job for job in jobs["jobs"] if job["conclusion"] == "failure"), None)
+        job = first_failed_job(client, run_id, attempt, headers)
         if not job:
             continue
-        step = next((s["name"] for s in job["steps"] if s["conclusion"] == "failure"), job["name"])
+        step = next((s for s in job["steps"] if s["conclusion"] == "failure"), {"name": job["name"]})
         response = client.get(API + f"/actions/jobs/{int(job['id'])}/logs", headers=headers)
         if response.is_redirect:
             # Signed download URL. No GitHub credentials go to the storage host.
             response = client.get(response.headers["location"], follow_redirects=True)
-        if response.status_code in (404, 410):
-            test, proof = "", "Journal indisponible sur GitHub."
+        if response.status_code in (403, 404, 410):
+            category, test, proof = "unavailable", "", "Journal indisponible sur GitHub."
         else:
             response.raise_for_status()
-            test, proof = extract_evidence(response.text)
-        incident = CIIncident(run_id=run_id, attempt=attempt, repo=REPO, branch=run["head_branch"] or "",
-                              sha=run["head_sha"], job=job["name"], step=step, test=test,
-                              evidence=proof or f"Étape en échec : {step}", updated=run["updated_at"])
+            category, test, proof = classify(response.text, step)
+        key = (run_id, attempt)
         with sessions.begin() as db:
             try:
                 with db.begin_nested():
-                    db.add(incident)
+                    incident = db.get(CIIncident, key, with_for_update=True)
+                    diagnosis = db.get(CIDiagnosis, key)
+                    if diagnosis and diagnosis.category != "unavailable":
+                        continue
+                    if incident is None:
+                        incident = CIIncident(run_id=run_id, attempt=attempt, repo=REPO, branch=run["head_branch"] or "",
+                                              sha=run["head_sha"], updated=run["updated_at"])
+                        db.add(incident)
+                    if category in ("unavailable", "unknown") and incident.test:
+                        # A previous importer retained a pytest result before the log expired.
+                        category = "test"
+                    else:
+                        incident.job, incident.step = job["name"], step["name"]
+                        incident.test, incident.evidence = test, proof
+                    db.flush()
+                    if diagnosis is None:
+                        diagnosis = CIDiagnosis(run_id=run_id, attempt=attempt)
+                        db.add(diagnosis)
+                    diagnosis.category, diagnosis.checked_at = category, int(time.time())
                     db.flush()
             except IntegrityError:
-                if db.get(CIIncident, (run_id, attempt)) is None:
+                if db.get(CIDiagnosis, key) is None:
                     raise
 
 
 def main():
+    from .deployments import synchronize_deployments
+
     engine, sessions = database(settings()["database_url"])
     try:
         with httpx.Client(timeout=25) as client:
             while True:
-                try:
-                    synchronize(client, sessions, credentials())
-                except httpx.HTTPStatusError as exc:
-                    logging.warning("Import CI indisponible (HTTP %s)", exc.response.status_code)
-                except Exception as exc:
-                    logging.warning("Import CI interrompu (%s)", type(exc).__name__)
+                for sync in (synchronize, synchronize_deployments):
+                    try:
+                        sync(client, sessions, credentials())
+                    except httpx.HTTPStatusError as exc:
+                        logging.warning("%s indisponible (HTTP %s)", sync.__name__, exc.response.status_code)
+                    except Exception as exc:
+                        logging.warning("%s interrompu (%s)", sync.__name__, type(exc).__name__)
                 time.sleep(60)
     finally:
         engine.dispose()

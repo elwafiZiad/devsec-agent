@@ -9,6 +9,7 @@ import json
 import logging
 import time
 from sqlalchemy import select, delete
+from .schemas import DEMO_SESSION_LIFETIME, SESSION_PATH
 from .config import settings
 from .database import database, Event, Incident, IncidentEvidence, utcnow
 
@@ -166,6 +167,50 @@ def missed_schedules(events, schedules):
     return results
 
 
+def session_incidents(events):
+    """Replay authentication and protected reads in event order, one incident per login."""
+    failures = defaultdict(deque)
+    logins = {}
+    incidents = {}
+    for row in events:
+        data = json.loads(row.payload)
+        stamp = datetime.fromisoformat(row.event_time)
+        scope = (row.service, data["environment"])
+        if row.event_type == "http.access":
+            actor = data.get("actor")
+            if (not actor or data["method"] != "GET" or data["path"] != SESSION_PATH
+                    or data["status_code"] != 200):
+                continue
+            session = (*scope, actor["user_id"], actor["session_id"])
+            login = logins.get(session)
+            if login is None:
+                continue
+            opened, key, evidence = login
+            if opened < stamp < opened + DEMO_SESSION_LIFETIME:
+                if session not in incidents:
+                    incidents[session] = {"identity": session, "key": key, "peak": 0,
+                                          "evidence": evidence.copy()}
+                incident = incidents[session]
+                incident["evidence"][row.id] = stamp
+                incident["peak"] += 1
+            continue
+
+        key = (*scope, data["user_id"], data["source_ip"])
+        recent = failures[key]
+        while recent and stamp - recent[0][1] > WINDOW:
+            recent.popleft()
+        if row.event_type == "auth.failure":
+            recent.append((row.id, stamp))
+            continue
+        prior = {i: t for i, t in recent if t < stamp}
+        recent.clear()
+        if len(prior) >= 5 and data.get("session_id"):
+            prior[row.id] = stamp
+            session = (*scope, data["user_id"], data["session_id"])
+            logins[session] = (stamp, key, prior)
+    return list(incidents.values())
+
+
 def evaluate(sessions, maintenance=(), schedules=None):
     # One worker only in this increment. The transaction reconciles late arrivals
     # and batch reordering; raw events are immutable and never deleted here.
@@ -190,6 +235,10 @@ def evaluate(sessions, maintenance=(), schedules=None):
         tasks = select(Event).where(Event.event_type.in_(("audit.task_granted", "audit.task_action", "audit.role_change")))
         candidates.extend(task_violations(db.scalars(tasks.order_by(Event.event_time, Event.id))))
         reconcile(db, "R3", candidates, links)
+        total += len(candidates)
+        correlated = select(Event).where(Event.event_type.in_(("auth.failure", "auth.success", "http.access")))
+        candidates = session_incidents(db.scalars(correlated.order_by(Event.event_time, Event.id)))
+        reconcile(db, "C1", candidates, links)
         total += len(candidates)
         if schedules is not None:
             successes = db.scalars(select(Event).where(Event.event_type == "auth.success"))

@@ -2,7 +2,7 @@
 
 Application de test → fichier JSONL → collecteur persistant → API FastAPI → base SQL → tableau de bord.
 
-Ce prototype collecte les événements et détecte les échecs répétés via R1. Le ML, la corrélation multi-scénarios, le LLM, GitHub et les actions restent à réaliser.
+Le prototype collecte les événements, applique R1 à R4 et C1, suit les incidents CI et les déploiements, et explique les incidents à la demande via un LLM local.
 
 ## Démarrer sous Windows
 
@@ -31,7 +31,7 @@ PostgreSQL est la cible du projet ; SQLite est un mode de développement et de t
 4. Tester `etudiant` / `demo-lab` : un événement `auth.success` est écrit.
 5. Attendre environ 2 à 5 secondes : consulter les événements, filtrer par résultat et cliquer sur « Voir le log ».
 
-L’application observée simule une authentification. Elle ne fournit pas encore de session et de routes applicatives protégées. Ses comptes sont fictifs. Le tableau de bord, lui, possède une vraie session locale de consultation (expiration 8 h, cookie HttpOnly, contrôle d’origine, limitation des tentatives).
+L’application observée simule une authentification. Une connexion réussie permet de consulter la route de test protégée /administration/statut. Ses comptes sont fictifs. Le tableau de bord, lui, possède une vraie session locale de consultation (expiration 8 h, cookie HttpOnly, contrôle d’origine, limitation des tentatives).
 
 ## Commandes de développement
 
@@ -135,8 +135,11 @@ Les anciens événements de rôle et de maintenance gardent leur interprétation
 Le service devsec.ci consulte le workflow tests.yml de elwafiZiad/devsec-agent
 toutes les 60 secondes. Il consulte les 30 échecs les plus récents et importe
 une fiche par exécution et tentative. La fiche présente le premier job en échec,
-son étape et le premier test identifié dans le résumé pytest. Le lien GitHub
-permet de consulter le journal complet. Un échec hors pytest affiche l’étape.
+son étape, une preuve extraite du journal et une correction proposée. Les règles
+reconnaissent un test pytest en échec, une dépendance introuvable ou une variable
+d’environnement manquante. Une preuve insuffisante affiche « Cause indéterminée ».
+Le lien ouvre la tentative sur GitHub. Un journal indisponible est revérifié après
+une heure tant que la tentative figure parmi les 30 échecs récents.
 Le tableau de bord local affiche les 50 dernières fiches. En cas de problème
 de connexion, consulter .local/ci.log.
 
@@ -155,3 +158,65 @@ Le fichier peut être remplacé via schedule_file dans .local/config.json. Relan
 les services après modification : le prototype réévalue l’historique avec la
 configuration active. Seuls les auth.success hors planning créent un incident
 de gravité faible, visible avec son fuseau et ses créneaux dans les preuves.
+
+## Déploiement de test
+
+Après les tests sur main (push ou lancement manuel), le job deploy-test construit
+l’image de l’application observée au commit testé et la lance dans l’environnement
+GitHub devsec-test sur un runner temporaire. La sonde intégrée vérifie la réponse
+JSON de /health. Le job réussit seulement après une sonde positive. Le runner est
+libéré en fin de job. La dernière version vérifiée désigne donc un succès historique.
+
+Le worker devsec.ci consulte également les déploiements GitHub de cet environnement
+(30 derniers et déploiements locaux encore ouverts). Pour un dépôt privé, son jeton
+doit pouvoir lire Actions et Deployments. Les échecs de déploiement apparaissent
+dans « Déploiements de test » avec le commit et la date. Une CI rouge empêche
+le démarrage du job de déploiement. Le worker garde un seul enregistrement par
+identifiant de déploiement. La vue authentifiée est disponible sur GET /deployments.
+
+
+## C1 — Corrélation entre authentification et accès sensible
+
+Dans l’application observée, produire cinq refus sur le compte etudiant, puis une
+connexion réussie depuis la même IP dans les cinq minutes suivant le premier
+des cinq refus. Ouvrir « Consulter le statut protégé » dans ce navigateur.
+Le tableau de bord affiche un incident C1 par session. « Voir les preuves »
+présente les refus, la connexion acceptée et les consultations, en ordre temporel.
+
+La session de laboratoire dure 16 heures et expire aussi au redémarrage de
+l’application observée. Seul un identifiant de corrélation est journalisé.
+Une lecture autorisée du statut douze heures après la connexion reste corrélable.
+Elle donne lieu à une vérification de contexte, sans conclure à une violation
+des droits. R3 évalue séparément les délégations et les actions.
+
+## Explication locale des incidents
+
+Le bouton « Expliquer avec l’IA » interroge Ollama sur 127.0.0.1:11434.
+Le modèle par défaut est qwen3-vl:2b. Pour un nouveau poste, installer Ollama,
+récupérer le modèle avec `ollama pull qwen3-vl:2b` et démarrer le service avec
+`ollama serve` si nécessaire. DEVSEC_LLM_MODEL permet de choisir un autre
+modèle local compatible avec les réponses JSON structurées.
+
+Le dossier transmis contient le diagnostic et des faits sélectionnés. Les IP,
+identifiants de session, noms de comptes et journaux bruts restent hors du prompt.
+Les références renvoient aux faits affichés sous la réponse. En cas de panne
+du modèle ou de référence inconnue, le panneau affiche le diagnostic technique.
+Les propositions du modèle sont consultatives. Pour un incident avec preuves HTTP, la dernière fenêtre scorée contenant une preuve peut être citée sous ML1.
+
+
+## Isolation Forest sur le trafic HTTP
+
+Le worker devsec.anomalies analyse toutes les 30 secondes les minutes UTC terminées,
+par IP, service et environnement. Seules les minutes contenant des accès HTTP sont
+évaluées. Les trois entrées du TP5 sont les nombres de requêtes, de chemins
+distincts (hors query string) et de réponses 4xx/5xx. Un événement arrivé en retard
+met à jour la même fenêtre et ses preuves. Les fenêtres de faible trafic peuvent
+sortir de la plage d’entraînement (8 à 75 requêtes).
+
+Le modèle embarqué est devsec-http version 2, run MLflow
+0b7eb72d99074bdd9129552ef521b40a, scikit-learn 1.5.2, contamination 0,05.
+Le worker vérifie l’empreinte de l’artefact avant chargement. Le score affiché est
+decision_function : sous zéro, la fenêtre est atypique. L’observation ne crée pas
+d’incident ni d’action. Le tableau de bord permet de consulter les logs associés ;
+l’API authentifiée expose /traffic/windows et /traffic/windows/{id}/events.
+Les échecs de calcul sont consignés dans .local/anomalies.log.

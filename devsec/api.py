@@ -13,7 +13,9 @@ from pydantic import IPvAnyAddress, ValidationError
 from sqlalchemy import select, func, text, delete, cast, type_coerce, JSON
 from sqlalchemy.exc import IntegrityError
 from .config import settings, password_hash
-from .database import CIIncident, database, Event, LoginSession, CollectorStatus, LoginAttempt, Incident, IncidentEvidence, utcnow
+from .ci_diagnosis import DESCRIPTIONS
+from . import explanations
+from .database import TrafficWindow, Deployment, CIDiagnosis, CIIncident, database, Event, LoginSession, CollectorStatus, LoginAttempt, Incident, IncidentEvidence, utcnow
 from .schemas import Batch, AuthEvent, event_adapter, Heartbeat
 
 HERE = Path(__file__).parent
@@ -153,13 +155,48 @@ def create_app(config=None):
             return {"total": total, "failures": failures, "successes": successes, "incidents": db.scalar(select(func.count()).select_from(Incident)), "storage": engine.dialect.name,
                     "collector": {"last_seen_at": row.last_seen_at, "pending": row.pending, "quarantined": row.quarantined} if row else None}
 
+    @app.get("/traffic/windows", dependencies=[Depends(viewer)])
+    def traffic_windows():
+        with sessions() as db:
+            rows = db.scalars(select(TrafficWindow).order_by(TrafficWindow.minute.desc(), TrafficWindow.id.desc()).limit(50))
+            return {"items": [{**{c.name: getattr(row, c.name) for c in TrafficWindow.__table__.columns
+                                  if c.name != "evidence"}, "atypical": row.score < 0} for row in rows]}
+
+    @app.get("/traffic/windows/{window_id}/events", dependencies=[Depends(viewer)])
+    def traffic_evidence(window_id: int, after: int = 0):
+        with sessions() as db:
+            row = db.get(TrafficWindow, window_id)
+            if row is None:
+                raise HTTPException(404, "Fenêtre inconnue")
+            ids = [i for i in json.loads(row.evidence) if i > after]
+            events = db.scalars(select(Event).where(Event.id.in_(ids[:100])).order_by(Event.id))
+            return {"items": [{"id": event.id, **event_detail(event)} for event in events],
+                    "next_cursor": ids[99] if len(ids) > 100 else None}
+
+    @app.get("/deployments", dependencies=[Depends(viewer)])
+    def deployments():
+        ordered = select(Deployment).order_by(Deployment.updated.desc(), Deployment.id.desc())
+        with sessions() as db:
+            last = db.scalars(ordered.where(Deployment.state == "success").limit(1)).first()
+            rows = db.scalars(ordered.limit(50))
+            return {"last_healthy_sha": last.sha if last else None,
+                    "items": [{"id": row.id, "sha": row.sha, "environment": row.environment,
+                               "updated": row.updated, "state": row.state,
+                               "incident": row.state in ("error", "failure")} for row in rows]}
+
     @app.get("/ci/incidents", dependencies=[Depends(viewer)])
     def ci_incidents():
         with sessions() as db:
-            rows = db.scalars(select(CIIncident).order_by(CIIncident.updated.desc()).limit(50))
-            return {"items": [{**{c.name: getattr(row, c.name) for c in CIIncident.__table__.columns},
-                               "url": f"https://github.com/{row.repo}/actions/runs/{row.run_id}/attempts/{row.attempt}"}
-                              for row in rows]}
+            rows = db.execute(select(CIIncident, CIDiagnosis.category).outerjoin(CIDiagnosis)
+                              .order_by(CIIncident.updated.desc()).limit(50))
+            items = []
+            for row, category in rows:
+                category = category or ("test" if row.test else "unknown")
+                cause, correction = DESCRIPTIONS[category]
+                items.append({**{c.name: getattr(row, c.name) for c in CIIncident.__table__.columns},
+                              "category": category, "cause": cause, "correction": correction,
+                              "url": f"https://github.com/{row.repo}/actions/runs/{row.run_id}/attempts/{row.attempt}"})
+            return {"items": items}
 
     def incident_json(row):
         return {column.name: getattr(row, column.name) for column in Incident.__table__.columns}
@@ -180,7 +217,12 @@ def create_app(config=None):
             if row is None:
                 raise HTTPException(404, 'Incident inconnu')
             proofs = db.scalars(select(Event).join(IncidentEvidence, IncidentEvidence.event_id == Event.id).where(IncidentEvidence.incident_id == incident_id).order_by(Event.event_time, Event.id)).all()
-            if row.rule == "R3":
+            if row.rule == "C1":
+                title = "Accès sensible après des échecs de connexion"
+                explanation = ("Au moins cinq refus puis une connexion acceptée sur le même compte depuis la même IP "
+                               "en cinq minutes. La session ouverte a ensuite consulté la page de statut protégée. "
+                               "Vérifier que le titulaire reconnaît cette activité.")
+            elif row.rule == "R3":
                 title = "Action sensible après élévation de rôle"
                 explanation = "Le même compte a obtenu le rôle admin puis modifié un paramètre sous 15 minutes, hors intervention autorisée couvrant la séquence."
                 if any(p.event_type == "audit.task_action" for p in proofs):
@@ -198,6 +240,56 @@ def create_app(config=None):
             return {**incident_json(row), "title": title, "explanation": explanation,
                     "evidence": [event_detail(event) for event in proofs]}
 
+    @app.post("/incidents/{incident_id}/explanation", dependencies=[Depends(viewer)])
+    def explain_incident(incident_id: int, request: Request):
+        check_origin(request)
+        detail = incident_detail(incident_id)
+        facts = explanations.security_facts(detail)
+        http = [event for event in detail["evidence"] if event["event_type"] == "http.access"]
+        if http:
+            # Include only scored windows whose saved snapshot actually contains incident evidence.
+            with sessions() as db:
+                ids = set(db.scalars(select(IncidentEvidence.event_id).where(IncidentEvidence.incident_id == incident_id)))
+                minutes = [datetime.fromisoformat(e["event_time"].replace("Z", "+00:00")).replace(second=0, microsecond=0)
+                           for e in http]
+                windows = db.scalars(select(TrafficWindow).where(
+                    TrafficWindow.minute.between(min(minutes).isoformat(), max(minutes).isoformat()),
+                    TrafficWindow.service == detail["service"], TrafficWindow.environment == detail["environment"]
+                ).order_by(TrafficWindow.minute.desc(), TrafficWindow.id.desc()))
+                for window in windows:
+                    if ids.intersection(json.loads(window.evidence)):
+                        verdict = "atypique" if window.score < 0 else "normale"
+                        facts["ML1"] = (f"Fenêtre HTTP #{window.id} du {window.minute} contenant une preuve de l’incident. "
+                                        f"Isolation Forest : score {window.score:.4f}, fenêtre {verdict}. "
+                                        "Ce score porte sur la minute entière.")
+                        break
+        return explanations.generate(facts,
+                                     "Vérifier la chronologie et confirmer le contexte avec le responsable.")
+
+    @app.post("/ci/incidents/{run_id}/{attempt}/explanation", dependencies=[Depends(viewer)])
+    def explain_ci(run_id: int, attempt: int, request: Request):
+        check_origin(request)
+        with sessions() as db:
+            row = db.get(CIIncident, (run_id, attempt))
+            if row is None:
+                raise HTTPException(404, "Tentative CI inconnue")
+            diagnosis = db.get(CIDiagnosis, (run_id, attempt))
+            category = diagnosis.category if diagnosis else ("test" if row.test else "unknown")
+            cause, advice = DESCRIPTIONS[category]
+            facts = explanations.ci_facts(row, cause)
+        return explanations.generate(facts, advice)
+
+    @app.post("/deployments/{deployment_id}/explanation", dependencies=[Depends(viewer)])
+    def explain_deployment(deployment_id: int, request: Request):
+        check_origin(request)
+        with sessions() as db:
+            row = db.get(Deployment, deployment_id)
+            if row is None or row.state not in ("failure", "error"):
+                raise HTTPException(404, "Incident de déploiement inconnu")
+            facts = {"P1": f"Déploiement de test #{row.id} en échec.",
+                     "P2": f"Statut GitHub {row.state} enregistré le {row.updated}."}
+        return explanations.generate(facts, "Consulter le job de déploiement pour identifier l’étape en échec.")
+
     @app.post("/events/batch", status_code=202, dependencies=[Depends(collector_auth)])
     def ingest(batch: Batch):
         accepted, duplicates, rejected = [], [], []
@@ -209,6 +301,8 @@ def create_app(config=None):
                     rejected.append({"index": index, "code": "invalid_event"})
                     continue
                 payload = item.model_dump(mode="json")
+                if item.event_type == "http.access" and item.actor is None:
+                    payload.pop("actor")  # Preserve the canonical payload of historical HTTP events.
                 try:
                     with db.begin_nested():
                         db.add(Event(source=item.source, external_id=item.event_id, event_time=item.event_time.isoformat(), received_at=utcnow(), event_type=item.event_type, outcome=item.outcome if isinstance(item, AuthEvent) else item.source.removeprefix("demo-"), service=item.service, payload=json.dumps(payload)))

@@ -113,6 +113,9 @@ function renderCI(items) {
    if (item.decision) {
      const d = item.decision;
      action.textContent = [d.operator, fmt(d.decided), d.message, d.conclusion && 'Résultat GitHub · '+d.conclusion].filter(Boolean).join(' · ');
+   } else if (document.body.dataset.role !== 'mainteneur') {
+     // The server refuses the decision anyway; the operator sees why no button is offered.
+     action.textContent = 'Relance possible · décision réservée au mainteneur.';
    } else {
      for (const [choice,label] of [['approve','Autoriser la relance'],['refuse','Refuser']]) {
        const button = document.createElement('button');

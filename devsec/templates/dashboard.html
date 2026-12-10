@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="/static/console.css">
   <script src="/static/dashboard.js" defer></script>
 </head>
-<body class="console">
+<body class="console" data-role="{{ role }}">
   <aside class="rail">
     <a class="wordmark" href="#incidents"><span aria-hidden="true">ds</span> DevSec</a>
     <nav aria-label="Vues de supervision">
@@ -19,6 +19,7 @@
     </nav>
     <div class="rail-tools">
       <a href="{{ demo_url }}" target="_blank" rel="noopener">Application de test ↗</a>
+      <span class="account">{{ username }} · {{ role }}</span>
       <form method="post" action="/logout"><button>Déconnexion</button></form>
     </div>
   </aside>

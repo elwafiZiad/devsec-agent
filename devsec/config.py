@@ -26,20 +26,44 @@ def settings():
     return config
 
 
+def operator_account():
+    """Read-and-analyse account: it consults incidents but cannot decide actions."""
+    password, salt = secrets.token_urlsafe(16), secrets.token_hex(16)
+    fields = {"operator_username": "operateur", "operator_salt": salt, "operator_hash": password_hash(password, salt)}
+    access = f"- Compte opérateur (consultation, sans décision) : operateur / `{password}`\n"
+    return fields, access
+
+
 def initialize():
+    """Create the local configuration; return "created", "upgraded" or None when nothing changed."""
     LOCAL.mkdir(parents=True, exist_ok=True)
     (LOCAL / "logs").mkdir(exist_ok=True)
     path = LOCAL / "config.json"
     if path.exists():
-        return False
+        data = json.loads(path.read_text(encoding="utf-8"))
+        changed = False
+        if "operator_username" not in data:
+            # Installation from before roles: add the operator, keep every existing secret.
+            fields, access = operator_account()
+            data.update(fields)
+            for copy in (ROOT / "ACCESS_LOCAL.md", LOCAL / "ACCESS_LOCAL.md"):
+                if copy.exists():
+                    with copy.open("a", encoding="utf-8") as handle:
+                        handle.write("\n" + access)
+            changed = True
+        if not changed:
+            return None
+        path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+        return "upgraded"
     password = secrets.token_urlsafe(16)
     salt = secrets.token_hex(16)
     dbpass = secrets.token_urlsafe(24)
+    operator, operator_access = operator_account()
     data = {
         "database_url": "sqlite:///" + (LOCAL / "events.db").as_posix(),
         "postgres_url": f"postgresql+psycopg://devsec:{dbpass}@127.0.0.1:55432/devsec",
         "admin_username": "admin", "password_salt": salt,
-        "password_hash": password_hash(password, salt),
+        "password_hash": password_hash(password, salt), **operator,
         "collector_token": secrets.token_urlsafe(32),
         "pseudonym_key": secrets.token_hex(32),
         "api_url": "http://127.0.0.1:8010",
@@ -53,9 +77,10 @@ def initialize():
         "# Accès au laboratoire local\n\n"
         "Ces identifiants sont propres à cette installation. Ne pas les publier.\n\n"
         "- Tableau de bord : http://127.0.0.1:8010\n"
-        f"- Utilisateur : admin\n- Mot de passe : `{password}`\n\n"
+        f"- Compte mainteneur (seul autorisé à décider d’une relance) : admin / `{password}`\n"
+        f"{operator_access}\n"
         "- Application observée : http://127.0.0.1:8011\n"
         "- Compte fictif de démonstration : `etudiant` / `demo-lab`\n",
         encoding="utf-8",
     )
-    return True
+    return "created"

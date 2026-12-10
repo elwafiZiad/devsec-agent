@@ -4,8 +4,12 @@ import os
 from pathlib import Path
 import secrets
 
+from sqlalchemy.engine import make_url
+
 ROOT = Path(__file__).resolve().parents[1]
 LOCAL = ROOT / ".local"
+# Must match compose.yaml and stay below 49152 (Windows dynamic ports).
+POSTGRES_PORT, LEGACY_POSTGRES_PORT = 15432, 55432
 
 
 def password_hash(password: str, salt: str) -> str:
@@ -18,7 +22,6 @@ def settings():
         raise RuntimeError("Configuration absente : python -m devsec.setup")
     config = json.loads(path.read_text(encoding="utf-8"))
     if os.environ.get("DEVSEC_STACK") == "1":
-        from sqlalchemy.engine import make_url
         config["database_url"] = make_url(config["postgres_url"]).set(host="db", port=5432).render_as_string(hide_password=False)
     for field in ("api_url", "demo_url"):
         config[field] = os.environ.get("DEVSEC_" + field.upper(), config[field])
@@ -51,6 +54,11 @@ def initialize():
                     with copy.open("a", encoding="utf-8") as handle:
                         handle.write("\n" + access)
             changed = True
+        postgres = make_url(data["postgres_url"])
+        if postgres.host == "127.0.0.1" and postgres.port == LEGACY_POSTGRES_PORT:
+            # 55432 falls in Windows' dynamic range, where Hyper-V/WSL reservations refuse the bind.
+            data["postgres_url"] = postgres.set(port=POSTGRES_PORT).render_as_string(hide_password=False)
+            changed = True
         if not changed:
             return None
         path.write_text(json.dumps(data, indent=2), encoding="utf-8")
@@ -61,7 +69,7 @@ def initialize():
     operator, operator_access = operator_account()
     data = {
         "database_url": "sqlite:///" + (LOCAL / "events.db").as_posix(),
-        "postgres_url": f"postgresql+psycopg://devsec:{dbpass}@127.0.0.1:55432/devsec",
+        "postgres_url": f"postgresql+psycopg://devsec:{dbpass}@127.0.0.1:{POSTGRES_PORT}/devsec",
         "admin_username": "admin", "password_salt": salt,
         "password_hash": password_hash(password, salt), **operator,
         "collector_token": secrets.token_urlsafe(32),

@@ -39,7 +39,7 @@ def security_facts(detail):
 def ci_facts(row, cause):
     facts = {"P1": f"Exécution GitHub {row.run_id}, tentative {row.attempt}. Diagnostic technique : {cause}."}
     number = re.match(r"Ligne (\d+) · ", row.evidence)
-    assertion = re.search(r" · assert (-?\d+) == (-?\d+)$", row.evidence)
+    assertion = re.search(r" · assert (-?\d+) == (-?\d+)(?: · |$)", row.evidence)
     if number:
         facts["P2"] = f"Journal du job en échec, ligne {number[1]}."
         if assertion:

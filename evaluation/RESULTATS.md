@@ -86,3 +86,61 @@ un second jeu, sans le montrer avant la mesure. Les journaux sont reconstitués 
 issus de vraies exécutions. La qualité des corrections proposées (objectif : 7
 corrections efficaces sur 10 après application humaine) n’est pas encore mesurée :
 les corrections restent des textes génériques par catégorie, sans fichier ni diff.
+
+## Précision des corrections proposées (D04) — 10 décembre 2026
+
+**Objet.** Avant ce travail, la correction affichée était une phrase fixe par catégorie
+(« Rejouer le test indiqué… »). `devsec/ci_corrections.py` la reconstruit désormais à
+partir de la preuve enregistrée : elle nomme ce qu’il faut changer et donne une commande
+de vérification locale. Les fiches déjà importées en bénéficient sans migration.
+
+**Protocole.** `evaluation/ci_corrections.py` (jeu `corrections-2026-12-10`) reprend les
+20 échecs du jeu figé `ci-2026-12-09`, inchangés. Pour chacun, il liste les éléments
+qu’une correction juste doit nommer : le paquet et une version publiée, le test et les
+valeurs comparées, le fichier et la ligne qui lèvent l’exception, la variable, le chemin
+exclu, le conteneur. Une correction est « précise » si elle les nomme tous.
+
+```powershell
+.\.venv\Scripts\python.exe -m evaluation.ci_corrections
+```
+
+| Famille | Avant (phrase fixe) | Après |
+|---|---:|---:|
+| Dépendances | 0 / 5 | 5 / 5 |
+| Tests / code | 0 / 5 | 5 / 5 |
+| Construction Docker | 0 / 5 | 5 / 5 |
+| Déploiement / configuration | 0 / 5 | 5 / 5 |
+| **Corrections précises** | **0 / 20** | **20 / 20** |
+
+Le diagnostic reste à 20 / 20 et à 0 diagnostic inventé sur les exécutions saines.
+
+Exemples (sortie complète : commande ci-dessus) :
+
+| Cas | Correction proposée | Vérification |
+|---|---|---|
+| DEP-2 | Ajouter PyJWT à requirements.txt (le module jwt est fourni par ce paquet)… | `python -m pip install PyJWT` |
+| TST-4 | devsec/deployments.py, ligne 30, lève KeyError 'sha' pendant tests/test_deployments.py::test_failed_deployment_is_listed : corriger ce code… | `python -m pytest tests/test_deployments.py::test_failed_deployment_is_listed -q` |
+| BLD-1 | Le Dockerfile copie models/http-if-v3.pkl, absent du contexte de construction : le dépôt contient devsec/models/http-if-v2.pkl… | `docker build -t devsec-demo:local .` |
+| DPL-2 | Un conteneur devsec-stage reste d’un déploiement précédent : ajouter docker rm -f devsec-stage \|\| true avant docker run… Dernière version saine déployée : … | `docker rm -f devsec-stage` |
+
+Changements du diagnostic nécessaires : la preuve garde désormais la version demandée et
+les trois dernières versions publiées listées par pip, la contrainte à l’origine d’un
+conflit (« X depends on Y »), le message court du test en échec et la ligne de code qui
+lève l’exception (`fichier.py:ligne`). Seuls des identifiants extraits par des motifs
+stricts entrent dans la correction, puis dans le conseil transmis au modèle local.
+
+Vérification sur les 2 vrais échecs de `demo-ci` en base (exécution 44790685522) :
+la correction nomme `tests/test_demo_ci.py::test_demo_deux_incidents_apres_cinq_echecs`,
+la valeur obtenue (1) et attendue (2), et la commande pytest qui rejoue ce seul test.
+
+**Limites.** Cette mesure est la *précision* (la correction nomme les bons éléments), pas
+l’*efficacité* demandée par le cahier des charges : 7 corrections sur 10 qui font repasser
+la CI au vert une fois appliquées par un humain. Les éléments attendus ont été écrits par
+l’auteur des règles, après avoir vu le jeu ; le score est donc optimiste. Certaines
+corrections s’appuient sur la copie locale du dépôt (version épinglée, `FROM`,
+`.dockerignore`, fichier le plus proche), qui peut différer du commit en échec.
+Pour les assertions, la convention « assert obtenu == attendu » est supposée.
+
+**Prochaine mesure (efficacité).** Provoquer 10 échecs réels et variés sur `demo-ci`,
+appliquer à la lettre la correction proposée, et compter les exécutions qui repassent au
+vert sans autre modification.

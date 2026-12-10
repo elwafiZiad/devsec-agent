@@ -184,8 +184,18 @@ Le service devsec.ci consulte le workflow tests.yml de elwafiZiad/devsec-agent
 toutes les 60 secondes. Il consulte les 30 échecs les plus récents et importe
 une fiche par exécution et tentative. La fiche présente le premier job en échec,
 son étape, une preuve extraite du journal et une correction proposée. Les règles
-reconnaissent un test pytest en échec, une dépendance introuvable ou une variable
-d’environnement manquante. Une preuve insuffisante affiche « Cause indéterminée ».
+reconnaissent un test pytest en échec, une dépendance introuvable, une variable
+d’environnement manquante, et l’échec de construction ou de déploiement de l’image
+dans le job deploy-test. Une preuve insuffisante affiche « Cause indéterminée ».
+
+La correction est précise quand la preuve le permet (devsec/ci_corrections.py) :
+elle nomme la ligne de requirements.txt et une version publiée, le test et les valeurs
+comparées, le fichier et la ligne qui lèvent l’exception, la variable à déclarer dans
+le workflow, l’instruction du Dockerfile ou le conteneur à supprimer, et rappelle la
+dernière version saine déployée. Elle s’accompagne d’une commande de vérification
+locale. Elle ne reprend que des identifiants extraits par des motifs stricts, jamais
+une ligne brute du journal, et n’est jamais appliquée par l’agent. Sinon, le conseil
+général de la catégorie est affiché (« Action proposée »).
 Le lien ouvre la tentative sur GitHub. Un journal indisponible est revérifié après
 une heure tant que la tentative figure parmi les 30 échecs récents.
 Le tableau de bord local affiche les 50 dernières fiches. En cas de problème

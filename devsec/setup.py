@@ -1,6 +1,6 @@
 from .config import initialize
 
-MESSAGES = {"created": "Configuration créée.", "upgraded": "Compte opérateur ajouté à la configuration existante.",
+MESSAGES = {"created": "Configuration créée.", "upgraded": "Configuration existante mise à jour (compte opérateur, port PostgreSQL).",
             None: "Configuration existante conservée."}
 
 if __name__ == "__main__":

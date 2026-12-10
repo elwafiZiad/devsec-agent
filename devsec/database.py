@@ -90,6 +90,14 @@ class LoginSession(Base):
     expires_at = Column(String(40), nullable=False)
 
 
+class SessionRole(Base):
+    # Separate additive table: sessions opened before roles existed have no row and get least privilege.
+    __tablename__ = "session_roles"
+    token_hash = Column(String(64), primary_key=True)
+    username = Column(Text, nullable=False)
+    role = Column(String(16), nullable=False)
+
+
 class Incident(Base):
     __tablename__ = "incidents"
     id = Column(Integer, primary_key=True)

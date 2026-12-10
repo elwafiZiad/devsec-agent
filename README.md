@@ -29,8 +29,11 @@ Bureau reste disponible sur 8010/8011.
 ### Décider d’une relance GitHub
 
 Dans « CI et déploiements », sélectionner une tentative, puis autoriser ou
-refuser la relance. L’administrateur authentifié confirme le dépôt, la branche
-et la version. Le serveur vérifie que le workflow, le dépôt source, la version
+refuser la relance. Seul le compte mainteneur (`admin`) peut décider : le compte
+`operateur` consulte les incidents et demande des explications, mais le serveur
+refuse ses décisions (HTTP 403) et l’interface ne lui propose pas les boutons.
+Une session ouverte avant l’ajout des rôles est traitée comme opérateur.
+Le mainteneur confirme le dépôt, la branche et la version. Le serveur vérifie que le workflow, le dépôt source, la version
 et la tentative correspondent encore à l’échec courant avant de demander à
 GitHub de relancer ses jobs en échec. Une décision par tentative est conservée
 avec l’opérateur, la date, la réponse GitHub et le résultat ultérieur. Un délai
@@ -58,7 +61,7 @@ cd <dossier-agent-devsec>
 powershell -ExecutionPolicy Bypass -File .\start.ps1
 ```
 
-Le script crée l’environnement Python, installe les dépendances, initialise les secrets locaux, démarre PostgreSQL via Compose puis les quatre processus Python. Les identifiants du tableau de bord sont générés dans **ACCESS_LOCAL.md**. Ils ne doivent pas être publiés.
+Le script crée l’environnement Python, installe les dépendances, initialise les secrets locaux, démarre PostgreSQL via Compose puis les quatre processus Python. Les identifiants du tableau de bord sont générés dans **ACCESS_LOCAL.md** : un compte mainteneur et un compte opérateur. Une installation existante reçoit le compte opérateur au prochain démarrage, sans changement du mot de passe mainteneur. Ils ne doivent pas être publiés.
 
 Pour un démarrage local sans Docker :
 

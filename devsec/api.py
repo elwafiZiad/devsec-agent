@@ -19,7 +19,7 @@ from sqlalchemy.exc import IntegrityError
 from .config import settings, password_hash
 from .ci_diagnosis import DESCRIPTIONS
 from . import explanations
-from .database import TrafficWindow, Deployment, CIDiagnosis, CIIncident, database, Event, LoginSession, CollectorStatus, LoginAttempt, Incident, IncidentEvidence, utcnow
+from .database import TrafficWindow, Deployment, CIDiagnosis, CIIncident, database, Event, LoginSession, SessionRole, CollectorStatus, LoginAttempt, Incident, IncidentEvidence, utcnow
 from .schemas import Batch, AuthEvent, event_adapter, Heartbeat
 
 HERE = Path(__file__).parent
@@ -57,15 +57,43 @@ def create_app(config=None):
         if not hmac.compare_digest(supplied, "Bearer " + config["collector_token"]):
             raise HTTPException(401, "Collecteur non autorisé")
 
-    def authenticated(request):
-        token = request.cookies.get("devsec_session", "")
+    # The maintainer alone approves actions (cahier des charges §7, §9); the operator reads and analyses.
+    accounts = [(config["admin_username"], config["password_salt"], config["password_hash"], "mainteneur")]
+    if config.get("operator_username"):
+        accounts.append((config["operator_username"], config["operator_salt"], config["operator_hash"], "operateur"))
+
+    def account_for(username, password):
+        found = None
+        for name, salt, digest, role in accounts:
+            same_name = hmac.compare_digest(username.encode(), name.encode())
+            if hmac.compare_digest(password_hash(password, salt), digest) and same_name:
+                found = (name, role)
+        return found
+
+    def current_user(request):
+        """Return (username, role) of a valid session, or None. A session without role is an operator."""
+        token_hash = hashlib.sha256(request.cookies.get("devsec_session", "").encode()).hexdigest()
         with sessions() as db:
-            row = db.get(LoginSession, hashlib.sha256(token.encode()).hexdigest())
-            return row is not None and row.expires_at > utcnow()
+            row = db.get(LoginSession, token_hash)
+            if row is None or row.expires_at <= utcnow():
+                return None
+            role = db.get(SessionRole, token_hash)
+            return (role.username, role.role) if role else ("session sans rôle", "operateur")
+
+    def authenticated(request):
+        return current_user(request) is not None
 
     def viewer(request: Request):
         if not authenticated(request):
             raise HTTPException(401, "Connexion requise")
+
+    def maintainer(request: Request):
+        user = current_user(request)
+        if user is None:
+            raise HTTPException(401, "Connexion requise")
+        if user[1] != "mainteneur":
+            raise HTTPException(403, "Décision réservée au mainteneur.")
+        return user[0]
 
     def check_origin(request):
         if request.headers.get("origin") != config["api_url"]:
@@ -100,13 +128,17 @@ def create_app(config=None):
                 attempt.count += 1
         if blocked:
             return templates.TemplateResponse(request=request, name="login.html", context={"error": "Trop de tentatives. Réessaie dans 5 minutes."}, status_code=429)
-        valid = len(password) <= 256 and hmac.compare_digest(username.encode(), config["admin_username"].encode()) and hmac.compare_digest(password_hash(password, config["password_salt"]), config["password_hash"])
-        if not valid:
+        account = account_for(username, password) if len(password) <= 256 else None
+        if account is None:
             return templates.TemplateResponse(request=request, name="login.html", context={"error": "Identifiants incorrects."}, status_code=401)
         token = secrets.token_urlsafe(32)
+        token_hash = hashlib.sha256(token.encode()).hexdigest()
         with sessions.begin() as db:
+            expired = select(LoginSession.token_hash).where(LoginSession.expires_at <= now.isoformat())
+            db.execute(delete(SessionRole).where(SessionRole.token_hash.in_(expired)))
             db.execute(delete(LoginSession).where(LoginSession.expires_at <= now.isoformat()))
-            db.add(LoginSession(token_hash=hashlib.sha256(token.encode()).hexdigest(), expires_at=(now + timedelta(hours=8)).isoformat()))
+            db.add(LoginSession(token_hash=token_hash, expires_at=(now + timedelta(hours=8)).isoformat()))
+            db.add(SessionRole(token_hash=token_hash, username=account[0], role=account[1]))
             db.get(LoginAttempt, key).count = 0
         response = RedirectResponse("/", status_code=303)
         response.set_cookie("devsec_session", token, httponly=True, samesite="strict", secure=config["api_url"].startswith("https"), max_age=28800)
@@ -115,17 +147,21 @@ def create_app(config=None):
     @app.post("/logout")
     def logout(request: Request):
         check_origin(request)
+        token_hash = hashlib.sha256(request.cookies.get("devsec_session", "").encode()).hexdigest()
         with sessions.begin() as db:
-            db.execute(delete(LoginSession).where(LoginSession.token_hash == hashlib.sha256(request.cookies.get("devsec_session", "").encode()).hexdigest()))
+            db.execute(delete(SessionRole).where(SessionRole.token_hash == token_hash))
+            db.execute(delete(LoginSession).where(LoginSession.token_hash == token_hash))
         response = RedirectResponse("/login", status_code=303)
         response.delete_cookie("devsec_session")
         return response
 
     @app.get("/")
     def dashboard(request: Request):
-        if not authenticated(request):
+        user = current_user(request)
+        if user is None:
             return RedirectResponse("/login", status_code=303)
-        return templates.TemplateResponse(request=request, name="dashboard.html", context={"demo_url": config["demo_url"]})
+        return templates.TemplateResponse(request=request, name="dashboard.html",
+                                          context={"demo_url": config["demo_url"], "username": user[0], "role": user[1]})
 
     def event_detail(row):
         payload = json.loads(row.payload)
@@ -204,12 +240,12 @@ def create_app(config=None):
                               "url": f"https://github.com/{row.repo}/actions/runs/{row.run_id}/attempts/{row.attempt}"})
             return {"items": items}
 
-    @app.post("/ci/incidents/{run_id}/{attempt}/rerun/{decision}", dependencies=[Depends(viewer)])
-    def rerun_decision(run_id: int, attempt: int, decision: Literal["approve", "refuse"], request: Request):
+    @app.post("/ci/incidents/{run_id}/{attempt}/rerun/{decision}")
+    def rerun_decision(run_id: int, attempt: int, decision: Literal["approve", "refuse"], request: Request,
+                       username: str = Depends(maintainer)):
         check_origin(request)
-        # The local login authenticates only the configured administrator.
         with httpx.Client(timeout=15, trust_env=False) as client:
-            return reruns.decide(sessions, run_id, attempt, config["admin_username"], decision == "approve", client)
+            return reruns.decide(sessions, run_id, attempt, username, decision == "approve", client)
 
     def incident_json(row):
         return {column.name: getattr(row, column.name) for column in Incident.__table__.columns}

@@ -5,7 +5,8 @@ from sqlalchemy.engine import make_url
 from .config import LOCAL, ROOT, initialize, settings
 
 if __name__ == "__main__":
-    if initialize():
+    # An upgrade appends the operator to the existing copy itself; only a new install copies the file.
+    if initialize() == "created":
         access = (ROOT / "ACCESS_LOCAL.md").read_text(encoding="utf8")
         config = settings()
         for port, url in [(8010, config["api_url"]), (8011, config["demo_url"])]:

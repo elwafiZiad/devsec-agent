@@ -107,7 +107,13 @@ function renderCI(items) {
    link.target = '_blank';
    link.rel = 'noopener';
    const advice = document.createElement('p');
-   advice.textContent = 'Action proposée · ' + item.correction;
+   advice.textContent = (item.precise ? 'Correction proposée · ' : 'Action proposée · ') + item.correction;
+   if (item.command) {
+     // A local check for the developer; the agent never runs or applies it.
+     const command = document.createElement('code');
+     command.textContent = item.command;
+     advice.append(document.createElement('br'), 'Pour vérifier · ', command);
+   }
    article.append(title, meta, proof, advice, link, explainButton('/ci/incidents/'+item.run_id+'/'+item.attempt, 'CI #'+item.run_id+' · tentative '+item.attempt));
    const action = document.createElement('div');
    if (item.decision) {

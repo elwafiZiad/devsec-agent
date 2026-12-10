@@ -18,11 +18,17 @@ from sqlalchemy import select, func, text, delete, cast, type_coerce, JSON
 from sqlalchemy.exc import IntegrityError
 from .config import settings, password_hash
 from .ci_diagnosis import DESCRIPTIONS
+from .ci_corrections import propose
 from . import explanations
 from .database import TrafficWindow, Deployment, CIDiagnosis, CIIncident, database, Event, LoginSession, SessionRole, CollectorStatus, LoginAttempt, Incident, IncidentEvidence, utcnow
 from .schemas import Batch, AuthEvent, event_adapter, Heartbeat
 
 HERE = Path(__file__).parent
+
+
+def last_healthy_sha(db):
+    return db.scalars(select(Deployment.sha).where(Deployment.state == "success")
+                      .order_by(Deployment.updated.desc(), Deployment.id.desc()).limit(1)).first()
 
 
 def create_app(config=None):
@@ -227,16 +233,19 @@ def create_app(config=None):
     @app.get("/ci/incidents", dependencies=[Depends(viewer)])
     def ci_incidents():
         with sessions() as db:
+            healthy = last_healthy_sha(db)
             rows = db.execute(select(CIIncident, CIDiagnosis.category).outerjoin(CIDiagnosis)
                               .order_by(CIIncident.updated.desc()).limit(50))
             items = []
             for row, category in rows:
                 decision = db.get(RerunDecision, (row.run_id, row.attempt))
                 category = category or ("test" if row.test else "unknown")
-                cause, correction = DESCRIPTIONS[category]
+                proposal = propose(category, row.test, row.evidence, healthy)
                 items.append({**{c.name: getattr(row, c.name) for c in CIIncident.__table__.columns},
                               "decision": reruns.as_dict(decision) if decision else None,
-                              "category": category, "cause": cause, "correction": correction,
+                              "category": category, "cause": DESCRIPTIONS[category][0],
+                              "correction": proposal["text"], "command": proposal["command"],
+                              "precise": proposal["precise"],
                               "url": f"https://github.com/{row.repo}/actions/runs/{row.run_id}/attempts/{row.attempt}"})
             return {"items": items}
 
@@ -324,7 +333,9 @@ def create_app(config=None):
                 raise HTTPException(404, "Tentative CI inconnue")
             diagnosis = db.get(CIDiagnosis, (run_id, attempt))
             category = diagnosis.category if diagnosis else ("test" if row.test else "unknown")
-            cause, advice = DESCRIPTIONS[category]
+            cause = DESCRIPTIONS[category][0]
+            # The proposal only carries identifiers matched by strict patterns, never a raw log line.
+            advice = propose(category, row.test, row.evidence, last_healthy_sha(db))["text"]
             facts = explanations.ci_facts(row, cause)
         return explanations.generate(facts, advice)
 

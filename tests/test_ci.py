@@ -63,6 +63,64 @@ def test_diagnosis_uses_failed_step_evidence(line, category, fragment):
     assert "unrelated" not in proof and "secret-value" not in proof
 
 
+def window(*lines, command="python -m pytest -q"):
+    step = {"started_at": "2026-11-20T18:00:01Z", "completed_at": "2026-11-20T18:00:09Z"}
+    body = [f"##[group]Run {command}", *lines, "##[error]Process completed with exit code 1."]
+    return "\n".join(f"2026-11-20T18:00:0{2 + i // 10}.{i % 10}00Z {line}" for i, line in enumerate(body)), step
+
+
+def test_failed_test_line_outweighs_captured_output():
+    log, step = window("----- Captured stderr call -----",
+                       "E   ModuleNotFoundError: No module named 'fixture_only'",
+                       "FAILED tests/test_x.py::test_parser - AssertionError: assert [] == ['a']")
+    category, test, proof = classify(log, step)
+    assert (category, test) == ("test", "tests/test_x.py::test_parser")
+    assert "fixture_only" not in proof
+
+
+@pytest.mark.parametrize(("message", "category", "fragment"), [
+    ("KeyError: Missing environment variable: API_SECRET_NAME", "configuration", "API_SECRET_NAME"),
+    ("ModuleNotFoundError: No module named 'redis'", "dependency", "redis"),
+])
+def test_failed_test_message_reveals_cause(message, category, fragment):
+    log, step = window(f"FAILED tests/test_x.py::test_boot - {message}")
+    result, test, proof = classify(log, step)
+    assert (result, test) == (category, "tests/test_x.py::test_boot")
+    assert fragment in proof
+
+
+def test_pip_resolution_conflict_is_a_dependency():
+    log, step = window("ERROR: Cannot install httpx==0.1 and respx==0.21 because these package versions "
+                       "have conflicting dependencies.", command="pip install -r requirements-dev.txt")
+    category, _, proof = classify(log, step)
+    assert category == "dependency" and "respx" in proof
+
+
+@pytest.mark.parametrize(("command", "lines", "category", "fragment"), [
+    ("docker buildx build -t app .", ["#5 [2/4] RUN apt-get install -y libpq-dev",
+                                      "#5 3.112 E: Unable to locate package libpq-dev",
+                                      "#5 ERROR: process \"/bin/sh -c apt-get install -y libpq-dev\" did not "
+                                      "complete successfully: exit code: 100"], "build", "libpq-dev"),
+    ("docker build -t app .", ["ERROR: failed to solve: failed to read dockerfile: open Dockerfile.prod: "
+                               "no such file or directory"], "build", "Dockerfile.prod"),
+    ("docker run -d -p 8080:80 app", ["docker: Error response from daemon: No such image: app:latest."],
+     "deployment", "app:latest"),
+    ("docker compose up -d", ["Error response from daemon: driver failed programming external connectivity: "
+                              "Bind for 0.0.0.0:8080 failed: port is already allocated"], "deployment", "8080"),
+])
+def test_container_stage_is_identified(command, lines, category, fragment):
+    log, step = window(*lines, command=command)
+    result, _, proof = classify(log, step, "deliver")
+    assert result == category and fragment in proof
+
+
+def test_deploy_job_without_docker_command_is_a_deployment():
+    log, step = window("curl: (7) Failed to connect to 127.0.0.1 port 8011", "Error: health check failed",
+                       command="./scripts/probe.sh")
+    category, _, proof = classify(log, step, "deploy-test")
+    assert category == "deployment" and "health check failed" in proof
+
+
 def test_resync_enriches_existing_incident_after_missing_log(config):
     app = create_app(config)
     with app.state.sessions.begin() as db:

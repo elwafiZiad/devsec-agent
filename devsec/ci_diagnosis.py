@@ -3,27 +3,50 @@ import re
 
 ANSI = re.compile(r"\x1b\[[0-9;]*m")
 TIMESTAMP = re.compile(r"^(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)(?:\.\d+)?Z\s+")
+BUILDKIT = re.compile(r"^#\d+ (?:\d+\.\d+ )?")
+PYTEST_DETAIL = re.compile(r"^E\s+")
+COMMAND = re.compile(r"^##\[group\]Run (.+)")
 TEST_FAILURE = re.compile(r"^(?:FAILED|ERROR) (tests/[\w./-]+\.py::[\w:.-]+)")
+EXCEPTION = r"(?:[A-Z]\w*(?:Error|Exception): )?"
 SIGNATURES = (
-    ("dependency", re.compile(r"(?:E\s+)?ModuleNotFoundError: No module named '[\w.]+'")),
+    ("dependency", re.compile(r"ModuleNotFoundError: No module named '[\w.]+'")),
     ("dependency", re.compile(r"ERROR: (?:No matching distribution found for|Could not find a version that satisfies the requirement) [\w.-]+\b")),
-    ("configuration", re.compile(r"(?:Error: |RuntimeError: |ValueError: )?(?:missing|required) environment variable[: ]+[A-Z_][A-Z0-9_]*\b", re.I)),
+    ("dependency", re.compile(r"ERROR: Cannot install .+ because these package versions have conflicting dependencies\.")),
+    ("configuration", re.compile(rf"{EXCEPTION}(?:missing|required) environment variable[: ]+[A-Z_][A-Z0-9_]*\b", re.I)),
     ("configuration", re.compile(r"(?:.*?: )?[A-Z_][A-Z0-9_]*: unbound variable$")),
 )
+# Delivery stages are recognised from the command GitHub prints at the start of the step.
+STAGES = (("build", re.compile(r"\bdocker (?:buildx )?build\b|\bdocker compose build\b")),
+          ("deployment", re.compile(r"\bdocker (?:run|start|compose up)\b")))
+DELIVERY_JOBS = {"deploy-test"}
+STAGE_ERROR = re.compile(r"(?:ERROR:? |COPY failed: |(?:docker: )?Error response from daemon: |Error: )\S.*"
+                         r"|.*(?:/health|health ?check).*(?:fail|ne confirme|unhealthy).*", re.I)
 DESCRIPTIONS = {
     "test": ("Test en échec", "Rejouer le test indiqué et comparer le résultat obtenu au résultat attendu."),
     "dependency": ("Dépendance introuvable", "Vérifier le nom et la version de la dépendance, puis son installation dans le job."),
     "configuration": ("Configuration manquante", "Vérifier la présence de la variable attendue dans l’environnement du job."),
+    "build": ("Construction de l’image en échec", "Corriger l’instruction du Dockerfile ou le fichier cité, puis reconstruire l’image localement avec docker build."),
+    "deployment": ("Déploiement en échec", "Vérifier le démarrage du conteneur et sa route /health sur la version citée, puis relancer le déploiement après correction."),
     "unknown": ("Cause indéterminée", "Consulter le journal de l’étape en échec pour identifier la première erreur."),
     "unavailable": ("Cause indéterminée", "Vérifier les droits de lecture Actions et la disponibilité du journal GitHub."),
 }
 
 
-def classify(log, step):
+def signature(text):
+    for category, pattern in SIGNATURES:
+        match = pattern.fullmatch(text) if category == "configuration" else pattern.match(text)
+        if match:
+            fragment = match[0]
+            if fragment.endswith(": unbound variable"):
+                fragment = re.search(r"[A-Z_][A-Z0-9_]*: unbound variable$", fragment)[0]
+            return category, fragment
+    return None
+
+
+def step_lines(log, step):
     # GitHub supplies UTC step bounds and timestamps in job logs (second precision for bounds).
     start = (step.get("started_at") or "")[:19]
     end = (step.get("completed_at") or "")[:19]
-    test_result = None
     for number, raw in enumerate(log.splitlines(), 1):
         line = ANSI.sub("", raw).strip()
         stamp = TIMESTAMP.match(line)
@@ -32,19 +55,50 @@ def classify(log, step):
             if (start and when < start) or (end and when > end):
                 continue
             line = line[stamp.end():].strip()
-        line = line.removeprefix("##[error]").strip()
-        for category, pattern in SIGNATURES:
-            match = pattern.fullmatch(line) if category == "configuration" else pattern.match(line)
-            if match:
-                fragment = match[0]
-                if fragment.endswith(": unbound variable"):
-                    fragment = re.search(r"[A-Z_][A-Z0-9_]*: unbound variable$", fragment)[0]
-                return category, "", f"Ligne {number} · {fragment}"
+        yield number, line
+
+
+def classify(log, step, job=""):
+    command, first_signature, first_test, stage_error = None, None, None, None
+    for number, line in step_lines(log, step):
+        run = COMMAND.match(line)
+        if run and command is None:
+            command = run[1]
+            continue
+        line = BUILDKIT.sub("", line.removeprefix("##[error]").strip())
         test = TEST_FAILURE.match(line)
-        if test and test_result is None:
-            proof = f"Ligne {number} · {test[0]}"
-            assertion = re.search(r"\bassert (-?\d+) == (-?\d+)(?:\s|$)", line[test.end():])
-            if assertion:
-                proof += f" · {assertion[0].strip()}"
-            test_result = ("test", test[1], proof)
-    return test_result or ("unknown", "", "Aucune signature reconnue dans le journal de l’étape.")
+        if test:
+            if first_test is None:
+                first_test = (number, line, test)
+            continue
+        found = signature(PYTEST_DETAIL.sub("", line))
+        if found and first_signature is None:
+            first_signature = (number, *found)
+        if stage_error is None and STAGE_ERROR.fullmatch(line) and not line.startswith("Process completed"):
+            stage_error = (number, line)
+
+    stage = next((name for name, pattern in STAGES if command and pattern.search(command)), None)
+    if stage is None and job in DELIVERY_JOBS:
+        stage = "deployment"
+    if stage:
+        if stage_error:
+            return stage, "", f"Ligne {stage_error[0]} · {stage_error[1]}"
+        if first_signature:
+            return stage, "", f"Ligne {first_signature[0]} · {first_signature[2]}"
+        return stage, "", "Aucun message d’erreur reconnu dans l’étape de livraison."
+    if first_test:
+        # The pytest summary names the failing test; text captured inside other tests is ignored.
+        number, line, test = first_test
+        proof = f"Ligne {number} · {test[0]}"
+        message = line[test.end():].partition(" - ")[2]
+        cause = signature(message)
+        if cause:
+            return cause[0], test[1], f"{proof} · {cause[1]}"
+        assertion = re.search(r"\bassert (-?\d+) == (-?\d+)(?:\s|$)", line[test.end():])
+        if assertion:
+            proof += f" · {assertion[0].strip()}"
+        return "test", test[1], proof
+    if first_signature:
+        number, category, fragment = first_signature
+        return category, "", f"Ligne {number} · {fragment}"
+    return "unknown", "", "Aucune signature reconnue dans le journal de l’étape."

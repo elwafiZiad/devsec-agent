@@ -44,7 +44,7 @@ def first_failed_job(client, run_id, attempt, headers):
     page = 1
     while True:
         jobs = get_json(client, path, headers, per_page=100, page=page)["jobs"]
-        failed = next((job for job in jobs if job["conclusion"] == "failure" and job["name"] != "deploy-test"), None)
+        failed = next((job for job in jobs if job["conclusion"] == "failure"), None)
         if failed or len(jobs) < 100:
             return failed
         page += 1
@@ -70,7 +70,7 @@ def synchronize(client, sessions, headers):
             category, test, proof = "unavailable", "", "Journal indisponible sur GitHub."
         else:
             response.raise_for_status()
-            category, test, proof = classify(response.text, step)
+            category, test, proof = classify(response.text, step, job["name"])
         key = (run_id, attempt)
         with sessions.begin() as db:
             try:

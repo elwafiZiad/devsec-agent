@@ -1,4 +1,4 @@
-"""Batch inference on completed UTC minutes using the frozen TP5 champion."""
+"""Batch inference on completed UTC minutes with the frozen model, trained on a month of real library traffic."""
 import hashlib
 import json
 import logging
@@ -13,16 +13,17 @@ from sqlalchemy import select, text
 from .config import settings
 from .database import Event, TrafficWindow, database
 
-VERSION = "devsec-http v2"
-RUN_ID = "0b7eb72d99074bdd9129552ef521b40a"
-DIGEST = "e1ecde453ac001b99e329aade0aef3e571c2b46273993e42f040c5f59e622ff1"
+# Data, split, parameters and threshold: models/http-bibliotheque.json. Training: evaluation/reel/entrainer_http.py.
+VERSION = "devsec-http v3"
+DIGEST = "aec7c26705db9fb3a0bbe4de3fc260634d96a2493095c846d9d7b7da607ae8f1"
+RUN_ID = DIGEST[:32]
 FEATURES = ["requests", "routes", "errors"]
 
 
 def load_model():
-    artifact = Path(__file__).with_name("models").joinpath("http-if-v2.pkl").read_bytes()
+    artifact = Path(__file__).with_name("models").joinpath("http-bibliotheque.pkl").read_bytes()
     if hashlib.sha256(artifact).hexdigest() != DIGEST:
-        raise ValueError("Empreinte du champion TP5 incorrecte")
+        raise ValueError("Empreinte du modèle HTTP incorrecte")
     return pickle.loads(artifact)
 
 

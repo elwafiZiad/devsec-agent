@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relecture des explications de l’IA</title>
+<style>
+:root { --encre:#1d3139; --doux:#526872; --trait:#dae3e7; --vert:#05695e; --fond:#f4f7f8; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--fond); color:var(--encre); font:16px/1.55 "Segoe UI",system-ui,sans-serif; }
+header { position:sticky; top:0; z-index:1; background:#132c34; color:#ecf7f6; padding:12px 24px; display:flex; flex-wrap:wrap; gap:12px 24px; align-items:center; }
+header h1 { font-size:18px; margin:0; } header output { margin-left:auto; font-variant-numeric:tabular-nums; }
+main { max-width:1100px; margin:0 auto; padding:24px 20px 80px; }
+.aide, .cas { background:#fff; border:1px solid var(--trait); border-radius:10px; padding:20px 24px; margin-bottom:20px; }
+h2 { font-size:19px; margin:0 0 4px; } dt { font-weight:600; margin-top:10px; } dd { margin:0; color:var(--doux); }
+.meta { margin:0 0 14px; color:var(--doux); overflow-wrap:anywhere; }
+fieldset { border:0; padding:0; margin:0 0 14px; display:flex; flex-wrap:wrap; gap:8px; } legend { font-weight:600; margin-bottom:6px; }
+fieldset label { border:1px solid #bfced1; border-radius:6px; padding:6px 12px; cursor:pointer; background:#fff; }
+fieldset label:has(input:checked) { background:#e2f3ed; border-color:var(--vert); }
+.journal { height:300px; overflow:auto; border:1px solid var(--trait); border-radius:6px; background:#fbfcfc; font:13px/1.6 Consolas,ui-monospace,monospace; }
+.journal button { display:grid; grid-template-columns:64px 1fr; width:100%; text-align:left; border:0; background:none; font:inherit; color:inherit; padding:0 10px; cursor:pointer; }
+.journal button:hover { background:#eef5f4; } .journal button[aria-pressed=true] { background:#bfe9da; font-weight:600; }
+.journal span:first-child { color:#647981; } .journal span:last-child { white-space:pre-wrap; overflow-wrap:anywhere; }
+.choix { margin:10px 0 0; } .fini h2::after { content:" · fait"; color:var(--vert); }
+button.principal { font:inherit; font-weight:600; color:#10332d; background:#94e5cb; border:0; border-radius:6px; padding:8px 16px; cursor:pointer; }
+:focus-visible { outline:3px solid #58a88a; outline-offset:1px; }
+.explication { border-left:4px solid var(--vert); padding:2px 0 2px 16px; margin:0 0 16px; } .explication p { margin:0 0 8px; }
+.journal p { display:grid; grid-template-columns:64px 1fr; margin:0; padding:0 10px; } .journal .citee { background:#bfe9da; font-weight:600; }
+.question { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin:12px 0 0; } .question > span { flex:1 1 420px; }
+.question label { border:1px solid #bfced1; border-radius:6px; padding:4px 14px; cursor:pointer; } .question label:has(input:checked) { background:#e2f3ed; border-color:var(--vert); }
+</style>
+</head>
+<body>
+<header><h1>Relecture des explications de l’IA</h1><output id="avancement"></output><button class="principal" id="telecharger">Télécharger mes réponses</button></header>
+<main>
+<section class="aide">
+<h2>Comment faire</h2>
+<p>Pour chaque panne, lis l’explication écrite par l’IA locale, puis le journal en partant de la fin. Réponds oui ou non aux cinq questions. Ne regarde pas les notes déjà données avant d’avoir fini : on compare deux avis indépendants.</p>
+<p>Les lignes surlignées sont celles que l’IA cite. Les réponses restent dans ce navigateur jusqu’au téléchargement.</p>
+</section>
+<div id="cas"></div>
+<p class="meta">Journaux : GHALogs, doi 10.5281/zenodo.14796970, licence CC BY-SA 4.0. Lignes raccourcies, secrets et liens masqués.</p>
+</main>
+<script type="application/json" id="donnees">__DONNEES__</script>
+<script>
+const { questions, cas } = JSON.parse(document.getElementById('donnees').textContent);
+const cle = 'devsec-relecture-explications';
+let reponses = {};
+try { reponses = JSON.parse(localStorage.getItem(cle)) || {}; } catch { /* Stockage refusé : les réponses vivent dans la page. */ }
+const creer = (nom, texte, classe) => { const e = document.createElement(nom); if (texte) e.textContent = texte; if (classe) e.className = classe; return e; };
+function suivre() {
+  try { localStorage.setItem(cle, JSON.stringify(reponses)); } catch { /* idem */ }
+  let faits = 0;
+  for (const c of cas) {
+    const fini = Object.keys(reponses[c.code] || {}).length === questions.length;
+    faits += fini;
+    document.getElementById(c.code).classList.toggle('fini', fini);
+  }
+  document.getElementById('avancement').textContent = faits + ' / ' + cas.length + ' faits';
+}
+cas.forEach((c, i) => {
+  const bloc = creer('section', '', 'cas'), texte = creer('div', '', 'explication'), journal = creer('div', '', 'journal');
+  bloc.id = c.code;
+  journal.tabIndex = 0;
+  for (const [titre, contenu] of [['Observation', c.resume], ['Hypothèse', c.hypothese], ['Vérification proposée', c.recommandation]]) {
+    const p = creer('p'); p.append(creer('strong', titre + ' : '), contenu); texte.append(p);
+  }
+  for (const [numero, contenu] of c.lignes) {
+    const p = creer('p', '', c.citees.includes(numero) ? 'citee' : '');
+    p.append(creer('span', String(numero)), creer('span', contenu)); journal.append(p);
+  }
+  bloc.append(creer('h2', 'Panne ' + (i + 1)), creer('p', c.depot + ' · job ' + c.job + ' · commande ' + c.commande, 'meta'), texte, journal);
+  questions.forEach((question, q) => {
+    const rang = creer('div', '', 'question'); rang.setAttribute('role', 'radiogroup'); rang.setAttribute('aria-label', question);
+    rang.append(creer('span', (q + 1) + '. ' + question));
+    for (const [valeur, nom] of [[1, 'Oui'], [0, 'Non']]) {
+      const etiquette = creer('label'), radio = creer('input');
+      radio.type = 'radio'; radio.name = c.code + '-' + q; radio.checked = (reponses[c.code] || {})[q] === valeur;
+      radio.addEventListener('change', () => { reponses[c.code] = { ...reponses[c.code], [q]: valeur }; suivre(); });
+      etiquette.append(radio, ' ' + nom); rang.append(etiquette);
+    }
+    bloc.append(rang);
+  });
+  document.getElementById('cas').append(bloc);
+  const premiere = journal.querySelector('.citee');
+  journal.scrollTop = premiere ? premiere.offsetTop - journal.offsetTop - 100 : journal.scrollHeight;
+});
+document.getElementById('telecharger').addEventListener('click', () => {
+  const lignes = [['cas', ...questions.map((_, q) => 'q' + (q + 1))].join(';'), ...cas.map(c => [c.code, ...questions.map((_, q) => (reponses[c.code] || {})[q] ?? '')].join(';'))];
+  const lien = creer('a'); lien.href = URL.createObjectURL(new Blob([lignes.join('\r\n') + '\r\n'], { type: 'text/csv' }));
+  lien.download = 'relecture-explications.csv'; lien.click(); URL.revokeObjectURL(lien.href);
+});
+suivre();
+</script>
+</body>
+</html>

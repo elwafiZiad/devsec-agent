@@ -64,7 +64,7 @@ def test_demo_traffic_to_scored_windows(config, monkeypatch):
     login(api)
     windows = list(reversed(api.get("/traffic/windows").json()["items"]))
     assert [[w[k] for k in FEATURES] for w in windows] == [[1, 1, 0], [28, 4, 0], [40, 1, 40]]
-    assert windows[0]["atypical"]  # A single normal probe is outside the training volume.
+    assert not windows[0]["atypical"]  # One request in a minute is common in the real training traffic.
     assert windows[-1]["atypical"]
 
 

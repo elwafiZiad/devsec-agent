@@ -1,0 +1,2034 @@
+{
+ "version": "ci-reels-2026-12-25",
+ "source": "GHALogs, doi 10.5281/zenodo.14796970, CC BY-SA 4.0",
+ "annotateurs": 1,
+ "definitions": {
+  "dependances": "Un paquet, une version ou un outil tiers manque, est introuvable, incompatible, ou ne s'installe pas.",
+  "tests": "Le code du dépôt ou un test est en cause : test, compilation, types ou style.",
+  "docker": "L'étape qui construit une image échoue, quelle que soit l'instruction en cause.",
+  "deploiement_configuration": "L'étape de livraison échoue (publication, connexion au serveur, contrôle de santé), ou un secret, une variable ou un droit attendu manque."
+ },
+ "regle_du_passage": "Toutes les lignes où le journal énonce la cause, y compris quand l'outil la répète. Un simple rappel de la commande en échec ou du code de sortie ne compte pas.",
+ "tirage": {
+  "graine": 20261225,
+  "lus": 101,
+  "etiquetes": 67,
+  "ecartes": 15,
+  "illisibles": {
+   "sans_ligne_error": 11,
+   "sans_commande": 1,
+   "absent": 6,
+   "annule": 1
+  },
+  "methode": "Une exécution au hasard par dépôt. Un quart des propriétaires de dépôts, choisi par empreinte de leur nom, est réservé à ce test ; l'agent a été amélioré sur les autres seulement. Son code a été figé avant la première lecture. Chaque échec est lu dans l'ordre du tirage et reçoit une famille, ou est écarté avec sa raison ; les cinq premiers de chaque famille sont les 20 cas. Les autres échecs lus forment le lot « autres »."
+ },
+ "code_fige": {
+  "gele_le": "2026-12-25T01:49:03+00:00",
+  "fichiers": {
+   "ci_signatures.py": "0ca3144f80007b51a19d45f576d341724c849d4c6d220815c840c8b940c45f2e",
+   "ci_diagnosis.py": "9f6cecb37c3a6c3807e45b240401accf78c4c7b2ee097e5b34c338bf944687fd",
+   "ci_advice.py": "5a9ac22e9eea3bab1a088238a99c7cb0dfed83cf227e1bd54b36beedb1c327e5",
+   "ci_corrections.py": "03a5fabeb1b49de20950494d785a03e701115872afba2a5fdac88ca46fd106f1",
+   "ci_text.py": "f39f4287f41cefb92aaca92269be16447bb8b367eb685365072345fda3b13b3d"
+  }
+ },
+ "ecartes": [
+  {
+   "rang": 0,
+   "execution": "https://github.com/manusa/electronim/actions/runs/6057361884",
+   "raison": "Un outil manque (snapcraft) pendant une publication : deux définitions s'appliquent."
+  },
+  {
+   "rang": 3,
+   "execution": "https://github.com/carvel-dev/secretgen-controller/actions/runs/6570923415",
+   "raison": "Une action tierce d'étiquetage plante sur une valeur vide."
+  },
+  {
+   "rang": 10,
+   "execution": "https://github.com/unjs/h3/actions/runs/6837314596",
+   "raison": "L'erreur est le message d'un service de correction automatique, pas une panne."
+  },
+  {
+   "rang": 12,
+   "execution": "https://github.com/unjs/template/actions/runs/5939443623",
+   "raison": "Le fichier pnpm-lock.yaml manque : aucun paquet n'est en cause (même décision que pour le premier jeu)."
+  },
+  {
+   "rang": 14,
+   "execution": "https://github.com/simple-robot/simpler-robot/actions/runs/6482461751",
+   "raison": "L'analyse Qodana s'arrête sans que le journal dise clairement pourquoi."
+  },
+  {
+   "rang": 21,
+   "execution": "https://github.com/rabobank-cdc/DeTTECT/actions/runs/6345482382",
+   "raison": "Un serveur extérieur répond 502."
+  },
+  {
+   "rang": 23,
+   "execution": "https://github.com/MobileNativeFoundation/rules_xcodeproj/actions/runs/6356442930",
+   "raison": "Le message de commit ne suit pas la règle du dépôt."
+  },
+  {
+   "rang": 33,
+   "execution": "https://github.com/beer-garden/beer-garden/actions/runs/6815284345",
+   "raison": "L'analyse de sécurité s'arrête et le journal n'en donne pas la cause."
+  },
+  {
+   "rang": 36,
+   "execution": "https://github.com/pypdfium2-team/pypdfium2/actions/runs/6819279731",
+   "raison": "Un script de construction du paquet échoue sur un nom de version : aucune des quatre définitions ne s'applique nettement."
+  },
+  {
+   "rang": 45,
+   "execution": "https://github.com/aeturrell/skimpy/actions/runs/6808001861",
+   "raison": "Des vulnérabilités connues sont signalées dans des paquets : aucune panne d'installation."
+  },
+  {
+   "rang": 48,
+   "execution": "https://github.com/gorilla/rpc/actions/runs/6560896709",
+   "raison": "Une vulnérabilité connue est signalée : aucune panne d'installation."
+  },
+  {
+   "rang": 67,
+   "execution": "https://github.com/atom-community/ide-python/actions/runs/6525196814",
+   "raison": "Le fichier de configuration d'un outil de mise en forme ne se charge pas : cause trop indirecte."
+  },
+  {
+   "rang": 71,
+   "execution": "https://github.com/zlib-ng/minizip-ng/actions/runs/6658508463",
+   "raison": "Le service Codecov répond 502."
+  },
+  {
+   "rang": 90,
+   "execution": "https://github.com/alkaline-ml/pmdarima/actions/runs/6788043137",
+   "raison": "Un script lit une réponse inattendue d'un service extérieur."
+  },
+  {
+   "rang": 92,
+   "execution": "https://github.com/open-telemetry/opentelemetry-java-contrib/actions/runs/6563837295",
+   "raison": "Le job refuse de tourner sur cette branche : c'est un garde-fou, pas une panne."
+  }
+ ],
+ "cas": [
+  {
+   "id": "DEP-N1",
+   "famille": "dependances",
+   "famille_figshare": null,
+   "rang": 15,
+   "depot": "kkirchheim/pytorch-ood",
+   "execution": "https://github.com/kkirchheim/pytorch-ood/actions/runs/6557787060",
+   "date": "2023-10-18T07:47:31Z",
+   "journal": {
+    "archive": "logs/kkirchheim/pytorch-ood/Python_package_c2d9/73-1.tar.gz",
+    "position": 84101081904,
+    "taille": 68547,
+    "sha256": "2fce50d154e2e154422e9f6821d8cc54defbd265bd6a9ed55aee4bf528ccc926",
+    "fichier": "1_build (3.8).txt"
+   },
+   "job": "build (3.8)",
+   "etape": {
+    "commande": "python -m pip install --upgrade pip",
+    "debut": "2023-10-18T07:44:45Z",
+    "fin": "2023-10-18T07:47:12Z",
+    "premiere_ligne": 441,
+    "derniere_ligne": 693
+   },
+   "ligne": 681,
+   "passages": [
+    [
+     680,
+     681
+    ]
+   ],
+   "citation": "ModuleNotFoundError: No module named 'numpy'",
+   "cause": "Le paquet libmr a besoin de numpy pour se construire et ne le déclare pas : pip le construit dans un environnement où numpy manque."
+  },
+  {
+   "id": "DEP-N2",
+   "famille": "dependances",
+   "famille_figshare": null,
+   "rang": 16,
+   "depot": "mtth/hdfs",
+   "execution": "https://github.com/mtth/hdfs/actions/runs/5849064510",
+   "date": "2023-08-13T19:08:26Z",
+   "journal": {
+    "archive": "logs/mtth/hdfs/PR_c397/11-1.tar.gz",
+    "position": 96115527825,
+    "taille": 183229,
+    "sha256": "1410909dc8e1db0310befcd68fd93292c41f84c0a4c239122afe973d2f726588",
+    "fichier": "6_Test (3.12.0-rc.1).txt"
+   },
+   "job": "Test (3.12.0-rc.1)",
+   "etape": {
+    "commande": "pip install .[avro] coverage mock pytest pytest-cov pandas",
+    "debut": "2023-08-13T19:07:25Z",
+    "fin": "2023-08-13T19:07:40Z",
+    "premiere_ligne": 504,
+    "derniere_ligne": 681
+   },
+   "ligne": 669,
+   "passages": [
+    [
+     667,
+     669
+    ]
+   ],
+   "citation": "ModuleNotFoundError: No module named 'distutils'",
+   "cause": "Python 3.12 n'a plus le module distutils, dont le setuptools employé pour construire numpy 1.25.2 (demandé par pandas 2.0.3) a encore besoin."
+  },
+  {
+   "id": "DEP-N3",
+   "famille": "dependances",
+   "famille_figshare": null,
+   "rang": 22,
+   "depot": "yutto-dev/yutto",
+   "execution": "https://github.com/yutto-dev/yutto/actions/runs/6805887480",
+   "date": "2023-11-09T00:51:46Z",
+   "journal": {
+    "archive": "logs/yutto-dev/yutto/Latest_Release_Test_8860/872-1.tar.gz",
+    "position": 141333684973,
+    "taille": 100394,
+    "sha256": "d2cb21b3b66a942450ea949f3d6b8e9da4e4cf075ef630ee90f45d46dd6a4658",
+    "fichier": "3_Python 3.12 on x64 latest release test.txt"
+   },
+   "job": "Python 3.12 on x64 latest release test",
+   "etape": {
+    "commande": "pip install yutto",
+    "debut": "2023-11-09T00:51:17Z",
+    "fin": "2023-11-09T00:51:36Z",
+    "premiere_ligne": 597,
+    "derniere_ligne": 884
+   },
+   "ligne": 844,
+   "passages": [
+    [
+     683,
+     686
+    ],
+    [
+     843,
+     860
+    ],
+    [
+     865,
+     865
+    ],
+    [
+     879,
+     880
+    ]
+   ],
+   "citation": "aiohttp/_websocket.c:3042:53: error: ‘PyLongObject’ {aka ‘struct _longobject’} has no member named ‘ob_digit’",
+   "cause": "La version d'aiohttp demandée par yutto ne se compile pas sous Python 3.12."
+  },
+  {
+   "id": "DEP-N4",
+   "famille": "dependances",
+   "famille_figshare": null,
+   "rang": 26,
+   "depot": "havenweb/haven",
+   "execution": "https://github.com/havenweb/haven/actions/runs/6614567527",
+   "date": "2023-10-23T14:19:39Z",
+   "journal": {
+    "archive": "logs/havenweb/haven/Tests_e5c9/100-1.tar.gz",
+    "position": 74085247838,
+    "taille": 43827,
+    "sha256": "90d3ab0bd350bfab3e233b170a46b02ded8aabeb1afd560e564f2a60586a8f39",
+    "fichier": "0_build.txt"
+   },
+   "job": "build",
+   "etape": {
+    "commande": "bin/rails test",
+    "debut": "2023-10-23T14:19:18Z",
+    "fin": "2023-10-23T14:19:34Z",
+    "premiere_ligne": 841,
+    "derniere_ligne": 1492
+   },
+   "ligne": 873,
+   "passages": [
+    [
+     867,
+     868
+    ],
+    [
+     873,
+     874
+    ]
+   ],
+   "citation": "Selenium::WebDriver::Error::SessionNotCreatedError: session not created: This version of ChromeDriver only supports Chrome version 115",
+   "cause": "Le ChromeDriver installé (115) ne pilote pas la version de Chrome présente (118)."
+  },
+  {
+   "id": "DEP-N5",
+   "famille": "dependances",
+   "famille_figshare": null,
+   "rang": 27,
+   "depot": "jbangdev/jbang",
+   "execution": "https://github.com/jbangdev/jbang/actions/runs/6763215183",
+   "date": "2023-11-05T19:07:52Z",
+   "journal": {
+    "archive": "logs/jbangdev/jbang/ci_build_5e98/3629-1.tar.gz",
+    "position": 79687467043,
+    "taille": 33449,
+    "sha256": "c36cc1a7b78a3dcd6b86c79e42179b8d915bc95ea1ed422e16cd602980b3b485",
+    "fichier": "0_build-and-testing (ubuntu-latest).txt"
+   },
+   "job": "build-and-testing (ubuntu-latest)",
+   "etape": {
+    "commande": "./gradlew --no-daemon clean build installDist --build-cache --scan -s",
+    "debut": "2023-11-05T19:06:51Z",
+    "fin": "2023-11-05T19:07:38Z",
+    "premiere_ligne": 212,
+    "derniere_ligne": 472
+   },
+   "ligne": 241,
+   "passages": [
+    [
+     240,
+     244
+    ],
+    [
+     251,
+     251
+    ],
+    [
+     421,
+     421
+    ],
+    [
+     427,
+     427
+    ],
+    [
+     454,
+     455
+    ]
+   ],
+   "citation": "> Failed to apply plugin 'com.github.breadmoirai.github-release'.",
+   "cause": "Le plugin Gradle github-release 2.5.1 ne peut pas s'appliquer avec cette version de Gradle : il appelle une méthode qui n'existe pas."
+  },
+  {
+   "id": "TST-N1",
+   "famille": "tests",
+   "famille_figshare": null,
+   "rang": 5,
+   "depot": "keenon/nimblephysics",
+   "execution": "https://github.com/keenon/nimblephysics/actions/runs/6424986764",
+   "date": "2023-10-05T23:15:35Z",
+   "journal": {
+    "archive": "logs/keenon/nimblephysics/Tests_e5c9/1344-1.tar.gz",
+    "position": 83177988405,
+    "taille": 73342,
+    "sha256": "75d5a253dfdab6a39e19be24bd5e563ee2ea34b9cb0e6cb161df7c1d1d2b9db9",
+    "fichier": "1_Ubuntu CI (1).txt"
+   },
+   "job": "Ubuntu CI (1)",
+   "etape": {
+    "commande": "cd build && ctest -T Test",
+    "debut": "2023-10-05T23:03:42Z",
+    "fin": "2023-10-05T23:15:30Z",
+    "premiere_ligne": 2107,
+    "derniere_ligne": 2395
+   },
+   "ligne": 2172,
+   "passages": [
+    [
+     2172,
+     2172
+    ],
+    [
+     2393,
+     2393
+    ]
+   ],
+   "citation": "28/135 Test #28: test_DifferentialDynamics ................***Failed 2.95 sec",
+   "cause": "Le test test_DifferentialDynamics échoue."
+  },
+  {
+   "id": "TST-N2",
+   "famille": "tests",
+   "famille_figshare": null,
+   "rang": 6,
+   "depot": "doka-guide/platform",
+   "execution": "https://github.com/doka-guide/platform/actions/runs/6823686284",
+   "date": "2023-11-10T10:31:29Z",
+   "journal": {
+    "archive": "logs/doka-guide/platform/Product_Deploy_587c/299-1.tar.gz",
+    "position": 57381287817,
+    "taille": 29792,
+    "sha256": "b2ce414aa4afd71c5feb64f66a6f820c852b226d37319921da16f31cf972acec",
+    "fichier": "0_deploy.txt"
+   },
+   "job": "deploy",
+   "etape": {
+    "commande": "cp .env.example .env",
+    "debut": "2023-11-10T10:31:23Z",
+    "fin": "2023-11-10T10:31:25Z",
+    "premiere_ligne": 1030,
+    "derniere_ligne": 1069
+   },
+   "ligne": 1057,
+   "passages": [
+    [
+     1055,
+     1060
+    ]
+   ],
+   "citation": "[11ty] Original error stack trace: TypeError: Cannot read properties of undefined (reading 'angle')",
+   "cause": "Le code du site lit « angle » sur une valeur absente, dans badge-constructor.js."
+  },
+  {
+   "id": "TST-N3",
+   "famille": "tests",
+   "famille_figshare": null,
+   "rang": 17,
+   "depot": "iotaledger/hornet",
+   "execution": "https://github.com/iotaledger/hornet/actions/runs/6658753952",
+   "date": "2023-10-26T19:21:07Z",
+   "journal": {
+    "archive": "logs/iotaledger/hornet/Integration_Tests_f0ef/2281-1.tar.gz",
+    "position": 78490029047,
+    "taille": 127183,
+    "sha256": "26ba05ab5916119cf844389d1fb82b6fdb8fa4e55d69d20a091d8fdfc3eaaa87",
+    "fichier": "0_autopeering.txt"
+   },
+   "job": "autopeering",
+   "etape": {
+    "commande": "docker compose -f integration-tests/tester/docker-compose.yml up --abort-on-container-exit --exit-code-from tester --build",
+    "debut": "2023-10-26T19:19:02Z",
+    "fin": "2023-10-26T19:20:22Z",
+    "premiere_ligne": 644,
+    "derniere_ligne": 674
+   },
+   "ligne": 665,
+   "passages": [
+    [
+     664,
+     666
+    ]
+   ],
+   "citation": "tester | framework/docker.go:155:60: cannot use &duration (value of type *\"time\".Duration) as container.StopOptions value in argument to d.client.ContainerStop",
+   "cause": "Le code des tests ne compile plus : ContainerStop attend une autre valeur que &duration."
+  },
+  {
+   "id": "TST-N4",
+   "famille": "tests",
+   "famille_figshare": null,
+   "rang": 18,
+   "depot": "wenet-e2e/wetts",
+   "execution": "https://github.com/wenet-e2e/wetts/actions/runs/6825564981",
+   "date": "2023-11-10T13:42:23Z",
+   "journal": {
+    "archive": "logs/wenet-e2e/wetts/Lint_93d8/376-1.tar.gz",
+    "position": 138195245712,
+    "taille": 48792,
+    "sha256": "87ac8ab0d3243cbaf9fae14b0ccb2f6dcd112fdb6a6e19f66aafd8eb39b6f836",
+    "fichier": "0_flake8-py3.txt"
+   },
+   "job": "flake8-py3",
+   "etape": {
+    "commande": "set -eux",
+    "debut": "2023-11-10T13:42:13Z",
+    "fin": "2023-11-10T13:42:19Z",
+    "premiere_ligne": 531,
+    "derniere_ligne": 596
+   },
+   "ligne": 584,
+   "passages": [
+    [
+     584,
+     595
+    ]
+   ],
+   "citation": "./wetts/vits/models.py:431:25: E712 comparison to True should be 'if cond is True:' or 'if cond:'",
+   "cause": "flake8 relève douze écarts de style dans wetts/vits/models.py et stft.py."
+  },
+  {
+   "id": "TST-N5",
+   "famille": "tests",
+   "famille_figshare": null,
+   "rang": 20,
+   "depot": "splunk/security_content",
+   "execution": "https://github.com/splunk/security_content/actions/runs/6504116989",
+   "date": "2023-10-13T05:49:37Z",
+   "journal": {
+    "archive": "logs/splunk/security_content/detection_smoketesting_6571/169-1.tar.gz",
+    "position": 126493805366,
+    "taille": 242644,
+    "sha256": "626e646f1285c23e3fc854faaaab8fd5eb7526831efe27cc03d50f9e252bc38a",
+    "fichier": "1_docker-detection-smoketest (1).txt"
+   },
+   "job": "docker-detection-smoketest (1)",
+   "etape": {
+    "commande": "source .venv/bin/activate",
+    "debut": "2023-10-13T05:49:33Z",
+    "fin": "2023-10-13T05:49:33Z",
+    "premiere_ligne": 5790,
+    "derniere_ligne": 5813
+   },
+   "ligne": 5801,
+   "passages": [
+    [
+     5800,
+     5805
+    ],
+    [
+     5808,
+     5812
+    ]
+   ],
+   "citation": "security_content/detections/detections/deprecated/prohibited_software_on_endpoint.yml",
+   "cause": "Les cinq tests de détection sont en erreur."
+  },
+  {
+   "id": "DOC-N1",
+   "famille": "docker",
+   "famille_figshare": null,
+   "rang": 1,
+   "depot": "doctrine/coding-standard",
+   "execution": "https://github.com/doctrine/coding-standard/actions/runs/6835560836",
+   "date": "2023-11-11T17:15:32Z",
+   "journal": {
+    "archive": "logs/doctrine/coding-standard/Continuous_Integration_77c8/1863-1.tar.gz",
+    "position": 57241213878,
+    "taille": 215616,
+    "sha256": "ca33bf8da10e6f5ff01341b606c4a8f5a38442e247135f38572bd3441287743a",
+    "fichier": "0_Validate against schema (7.2).txt"
+   },
+   "job": "Validate against schema (7.2)",
+   "etape": {
+    "commande": "./.docker/validate-against-schema",
+    "debut": "2023-11-11T17:15:09Z",
+    "fin": "2023-11-11T17:15:15Z",
+    "premiere_ligne": 520,
+    "derniere_ligne": 558
+   },
+   "ligne": 546,
+   "passages": [
+    [
+     546,
+     546
+    ],
+    [
+     556,
+     556
+    ]
+   ],
+   "citation": "#3 ERROR: failed to authorize: failed to fetch oauth <secret> \"<ref> EOF",
+   "cause": "L'image de base alpine:3.17.3 ne peut pas être lue : la demande d'autorisation au registre est coupée."
+  },
+  {
+   "id": "DOC-N2",
+   "famille": "docker",
+   "famille_figshare": null,
+   "rang": 9,
+   "depot": "choderalab/espaloma",
+   "execution": "https://github.com/choderalab/espaloma/actions/runs/6278277252",
+   "date": "2023-09-22T19:23:52Z",
+   "journal": {
+    "archive": "logs/choderalab/espaloma/Create_and_publish_a_Docker_image_5ba7/8-1.tar.gz",
+    "position": 49318557470,
+    "taille": 33235,
+    "sha256": "da9a61cab1a4b13c159b265022b4a8af2841f0675ea42d6fddacaecf4dc55ae9",
+    "fichier": "1_build-and-push-image.txt"
+   },
+   "job": "build-and-push-image",
+   "etape": {
+    "commande": "docker/build-push-action@v4",
+    "debut": "2023-09-22T19:23:25Z",
+    "fin": "2023-09-22T19:23:48Z",
+    "premiere_ligne": 824,
+    "derniere_ligne": 1035
+   },
+   "ligne": 1017,
+   "passages": [
+    [
+     1015,
+     1018
+    ],
+    [
+     1022,
+     1025
+    ]
+   ],
+   "citation": "#6 18.29 └─ espaloma 0.3.2 does not exist (perhaps a typo or a missing channel).",
+   "cause": "La version 0.3.2 d'espaloma n'existe pas dans les canaux conda donnés au Dockerfile."
+  },
+  {
+   "id": "DOC-N3",
+   "famille": "docker",
+   "famille_figshare": null,
+   "rang": 13,
+   "depot": "buildpacks/samples",
+   "execution": "https://github.com/buildpacks/samples/actions/runs/6705021359",
+   "date": "2023-10-31T10:17:40Z",
+   "journal": {
+    "archive": "logs/buildpacks/samples/Build_and_Deploy_45d4/491-1.tar.gz",
+    "position": 46655350515,
+    "taille": 71751,
+    "sha256": "cfc29f89f03c41aeafb8a07b4ba5aff972e98c6124076adea68c021457fd05b3",
+    "fichier": "0_build-deploy-linux.txt"
+   },
+   "job": "build-deploy-linux",
+   "etape": {
+    "commande": "PACK_CMD=./pack make build-linux",
+    "debut": "2023-10-31T10:13:00Z",
+    "fin": "2023-10-31T10:13:00Z",
+    "premiere_ligne": 511,
+    "derniere_ligne": 519
+   },
+   "ligne": 516,
+   "passages": [
+    [
+     516,
+     516
+    ]
+   ],
+   "citation": "make: pack: No such file or directory",
+   "cause": "La commande pack, qui construit les images, est introuvable là où le Makefile l'appelle."
+  },
+  {
+   "id": "DOC-N4",
+   "famille": "docker",
+   "famille_figshare": null,
+   "rang": 24,
+   "depot": "crazy-max/ghaction-import-gpg",
+   "execution": "https://github.com/crazy-max/ghaction-import-gpg/actions/runs/6649868101",
+   "date": "2023-10-26T05:28:46Z",
+   "journal": {
+    "archive": "logs/crazy-max/ghaction-import-gpg/validate_133c/62-1.tar.gz",
+    "position": 52704067491,
+    "taille": 35288,
+    "sha256": "39d4ce97da597a7c10ef38ee65f556782d53d29ccd5ce78bf50d32ffd263b750",
+    "fichier": "1_validate (build-validate).txt"
+   },
+   "job": "validate (build-validate)",
+   "etape": {
+    "commande": "docker/bake-action@v4",
+    "debut": "2023-10-26T05:27:32Z",
+    "fin": "2023-10-26T05:28:35Z",
+    "premiere_ligne": 123,
+    "derniere_ligne": 375
+   },
+   "ligne": 349,
+   "passages": [
+    [
+     349,
+     351
+    ],
+    [
+     355,
+     357
+    ]
+   ],
+   "citation": "#14 0.289 ERROR: Build result differs. Please build first with \"docker buildx bake build\"",
+   "cause": "L'étape de contrôle de l'image constate que le dossier dist n'a pas été reconstruit avec les sources."
+  },
+  {
+   "id": "DOC-N5",
+   "famille": "docker",
+   "famille_figshare": null,
+   "rang": 91,
+   "depot": "keep-starknet-strange/madara",
+   "execution": "https://github.com/keep-starknet-strange/madara/actions/runs/6666075269",
+   "date": "2023-10-27T11:17:57Z",
+   "journal": {
+    "archive": "logs/keep-starknet-strange/madara/Workflow_Release_c942/25-1.tar.gz",
+    "position": 83187105697,
+    "taille": 581904,
+    "sha256": "a5fa021a26e7115a61deba34a2abd9ef7e61bd08e7a3757bb0d40ffab8638f2b",
+    "fichier": "0_Docker release build  build (linuxamd64).txt"
+   },
+   "job": "Docker release build  build (linuxamd64)",
+   "etape": {
+    "commande": "docker/build-push-action@v4",
+    "debut": "2023-10-27T10:33:43Z",
+    "fin": "2023-10-27T10:36:52Z",
+    "premiere_ligne": 1123,
+    "derniere_ligne": 3807
+   },
+   "ligne": 3676,
+   "passages": [
+    [
+     3676,
+     3781
+    ],
+    [
+     3787,
+     3794
+    ]
+   ],
+   "citation": "#13 97.16 Error: protoc failed: google/protobuf/descriptor.proto: File not found.",
+   "cause": "Les fichiers google/protobuf/*.proto manquent dans l'image, donc la compilation de celestia-proto échoue."
+  },
+  {
+   "id": "DPL-N1",
+   "famille": "deploiement_configuration",
+   "famille_figshare": null,
+   "rang": 4,
+   "depot": "swimlane/ngx-charts",
+   "execution": "https://github.com/swimlane/ngx-charts/actions/runs/6798376067",
+   "date": "2023-11-08T12:48:16Z",
+   "journal": {
+    "archive": "logs/swimlane/ngx-charts/Build_Test_and_Deploy_2735/232-1.tar.gz",
+    "position": 129301623222,
+    "taille": 22707,
+    "sha256": "adc9eddd4b18f1c93d3003ca4b7d4ae1ff3c13f405c0c6c824d093915096b509",
+    "fichier": "0_build.txt"
+   },
+   "job": "build",
+   "etape": {
+    "commande": "npm run deploy -- --name=\"Swimlane\" --email=\"swimlane-devops@swimlane.com\"",
+    "debut": "2023-11-08T12:47:13Z",
+    "fin": "2023-11-08T12:48:12Z",
+    "premiere_ligne": 658,
+    "derniere_ligne": 737
+   },
+   "ligne": 734,
+   "passages": [
+    [
+     734,
+     735
+    ]
+   ],
+   "citation": "❌ An error occurred when trying to deploy:",
+   "cause": "La publication du site sur gh-pages échoue, sans détail donné par l'outil."
+  },
+  {
+   "id": "DPL-N2",
+   "famille": "deploiement_configuration",
+   "famille_figshare": null,
+   "rang": 7,
+   "depot": "Laravel-Backpack/CRUD",
+   "execution": "https://github.com/Laravel-Backpack/CRUD/actions/runs/6469728805",
+   "date": "2023-10-10T13:05:46Z",
+   "journal": {
+    "archive": "logs/Laravel-Backpack/CRUD/Add_new_bugs_PRs_to_This_Week_project_be56/868-1.tar.gz",
+    "position": 12258816554,
+    "taille": 1576,
+    "sha256": "c56ca471b9efd9084ccfc16be6355c9d91ba470ce1543c77cd2c3be41ff6de18",
+    "fichier": "1_Add new bugs and PRs to This Week project (1).txt"
+   },
+   "job": "Add new bugs and PRs to This Week project (1)",
+   "etape": {
+    "commande": "actions/add-to-project@main",
+    "debut": "2023-10-10T13:05:43Z",
+    "fin": "2023-10-10T13:05:43Z",
+    "premiere_ligne": 30,
+    "derniere_ligne": 34
+   },
+   "ligne": 34,
+   "passages": [
+    [
+     34,
+     34
+    ]
+   ],
+   "citation": "##[error]Input required and not supplied: github-token",
+   "cause": "Le paramètre github-token est vide : le secret attendu n'est pas fourni."
+  },
+  {
+   "id": "DPL-N3",
+   "famille": "deploiement_configuration",
+   "famille_figshare": null,
+   "rang": 8,
+   "depot": "DapperLib/DapperAOT",
+   "execution": "https://github.com/DapperLib/DapperAOT/actions/runs/6303970201",
+   "date": "2023-09-25T19:36:04Z",
+   "journal": {
+    "archive": "logs/DapperLib/DapperAOT/_NET_357e/174-1.tar.gz",
+    "position": 5694598529,
+    "taille": 28147,
+    "sha256": "08ec09781ecc6a9d05e368ce0df7a973cf5a953ea50fd4db4b512a40b5b3d14c",
+    "fichier": "1_build.txt"
+   },
+   "job": "build",
+   "etape": {
+    "commande": "dotnet nuget push src/Dapper.AOT/bin/Release/Dapper.AOT.${NBGV_NuGetPackageVersion}.nupkg --source https://www.myget.org/F/dapper/api/v2/package --api-key ${MYGETAPIKEY}",
+    "debut": "2023-09-25T19:34:23Z",
+    "fin": "2023-09-25T19:34:24Z",
+    "premiere_ligne": 848,
+    "derniere_ligne": 911
+   },
+   "ligne": 886,
+   "passages": [
+    [
+     886,
+     886
+    ],
+    [
+     889,
+     889
+    ]
+   ],
+   "citation": "Required argument missing for option: '--api-key'.",
+   "cause": "La clé de publication NuGet est vide : le secret attendu n'est pas fourni."
+  },
+  {
+   "id": "DPL-N4",
+   "famille": "deploiement_configuration",
+   "famille_figshare": null,
+   "rang": 11,
+   "depot": "vastxie/Happy-ChatGPT",
+   "execution": "https://github.com/vastxie/Happy-ChatGPT/actions/runs/5688660408",
+   "date": "2023-07-28T05:44:44Z",
+   "journal": {
+    "archive": "logs/vastxie/Happy-ChatGPT/build_docker_872e/2-1.tar.gz",
+    "position": 135819160513,
+    "taille": 21262,
+    "sha256": "0aa5b2d7dfe5dbd5a2c94c941593e4c33b4b5cae504dbeea48b3819c41384c2d",
+    "fichier": "1_Build docker (1).txt"
+   },
+   "job": "Build docker (1)",
+   "etape": {
+    "commande": "docker/login-action@v2",
+    "debut": "2023-07-28T05:44:40Z",
+    "fin": "2023-07-28T05:44:40Z",
+    "premiere_ligne": 695,
+    "derniere_ligne": 700
+   },
+   "ligne": 700,
+   "passages": [
+    [
+     700,
+     700
+    ]
+   ],
+   "citation": "##[error]Username and password required",
+   "cause": "L'identifiant et le mot de passe du registre d'images ne sont pas fournis."
+  },
+  {
+   "id": "DPL-N5",
+   "famille": "deploiement_configuration",
+   "famille_figshare": null,
+   "rang": 28,
+   "depot": "beetbox/beets",
+   "execution": "https://github.com/beetbox/beets/actions/runs/6757565236",
+   "date": "2023-11-04T22:37:42Z",
+   "journal": {
+    "archive": "logs/beetbox/beets/Verify_changelog_updated_ed00/4-1.tar.gz",
+    "position": 44286677209,
+    "taille": 6792,
+    "sha256": "095ede44e52a1ffccdca4612388dd50519090e460e14879b01b95149f67bb46c",
+    "fichier": "0_check_changes.txt"
+   },
+   "job": "check_changes",
+   "etape": {
+    "commande": "thollander/actions-comment-pull-request@v2",
+    "debut": "2023-11-04T22:37:37Z",
+    "fin": "2023-11-04T22:37:38Z",
+    "premiere_ligne": 220,
+    "derniere_ligne": 233
+   },
+   "ligne": 233,
+   "passages": [
+    [
+     233,
+     233
+    ]
+   ],
+   "citation": "##[error]Resource not accessible by integration",
+   "cause": "Le jeton n'a pas le droit d'écrire un commentaire sur cette demande de fusion."
+  }
+ ],
+ "sains": [
+  {
+   "id": "SAI-N1",
+   "famille": "saines",
+   "rang": 0,
+   "depot": "opensearch-project/OpenSearch-Dashboards",
+   "execution": "https://github.com/opensearch-project/OpenSearch-Dashboards/actions/runs/6437607609",
+   "date": "2023-10-07T00:06:10Z",
+   "journal": {
+    "archive": "logs/opensearch-project/OpenSearch-Dashboards/Link_Checker_b480/4472-1.tar.gz",
+    "position": 104081761435,
+    "taille": 24358,
+    "sha256": "bdc926df10a1050fed6a52e1922160464b6b7d54efb63da0ed62db68243a17f4",
+    "fichier": "1_linkchecker.txt"
+   },
+   "job": "linkchecker",
+   "etape": {
+    "commande": "lycheeverse/lychee-action@v1.0.9",
+    "debut": "2023-10-07T00:05:54Z",
+    "fin": "2023-10-07T00:06:06Z",
+    "premiere_ligne": 709,
+    "derniere_ligne": 746
+   }
+  },
+  {
+   "id": "SAI-N2",
+   "famille": "saines",
+   "rang": 1,
+   "depot": "kubernetes-sigs/cluster-api-provider-nested",
+   "execution": "https://github.com/kubernetes-sigs/cluster-api-provider-nested/actions/runs/6159047336",
+   "date": "2023-09-18T15:46:25Z",
+   "journal": {
+    "archive": "logs/kubernetes-sigs/cluster-api-provider-nested/golangci_lint_ab15/189-2.tar.gz",
+    "position": 84956454193,
+    "taille": 35099,
+    "sha256": "159a69866d8e50218a266e5cb45dff0103da1bf38bba55085fa031ca9a012eea",
+    "fichier": "1_lint.txt"
+   },
+   "job": "lint",
+   "etape": {
+    "commande": "golangci/golangci-lint-action@v3.2.0",
+    "debut": "2023-09-18T15:41:24Z",
+    "fin": "2023-09-18T15:43:16Z",
+    "premiere_ligne": 593,
+    "derniere_ligne": 616
+   }
+  },
+  {
+   "id": "SAI-N3",
+   "famille": "saines",
+   "rang": 2,
+   "depot": "graphql-dotnet/authorization",
+   "execution": "https://github.com/graphql-dotnet/authorization/actions/runs/6620371010",
+   "date": "2023-10-23T23:56:54Z",
+   "journal": {
+    "archive": "logs/graphql-dotnet/authorization/CodeQL_analysis_df7f/317-1.tar.gz",
+    "position": 72464170171,
+    "taille": 82321,
+    "sha256": "81e9b15cb85912d0e1b47aeb4b8f9da67e94632de3d617da9d0127ebd1a8a940",
+    "fichier": "0_analyze.txt"
+   },
+   "job": "analyze",
+   "etape": {
+    "commande": "github/codeql-action/analyze@v2",
+    "debut": "2023-10-23T23:55:31Z",
+    "fin": "2023-10-23T23:56:47Z",
+    "premiere_ligne": 1053,
+    "derniere_ligne": 2211
+   }
+  },
+  {
+   "id": "SAI-N4",
+   "famille": "saines",
+   "rang": 3,
+   "depot": "swaggest/rest",
+   "execution": "https://github.com/swaggest/rest/actions/runs/6693998262",
+   "date": "2023-10-30T14:10:44Z",
+   "journal": {
+    "archive": "logs/swaggest/rest/test_examples_56af/377-1.tar.gz",
+    "position": 129161325796,
+    "taille": 17309,
+    "sha256": "6edf71ad43a2cea69ef1e3c297bb77585ab00536adcd25632496000deefc97dc",
+    "fichier": "0_test (1.20.x).txt"
+   },
+   "job": "test (1.20.x)",
+   "etape": {
+    "commande": "cd _examples && go test -race ./...",
+    "debut": "2023-10-30T14:09:13Z",
+    "fin": "2023-10-30T14:10:12Z",
+    "premiere_ligne": 536,
+    "derniere_ligne": 617
+   }
+  },
+  {
+   "id": "SAI-N5",
+   "famille": "saines",
+   "rang": 7,
+   "depot": "nextcloud/spreed",
+   "execution": "https://github.com/nextcloud/spreed/actions/runs/6855990117",
+   "date": "2023-11-13T21:34:31Z",
+   "journal": {
+    "archive": "logs/nextcloud/spreed/Static_analysis_8397/16960-1.tar.gz",
+    "position": 99179759126,
+    "taille": 24795,
+    "sha256": "340b404c14e1bc54b174d9dce18d96eae5b3f8e27e19b27b401993993eccb992",
+    "fichier": "0_Nextcloud.txt"
+   },
+   "job": "Nextcloud",
+   "etape": {
+    "commande": "composer run psalm",
+    "debut": "2023-11-13T21:34:10Z",
+    "fin": "2023-11-13T21:34:24Z",
+    "premiere_ligne": 809,
+    "derniere_ligne": 830
+   }
+  }
+ ],
+ "autres": [
+  {
+   "id": "NAT-29",
+   "famille": "tests",
+   "rang": 29,
+   "depot": "holgern/pyedflib",
+   "execution": "https://github.com/holgern/pyedflib/actions/runs/6802131894",
+   "date": "2023-11-08T17:56:33Z",
+   "journal": {
+    "archive": "logs/holgern/pyedflib/Run_tests_3f6d/201-1.tar.gz",
+    "position": 74939365628,
+    "taille": 305946,
+    "sha256": "7b0a02ba9ff95adbb8f8741bb1f0a006b1ef43bdfaa3c8c20b20f1d2f5ab3610",
+    "fichier": "2_run (ubuntu-latest, 3.9).txt"
+   },
+   "job": "run (ubuntu-latest, 3.9)",
+   "etape": {
+    "commande": "pip install pytest",
+    "debut": "2023-11-08T17:55:50Z",
+    "fin": "2023-11-08T17:56:12Z",
+    "premiere_ligne": 459,
+    "derniere_ligne": 672
+   }
+  },
+  {
+   "id": "NAT-32",
+   "famille": "tests",
+   "rang": 32,
+   "depot": "rclex/rclex",
+   "execution": "https://github.com/rclex/rclex/actions/runs/6667327529",
+   "date": "2023-10-27T12:47:47Z",
+   "journal": {
+    "archive": "logs/rclex/rclex/ci_latest_4828/60-1.tar.gz",
+    "position": 117125568694,
+    "taille": 69742,
+    "sha256": "2bfc3c4c2741de647b6932e2dfe40cb631eaff9f7bcb46fe3aa2e2b90fc979dc",
+    "fichier": "0_test (latest).txt"
+   },
+   "job": "test (latest)",
+   "etape": {
+    "commande": "source /opt/ros/${ROS_DISTRO}/setup.bash",
+    "debut": "2023-10-27T12:43:36Z",
+    "fin": "2023-10-27T12:44:05Z",
+    "premiere_ligne": 648,
+    "derniere_ligne": 733
+   }
+  },
+  {
+   "id": "NAT-34",
+   "famille": "dependances",
+   "rang": 34,
+   "depot": "Slicer/Slicer",
+   "execution": "https://github.com/Slicer/Slicer/actions/runs/6014988402",
+   "date": "2023-08-29T16:33:12Z",
+   "journal": {
+    "archive": "logs/Slicer/Slicer/CodeQL_8275/1-1.tar.gz",
+    "position": 23104328689,
+    "taille": 158104,
+    "sha256": "2bf8a5040790891942600fdf7d49959ff0360d65a23ad212e06dd47724b7158c",
+    "fichier": "1_Analyze (cpp).txt"
+   },
+   "job": "Analyze (cpp)",
+   "etape": {
+    "commande": "github/codeql-action/autobuild@v2",
+    "debut": "2023-08-29T16:30:05Z",
+    "fin": "2023-08-29T16:30:09Z",
+    "premiere_ligne": 789,
+    "derniere_ligne": 909
+   }
+  },
+  {
+   "id": "NAT-37",
+   "famille": "deploiement_configuration",
+   "rang": 37,
+   "depot": "10up/simple-local-avatars",
+   "execution": "https://github.com/10up/simple-local-avatars/actions/runs/6469562784",
+   "date": "2023-10-10T12:54:18Z",
+   "journal": {
+    "archive": "logs/10up/simple-local-avatars/Build_and_Tag_7eea/10-1.tar.gz",
+    "position": 130981254,
+    "taille": 8750,
+    "sha256": "f003853a7963bb98839a9ae3a9e9ea4d4ffea186d892b0e342fb23913dbc31fc",
+    "fichier": "1_Release.txt"
+   },
+   "job": "Release",
+   "etape": {
+    "commande": "echo \"Releasing version $VERSION ...\"",
+    "debut": "2023-10-10T12:54:12Z",
+    "fin": "2023-10-10T12:54:12Z",
+    "premiere_ligne": 305,
+    "derniere_ligne": 329
+   }
+  },
+  {
+   "id": "NAT-38",
+   "famille": "tests",
+   "rang": 38,
+   "depot": "eosphoros-ai/DB-GPT",
+   "execution": "https://github.com/eosphoros-ai/DB-GPT/actions/runs/6807991751",
+   "date": "2023-11-09T05:58:55Z",
+   "journal": {
+    "archive": "logs/eosphoros-ai/DB-GPT/Pylint_0d69/873-1.tar.gz",
+    "position": 61578195867,
+    "taille": 33398,
+    "sha256": "2722b63633d39be36bc406a76eea27e6f765ca7a53df8e3ca6ddc0ac802814b0",
+    "fichier": "0_build (3.8).txt"
+   },
+   "job": "build (3.8)",
+   "etape": {
+    "commande": "black . --check",
+    "debut": "2023-11-09T05:58:48Z",
+    "fin": "2023-11-09T05:58:52Z",
+    "premiere_ligne": 573,
+    "derniere_ligne": 584
+   }
+  },
+  {
+   "id": "NAT-40",
+   "famille": "tests",
+   "rang": 40,
+   "depot": "Exa-Networks/exabgp",
+   "execution": "https://github.com/Exa-Networks/exabgp/actions/runs/6330134479",
+   "date": "2023-09-27T18:45:27Z",
+   "journal": {
+    "archive": "logs/Exa-Networks/exabgp/CI_fe8e/367-1.tar.gz",
+    "position": 7346106608,
+    "taille": 112020,
+    "sha256": "a6b1ea52204d98a94963247a6448818e177aab3d4c6c82369599a8832a0c596e",
+    "fichier": "1_build (3.7, ubuntu-latest).txt"
+   },
+   "job": "build (3.7, ubuntu-latest)",
+   "etape": {
+    "commande": "./qa/bin/functional decoding",
+    "debut": "2023-09-27T18:45:11Z",
+    "fin": "2023-09-27T18:45:14Z",
+    "premiere_ligne": 1078,
+    "derniere_ligne": 1188
+   }
+  },
+  {
+   "id": "NAT-41",
+   "famille": "tests",
+   "rang": 41,
+   "depot": "AllenDang/giu",
+   "execution": "https://github.com/AllenDang/giu/actions/runs/6283564472",
+   "date": "2023-09-23T12:09:21Z",
+   "journal": {
+    "archive": "logs/AllenDang/giu/golangci_lint_ab15/609-1.tar.gz",
+    "position": 2059882379,
+    "taille": 235368,
+    "sha256": "7ad3baf9a871027579df38cdd5dda480fa8f91a28cc3dcb8cf31835520dd8c72",
+    "fichier": "1_Lint.txt"
+   },
+   "job": "Lint",
+   "etape": {
+    "commande": "golangci/golangci-lint-action@v3",
+    "debut": "2023-09-23T12:08:25Z",
+    "fin": "2023-09-23T12:09:15Z",
+    "premiere_ligne": 163,
+    "derniere_ligne": 10061
+   }
+  },
+  {
+   "id": "NAT-42",
+   "famille": "tests",
+   "rang": 42,
+   "depot": "lunarphp/lunar",
+   "execution": "https://github.com/lunarphp/lunar/actions/runs/5597821537",
+   "date": "2023-07-19T10:12:47Z",
+   "journal": {
+    "archive": "logs/lunarphp/lunar/Postgres_Tests_aa85/4-1.tar.gz",
+    "position": 89084654322,
+    "taille": 37217,
+    "sha256": "26ee506343fe6315482372936987a2f8a7b20167d85acadb2472d3b21f830eb4",
+    "fichier": "1_phpunit (1).txt"
+   },
+   "job": "phpunit (1)",
+   "etape": {
+    "commande": "DB_CONNECTION=pgsql DB_HOST=postgres DB_DATABASE=test DB_USERNAME=root DB_PASSWORD=password vendor/bin/phpunit",
+    "debut": "2023-07-19T10:12:38Z",
+    "fin": "2023-07-19T10:12:44Z",
+    "premiere_ligne": 1187,
+    "derniere_ligne": 1316
+   }
+  },
+  {
+   "id": "NAT-43",
+   "famille": "dependances",
+   "rang": 43,
+   "depot": "maplibre/maplibre-rs",
+   "execution": "https://github.com/maplibre/maplibre-rs/actions/runs/6740802633",
+   "date": "2023-11-03T03:26:46Z",
+   "journal": {
+    "archive": "logs/maplibre/maplibre-rs/Build_Deploy_1277/226-1.tar.gz",
+    "position": 89847744078,
+    "taille": 1008342,
+    "sha256": "c2c9af2343275604d8463e5e7ce556ef96acf3fecd478ffc3359bbefe491d288",
+    "fichier": "0_library-web-webgl  Build.txt"
+   },
+   "job": "library-web-webgl  Build",
+   "etape": {
+    "commande": "just web-lib build --release --webgl ",
+    "debut": "2023-11-03T03:12:27Z",
+    "fin": "2023-11-03T03:13:36Z",
+    "premiere_ligne": 1399,
+    "derniere_ligne": 1609
+   }
+  },
+  {
+   "id": "NAT-46",
+   "famille": "tests",
+   "rang": 46,
+   "depot": "blaylockbk/Herbie",
+   "execution": "https://github.com/blaylockbk/Herbie/actions/runs/6321290228",
+   "date": "2023-09-27T04:30:44Z",
+   "journal": {
+    "archive": "logs/blaylockbk/Herbie/Tests_Python__d395/120-1.tar.gz",
+    "position": 45210161897,
+    "taille": 113214,
+    "sha256": "a0c06c600c08b5e3042afddbaf925da85c0454af047d219f4119a4bea777241c",
+    "fichier": "3_Python 3.11 on OS ubuntu-latest.txt"
+   },
+   "job": "Python 3.11 on OS ubuntu-latest",
+   "etape": {
+    "commande": "pytest",
+    "debut": "2023-09-27T04:12:43Z",
+    "fin": "2023-09-27T04:30:20Z",
+    "premiere_ligne": 744,
+    "derniere_ligne": 862
+   }
+  },
+  {
+   "id": "NAT-47",
+   "famille": "tests",
+   "rang": 47,
+   "depot": "OpenKH/OpenKh",
+   "execution": "https://github.com/OpenKH/OpenKh/actions/runs/6332714414",
+   "date": "2023-09-27T23:59:28Z",
+   "journal": {
+    "archive": "logs/OpenKH/OpenKh/_NET_357e/696-1.tar.gz",
+    "position": 17487044106,
+    "taille": 84520,
+    "sha256": "5e8513fc5eb2dd38dc02e4aebe02c238a8136dd6642d58b3893543f3a4e4a80c",
+    "fichier": "1_build.txt"
+   },
+   "job": "build",
+   "etape": {
+    "commande": "powershell -ExecutionPolicy Unrestricted ./build.ps1",
+    "debut": "2023-09-27T23:57:44Z",
+    "fin": "2023-09-27T23:59:24Z",
+    "premiere_ligne": 689,
+    "derniere_ligne": 2267
+   }
+  },
+  {
+   "id": "NAT-50",
+   "famille": "tests",
+   "rang": 50,
+   "depot": "node-modules/address",
+   "execution": "https://github.com/node-modules/address/actions/runs/6568384731",
+   "date": "2023-10-19T00:59:23Z",
+   "journal": {
+    "archive": "logs/node-modules/address/CI_fe8e/536-1.tar.gz",
+    "position": 100072574909,
+    "taille": 145053,
+    "sha256": "19de1a4856a94135512a0e03d8d8a409d3f4935e8b0e21da60d215734870417a",
+    "fichier": "9_Node.js  Test (windows-latest, 16).txt"
+   },
+   "job": "Node.js  Test (windows-latest, 16)",
+   "etape": {
+    "commande": "npm run ci",
+    "debut": "2023-10-19T00:57:01Z",
+    "fin": "2023-10-19T00:59:18Z",
+    "premiere_ligne": 232,
+    "derniere_ligne": 381
+   }
+  },
+  {
+   "id": "NAT-51",
+   "famille": "tests",
+   "rang": 51,
+   "depot": "keonik/prisma-erd-generator",
+   "execution": "https://github.com/keonik/prisma-erd-generator/actions/runs/6800508774",
+   "date": "2023-11-08T15:38:25Z",
+   "journal": {
+    "archive": "logs/keonik/prisma-erd-generator/smoke_test_fa33/342-1.tar.gz",
+    "position": 83257942662,
+    "taille": 56645,
+    "sha256": "ac0057edce2df1129083bad43270867f52fa68b615b2966f184157e587abd025",
+    "fichier": "4_smoke-test (macos-latest, 16).txt"
+   },
+   "job": "smoke-test (macos-latest, 16)",
+   "etape": {
+    "commande": "npm run test",
+    "debut": "2023-11-08T15:37:20Z",
+    "fin": "2023-11-08T15:38:02Z",
+    "premiere_ligne": 409,
+    "derniere_ligne": 496
+   }
+  },
+  {
+   "id": "NAT-52",
+   "famille": "tests",
+   "rang": 52,
+   "depot": "testcontainers/testcontainers-go",
+   "execution": "https://github.com/testcontainers/testcontainers-go/actions/runs/6808413702",
+   "date": "2023-11-09T09:16:58Z",
+   "journal": {
+    "archive": "logs/testcontainers/testcontainers-go/Main_pipeline_99bb/4789-3.tar.gz",
+    "position": 131602963358,
+    "taille": 158945,
+    "sha256": "a09b3d0617a51ed0095d9e59307153154a2ed2ea2a85dd902b3d1be23fc06c38",
+    "fichier": "0_test (1.x, ubuntu-latest)  .ubuntu-latest1.x.txt"
+   },
+   "job": "test (1.x, ubuntu-latest)  .ubuntu-latest1.x",
+   "etape": {
+    "commande": "go install gotest.tools/gotestsum@latest",
+    "debut": "2023-11-13T16:03:50Z",
+    "fin": "2023-11-13T16:08:32Z",
+    "premiere_ligne": 273,
+    "derniere_ligne": 5688
+   }
+  },
+  {
+   "id": "NAT-53",
+   "famille": "tests",
+   "rang": 53,
+   "depot": "material-components/material-web",
+   "execution": "https://github.com/material-components/material-web/actions/runs/6854869171",
+   "date": "2023-11-13T19:38:06Z",
+   "journal": {
+    "archive": "logs/material-components/material-web/Update_API_Docs_db76/144-1.tar.gz",
+    "position": 90216023603,
+    "taille": 6736,
+    "sha256": "64fa17fffec228aa1eb1b947fab61e11725905b50a2b93cc4edbc2bcec0db809",
+    "fichier": "0_check-for-doc-changes.txt"
+   },
+   "job": "check-for-doc-changes",
+   "etape": {
+    "commande": "npm run update-docs",
+    "debut": "2023-11-13T19:37:58Z",
+    "fin": "2023-11-13T19:38:02Z",
+    "premiere_ligne": 154,
+    "derniere_ligne": 186
+   }
+  },
+  {
+   "id": "NAT-56",
+   "famille": "tests",
+   "rang": 56,
+   "depot": "TeskaLabs/cysimdjson",
+   "execution": "https://github.com/TeskaLabs/cysimdjson/actions/runs/5672370745",
+   "date": "2023-07-26T18:28:11Z",
+   "journal": {
+    "archive": "logs/TeskaLabs/cysimdjson/Build_bdd2/4-1.tar.gz",
+    "position": 24381940434,
+    "taille": 56944,
+    "sha256": "8c7cffd3111e0619248c4b18c5cfccb14b241dfdcc8a4c38f560661f1cd0b84b",
+    "fichier": "2_Build wheels on windows-2019.txt"
+   },
+   "job": "Build wheels on windows-2019",
+   "etape": {
+    "commande": "pipx run --python \"C:\\hostedtoolcache\\windows\\Python\\3.11.4\\x64\\python.exe\" --spec \"D:\\a\\_actions\\pypa\\cibuildwheel\\v2.14.1\" cibuildwheel \".\" --output-dir '\"wheelhouse\"' --config-file '\"\"' --only '\"\"'",
+    "debut": "2023-07-26T18:25:08Z",
+    "fin": "2023-07-26T18:27:48Z",
+    "premiere_ligne": 247,
+    "derniere_ligne": 414
+   }
+  },
+  {
+   "id": "NAT-57",
+   "famille": "tests",
+   "rang": 57,
+   "depot": "erdogant/findpeaks",
+   "execution": "https://github.com/erdogant/findpeaks/actions/runs/6828949063",
+   "date": "2023-11-10T19:40:34Z",
+   "journal": {
+    "archive": "logs/erdogant/findpeaks/Pytest_for_findpeaks_aa39/98-1.tar.gz",
+    "position": 61797774546,
+    "taille": 51716,
+    "sha256": "1fd0be16b45fba72de9de23d2b60d05a80a3d500e66059e300d4f744e7c22df3",
+    "fichier": "0_Pytest (3.8, ubuntu-latest).txt"
+   },
+   "job": "Pytest (3.8, ubuntu-latest)",
+   "etape": {
+    "commande": "pytest",
+    "debut": "2023-11-10T19:39:35Z",
+    "fin": "2023-11-10T19:40:30Z",
+    "premiere_ligne": 670,
+    "derniere_ligne": 856
+   }
+  },
+  {
+   "id": "NAT-60",
+   "famille": "dependances",
+   "rang": 60,
+   "depot": "unjs/ipx",
+   "execution": "https://github.com/unjs/ipx/actions/runs/6824546968",
+   "date": "2023-11-10T12:04:37Z",
+   "journal": {
+    "archive": "logs/unjs/ipx/autofix_ci_3116/124-1.tar.gz",
+    "position": 135081299681,
+    "taille": 5737,
+    "sha256": "04bb5476fc3ea72654381ec3e4b0aad53f1251555d048bd2b165744a29cfb4b7",
+    "fichier": "0_autofix.txt"
+   },
+   "job": "autofix",
+   "etape": {
+    "commande": "pnpm install",
+    "debut": "2023-11-10T12:04:33Z",
+    "fin": "2023-11-10T12:04:33Z",
+    "premiere_ligne": 135,
+    "derniere_ligne": 145
+   }
+  },
+  {
+   "id": "NAT-61",
+   "famille": "dependances",
+   "rang": 61,
+   "depot": "Shopify/liquid-c",
+   "execution": "https://github.com/Shopify/liquid-c/actions/runs/6189297922",
+   "date": "2023-09-14T18:13:22Z",
+   "journal": {
+    "archive": "logs/Shopify/liquid-c/Liquid_9a83/766-1.tar.gz",
+    "position": 22501507895,
+    "taille": 80814,
+    "sha256": "4fb2886c48d8a5eb202a3df3d4717a04fd0555d306856aae8a76752389517dfb",
+    "fichier": "1_valgrind.txt"
+   },
+   "job": "valgrind",
+   "etape": {
+    "commande": "sudo apt-get install -y valgrind",
+    "debut": "2023-09-14T18:11:43Z",
+    "fin": "2023-09-14T18:11:45Z",
+    "premiere_ligne": 311,
+    "derniere_ligne": 347
+   }
+  },
+  {
+   "id": "NAT-62",
+   "famille": "tests",
+   "rang": 62,
+   "depot": "drwpow/openapi-typescript",
+   "execution": "https://github.com/drwpow/openapi-typescript/actions/runs/6764958818",
+   "date": "2023-11-06T01:02:15Z",
+   "journal": {
+    "archive": "logs/drwpow/openapi-typescript/ci_1b15/933-1.tar.gz",
+    "position": 58154704972,
+    "taille": 113544,
+    "sha256": "761098f78ef8b12ee0dd846b8abebfb7263449575d42ab17d513cde8ae27db77",
+    "fichier": "0_test-macos.txt"
+   },
+   "job": "test-macos",
+   "etape": {
+    "commande": "pnpm test",
+    "debut": "2023-11-06T01:01:52Z",
+    "fin": "2023-11-06T01:02:09Z",
+    "premiere_ligne": 665,
+    "derniere_ligne": 682
+   }
+  },
+  {
+   "id": "NAT-63",
+   "famille": "tests",
+   "rang": 63,
+   "depot": "polyaxon/traceml",
+   "execution": "https://github.com/polyaxon/traceml/actions/runs/6337589158",
+   "date": "2023-09-28T10:42:08Z",
+   "journal": {
+    "archive": "logs/polyaxon/traceml/TraceML_4c5b/93-8.tar.gz",
+    "position": 109466153550,
+    "taille": 54524,
+    "sha256": "e4e9db6e693e3328d3eb677051a281c858e7be5a69adab7616b920b49ba6e3b7",
+    "fichier": "1_tests (3.7).txt"
+   },
+   "job": "tests (3.7)",
+   "etape": {
+    "commande": "cd traceml",
+    "debut": "2023-09-28T10:41:39Z",
+    "fin": "2023-09-28T10:42:03Z",
+    "premiere_ligne": 683,
+    "derniere_ligne": 1408
+   }
+  },
+  {
+   "id": "NAT-64",
+   "famille": "tests",
+   "rang": 64,
+   "depot": "numpy/numpy",
+   "execution": "https://github.com/numpy/numpy/actions/runs/5882320434",
+   "date": "2023-08-16T18:22:21Z",
+   "journal": {
+    "archive": "logs/numpy/numpy/Test_Meson_build_Windows__2bc9/2167-1.tar.gz",
+    "position": 100940252122,
+    "taille": 315841,
+    "sha256": "5f4aa2f62df74397222577b50ee80a39d4953bd63591a4c9f934a7c0b96f5e83",
+    "fichier": "1_MSVC, 32-bit Python, no BLAS.txt"
+   },
+   "job": "MSVC, 32-bit Python, no BLAS",
+   "etape": {
+    "commande": "cd tools",
+    "debut": "2023-08-16T18:17:33Z",
+    "fin": "2023-08-16T18:22:16Z",
+    "premiere_ligne": 2801,
+    "derniere_ligne": 7323
+   }
+  },
+  {
+   "id": "NAT-65",
+   "famille": "tests",
+   "rang": 65,
+   "depot": "mamba-org/quetz",
+   "execution": "https://github.com/mamba-org/quetz/actions/runs/6340927781",
+   "date": "2023-09-28T15:22:50Z",
+   "journal": {
+    "archive": "logs/mamba-org/quetz/lint_da96/2169-1.tar.gz",
+    "position": 89649425969,
+    "taille": 58551,
+    "sha256": "90e222dae7eb9af3556b7254fbbd39595ccdf9838a0cdcf956056f2d2f80298a",
+    "fichier": "1_lint (1).txt"
+   },
+   "job": "lint (1)",
+   "etape": {
+    "commande": "pre-commit run --show-diff-on-failure --color=always --all-files --show-diff-on-failure",
+    "debut": "2023-09-28T15:21:49Z",
+    "fin": "2023-09-28T15:22:46Z",
+    "premiere_ligne": 1657,
+    "derniere_ligne": 1679
+   }
+  },
+  {
+   "id": "NAT-66",
+   "famille": "dependances",
+   "rang": 66,
+   "depot": "racer-rust/racer",
+   "execution": "https://github.com/racer-rust/racer/actions/runs/6837459366",
+   "date": "2023-11-12T00:31:59Z",
+   "journal": {
+    "archive": "logs/racer-rust/racer/CI_fe8e/1128-1.tar.gz",
+    "position": 116154910677,
+    "taille": 95273,
+    "sha256": "3eb8490a18aa880f6b90d8bc642927913b84f6ced56059006097d926cc7c342c",
+    "fichier": "0_nightly - x86_64-unknown-linux-gnu.txt"
+   },
+   "job": "nightly - x86_64-unknown-linux-gnu",
+   "etape": {
+    "commande": "cargo build --verbose --all",
+    "debut": "2023-11-12T00:30:43Z",
+    "fin": "2023-11-12T00:31:01Z",
+    "premiere_ligne": 448,
+    "derniere_ligne": 652
+   }
+  },
+  {
+   "id": "NAT-68",
+   "famille": "deploiement_configuration",
+   "rang": 68,
+   "depot": "common-fate/glide",
+   "execution": "https://github.com/common-fate/glide/actions/runs/6356598800",
+   "date": "2023-09-29T20:12:19Z",
+   "journal": {
+    "archive": "logs/common-fate/glide/Cleanup_Infrastructure_32b8/490-1.tar.gz",
+    "position": 50897793718,
+    "taille": 32655,
+    "sha256": "6458624e3e38de1c9cb28fdbdcf85488e1a632940267c08d88728a77ed4b44a4",
+    "fichier": "1_Cleanup Test Database.txt"
+   },
+   "job": "Cleanup Test Database",
+   "etape": {
+    "commande": "aws-actions/configure-aws-credentials@v1",
+    "debut": "2023-09-29T20:09:27Z",
+    "fin": "2023-09-29T20:10:36Z",
+    "premiere_ligne": 648,
+    "derniere_ligne": 654
+   }
+  },
+  {
+   "id": "NAT-69",
+   "famille": "tests",
+   "rang": 69,
+   "depot": "brainstormforce/astra",
+   "execution": "https://github.com/brainstormforce/astra/actions/runs/6652275786",
+   "date": "2023-10-26T09:43:33Z",
+   "journal": {
+    "archive": "logs/brainstormforce/astra/Tests_e5c9/138-1.tar.gz",
+    "position": 46262163286,
+    "taille": 118200,
+    "sha256": "8d15747af19d620586143e344b26ae5cb9213d0787874451e2edd0f901312e7b",
+    "fichier": "0_Playwright (1).txt"
+   },
+   "job": "Playwright (1)",
+   "etape": {
+    "commande": "npx playwright test --reporter=line --shard=1/2",
+    "debut": "2023-10-26T09:43:04Z",
+    "fin": "2023-10-26T09:43:25Z",
+    "premiere_ligne": 1753,
+    "derniere_ligne": 1816
+   }
+  },
+  {
+   "id": "NAT-70",
+   "famille": "tests",
+   "rang": 70,
+   "depot": "mockingbirdnest/Principia",
+   "execution": "https://github.com/mockingbirdnest/Principia/actions/runs/6399011584",
+   "date": "2023-10-03T22:34:10Z",
+   "journal": {
+    "archive": "logs/mockingbirdnest/Principia/Build_bdd2/479-1.tar.gz",
+    "position": 94753408150,
+    "taille": 239669,
+    "sha256": "91b97d0af8d16c51609654326eeecf6ba20319b85b8ebbfa31efc0d8bd64e12b",
+    "fichier": "2_build (Release).txt"
+   },
+   "job": "build (Release)",
+   "etape": {
+    "commande": ". \"$env:GITHUB_ACTION_PATH/parse_msbuild.ps1\"",
+    "debut": "2023-10-03T22:26:55Z",
+    "fin": "2023-10-03T22:33:38Z",
+    "premiere_ligne": 1061,
+    "derniere_ligne": 3186
+   }
+  },
+  {
+   "id": "NAT-72",
+   "famille": "tests",
+   "rang": 72,
+   "depot": "conda/constructor",
+   "execution": "https://github.com/conda/constructor/actions/runs/6719840884",
+   "date": "2023-11-01T13:23:54Z",
+   "journal": {
+    "archive": "logs/conda/constructor/Build_bdd2/1345-2.tar.gz",
+    "position": 51092415479,
+    "taille": 419604,
+    "sha256": "39e938a2840a97563a3209bcc91dea303da3b7a91ec60c50aedc68496d58bfa9",
+    "fichier": "0_ubuntu, Python 3.8, conda-standalone.txt"
+   },
+   "job": "ubuntu, Python 3.8, conda-standalone",
+   "etape": {
+    "commande": "pytest -vv --cov=constructor --cov-branch tests/ -m \"not examples\"",
+    "debut": "2023-11-01T13:21:29Z",
+    "fin": "2023-11-01T13:21:58Z",
+    "premiere_ligne": 993,
+    "derniere_ligne": 1073
+   }
+  },
+  {
+   "id": "NAT-73",
+   "famille": "tests",
+   "rang": 73,
+   "depot": "humbertogontijo/homeassistant-roborock",
+   "execution": "https://github.com/humbertogontijo/homeassistant-roborock/actions/runs/6790761590",
+   "date": "2023-11-07T21:57:06Z",
+   "journal": {
+    "archive": "logs/humbertogontijo/homeassistant-roborock/Lint_93d8/255-1.tar.gz",
+    "position": 75976704635,
+    "taille": 18722,
+    "sha256": "a6eff6e7deab8300c277f73ad612f65dd18a09b2700c475604f01021c80d8237",
+    "fichier": "0_Ruff.txt"
+   },
+   "job": "Ruff",
+   "etape": {
+    "commande": "python3 -m ruff check .",
+    "debut": "2023-11-07T21:57:00Z",
+    "fin": "2023-11-07T21:57:01Z",
+    "premiere_ligne": 477,
+    "derniere_ligne": 491
+   }
+  },
+  {
+   "id": "NAT-74",
+   "famille": "dependances",
+   "rang": 74,
+   "depot": "firebase/quickstart-nodejs",
+   "execution": "https://github.com/firebase/quickstart-nodejs/actions/runs/6830006424",
+   "date": "2023-11-10T22:01:53Z",
+   "journal": {
+    "archive": "logs/firebase/quickstart-nodejs/CI_Tests_1336/1969-1.tar.gz",
+    "position": 64998053182,
+    "taille": 14971,
+    "sha256": "c5d89ff59a44ca6188d2da01c9969d5fab081ce4989493a9ead9c2b66fa41e1a",
+    "fichier": "0_unit (18.x).txt"
+   },
+   "job": "unit (18.x)",
+   "etape": {
+    "commande": "npm run bootstrap",
+    "debut": "2023-11-10T22:01:46Z",
+    "fin": "2023-11-10T22:01:47Z",
+    "premiere_ligne": 243,
+    "derniere_ligne": 260
+   }
+  },
+  {
+   "id": "NAT-75",
+   "famille": "tests",
+   "rang": 75,
+   "depot": "open-telemetry/opentelemetry-dotnet",
+   "execution": "https://github.com/open-telemetry/opentelemetry-dotnet/actions/runs/6578915963",
+   "date": "2023-10-19T18:47:38Z",
+   "journal": {
+    "archive": "logs/open-telemetry/opentelemetry-dotnet/Linux_4828/6933-1.tar.gz",
+    "position": 102557862234,
+    "taille": 138710,
+    "sha256": "141aee30fb8c4e6e78fc4af061bde221119a9ca718e845f0bf41cb93a3037c1c",
+    "fichier": "2_build-test (net7.0).txt"
+   },
+   "job": "build-test (net7.0)",
+   "etape": {
+    "commande": "dotnet test **/bin/**/net7.0/*.Tests.dll --configuration Release --no-build --logger:\"console;verbosity=detailed\"",
+    "debut": "2023-10-19T18:47:03Z",
+    "fin": "2023-10-19T18:47:13Z",
+    "premiere_ligne": 802,
+    "derniere_ligne": 1816
+   }
+  },
+  {
+   "id": "NAT-76",
+   "famille": "tests",
+   "rang": 76,
+   "depot": "pybricks/pybricks-micropython",
+   "execution": "https://github.com/pybricks/pybricks-micropython/actions/runs/6794690296",
+   "date": "2023-11-08T14:00:19Z",
+   "journal": {
+    "archive": "logs/pybricks/pybricks-micropython/Format_2f34/2593-2.tar.gz",
+    "position": 112380889642,
+    "taille": 46724,
+    "sha256": "14ded4fec0a9ea88c36fa33e690036b59383e90dc7159503b5424b38740941f0",
+    "fichier": "0_Check code formatting.txt"
+   },
+   "job": "Check code formatting",
+   "etape": {
+    "commande": "./tools/codeformat.py",
+    "debut": "2023-11-08T14:00:09Z",
+    "fin": "2023-11-08T14:00:14Z",
+    "premiere_ligne": 724,
+    "derniere_ligne": 1802
+   }
+  },
+  {
+   "id": "NAT-77",
+   "famille": "tests",
+   "rang": 77,
+   "depot": "mindustry-antigrief/mindustry-client",
+   "execution": "https://github.com/mindustry-antigrief/mindustry-client/actions/runs/6832468320",
+   "date": "2023-11-11T05:54:04Z",
+   "journal": {
+    "archive": "logs/mindustry-antigrief/mindustry-client/Java_Tests_1ebe/1547-1.tar.gz",
+    "position": 94052236187,
+    "taille": 24876,
+    "sha256": "6f22e7e299e3d42b670056b50b06246875edabe595b28f27c8604f89c2fa23e4",
+    "fichier": "0_build.txt"
+   },
+   "job": "build",
+   "etape": {
+    "commande": "./gradlew tests:cleanTest tools:pack tests:test desktop:dist -PupdateUrl=mindustry-antigrief/mindustry-client-v7-builds -PassetUrl=mindustry-antigrief/mindustry-client -PassetRef=ba28a6e -PclientVersion=\"ba28a6e, Nov. 11, 2023 Unstable\" --parallel",
+    "debut": "2023-11-11T05:53:04Z",
+    "fin": "2023-11-11T05:53:53Z",
+    "premiere_ligne": 643,
+    "derniere_ligne": 698
+   }
+  },
+  {
+   "id": "NAT-78",
+   "famille": "tests",
+   "rang": 78,
+   "depot": "usethesource/rascal",
+   "execution": "https://github.com/usethesource/rascal/actions/runs/6822722477",
+   "date": "2023-11-10T08:56:22Z",
+   "journal": {
+    "archive": "logs/usethesource/rascal/Build_and_Deploy_45d4/1131-1.tar.gz",
+    "position": 135322299559,
+    "taille": 20504,
+    "sha256": "b325f587c2a15ab610a5eae184af26e1590f842828dc98c3a0ebab01b2f6ceaa",
+    "fichier": "0_test-linux.txt"
+   },
+   "job": "test-linux",
+   "etape": {
+    "commande": "mvn -B -Drascal.compile.skip -Drascal.tutor.skip -Drascal.test.memory=14 test",
+    "debut": "2023-11-10T08:55:41Z",
+    "fin": "2023-11-10T08:56:13Z",
+    "premiere_ligne": 555,
+    "derniere_ligne": 617
+   }
+  },
+  {
+   "id": "NAT-79",
+   "famille": "dependances",
+   "rang": 79,
+   "depot": "idempiere/idempiere",
+   "execution": "https://github.com/idempiere/idempiere/actions/runs/6829419456",
+   "date": "2023-11-10T20:47:09Z",
+   "journal": {
+    "archive": "logs/idempiere/idempiere/CodeQL_8275/5132-1.tar.gz",
+    "position": 76774362261,
+    "taille": 272854,
+    "sha256": "323374c77ac0e78f5c11cfba2f22343f6cf9f39d6d847f3d5b62c4d577a75506",
+    "fichier": "0_Analyze java by code QL.txt"
+   },
+   "job": "Analyze java by code QL",
+   "etape": {
+    "commande": "github/codeql-action/autobuild@v2",
+    "debut": "2023-11-10T20:40:30Z",
+    "fin": "2023-11-10T20:46:53Z",
+    "premiere_ligne": 1121,
+    "derniere_ligne": 5320
+   }
+  },
+  {
+   "id": "NAT-80",
+   "famille": "tests",
+   "rang": 80,
+   "depot": "thetarnav/solid-devtools",
+   "execution": "https://github.com/thetarnav/solid-devtools/actions/runs/6826148071",
+   "date": "2023-11-10T14:45:15Z",
+   "journal": {
+    "archive": "logs/thetarnav/solid-devtools/Build_and_Test_3b92/1021-1.tar.gz",
+    "position": 132023698486,
+    "taille": 57516,
+    "sha256": "8c40156cfa3464d972d5fbbf19f22f5690e04f7a9ea31aee685a3c7a51e7b714",
+    "fichier": "0_build.txt"
+   },
+   "job": "build",
+   "etape": {
+    "commande": "pnpm test:e2e",
+    "debut": "2023-11-10T14:37:02Z",
+    "fin": "2023-11-10T14:45:01Z",
+    "premiere_ligne": 1659,
+    "derniere_ligne": 2038
+   }
+  },
+  {
+   "id": "NAT-82",
+   "famille": "dependances",
+   "rang": 82,
+   "depot": "manga-download/hakuneko",
+   "execution": "https://github.com/manga-download/hakuneko/actions/runs/6787926744",
+   "date": "2023-11-07T17:11:42Z",
+   "journal": {
+    "archive": "logs/manga-download/hakuneko/Continuous_Integration_77c8/3314-1.tar.gz",
+    "position": 89727909082,
+    "taille": 55261,
+    "sha256": "b846a9974d94066235ea9a791acb4008e501bcff8a43b407d2b90c63082d604b",
+    "fichier": "2_macOS-latest.txt"
+   },
+   "job": "macOS-latest",
+   "etape": {
+    "commande": "npm install",
+    "debut": "2023-11-07T17:09:52Z",
+    "fin": "2023-11-07T17:10:49Z",
+    "premiere_ligne": 547,
+    "derniere_ligne": 639
+   }
+  },
+  {
+   "id": "NAT-83",
+   "famille": "tests",
+   "rang": 83,
+   "depot": "serenity-js/serenity-js",
+   "execution": "https://github.com/serenity-js/serenity-js/actions/runs/6841274224",
+   "date": "2023-11-12T14:43:16Z",
+   "journal": {
+    "archive": "logs/serenity-js/serenity-js/Main_eb81/3509-1.tar.gz",
+    "position": 122488698118,
+    "taille": 940393,
+    "sha256": "937504bc9c2ba8e3c1f0e49ee2765125bdaf3fefe3233aa5dd56519fc5cbbde1",
+    "fichier": "0_Integration Playwright  playwright-test.txt"
+   },
+   "job": "Integration Playwright  playwright-test",
+   "etape": {
+    "commande": "mkdir target && \\",
+    "debut": "2023-11-12T14:34:43Z",
+    "fin": "2023-11-12T14:36:39Z",
+    "premiere_ligne": 593,
+    "derniere_ligne": 1689
+   }
+  },
+  {
+   "id": "NAT-84",
+   "famille": "tests",
+   "rang": 84,
+   "depot": "atlassian-labs/compiled",
+   "execution": "https://github.com/atlassian-labs/compiled/actions/runs/6846111644",
+   "date": "2023-11-13T05:38:36Z",
+   "journal": {
+    "archive": "logs/atlassian-labs/compiled/Test_532e/8210-1.tar.gz",
+    "position": 40322444283,
+    "taille": 130058,
+    "sha256": "2663ab07a49b352029336b06773c498c7ed8f30593322cbfd08b16ea72712ce3",
+    "fichier": "2_build (18.x).txt"
+   },
+   "job": "build (18.x)",
+   "etape": {
+    "commande": "yarn test:parcel",
+    "debut": "2023-11-13T05:37:59Z",
+    "fin": "2023-11-13T05:38:16Z",
+    "premiere_ligne": 1269,
+    "derniere_ligne": 1336
+   }
+  },
+  {
+   "id": "NAT-85",
+   "famille": "tests",
+   "rang": 85,
+   "depot": "precice/precice",
+   "execution": "https://github.com/precice/precice/actions/runs/6799250039",
+   "date": "2023-11-08T14:15:28Z",
+   "journal": {
+    "archive": "logs/precice/precice/Build_and_Test_macOS_2c3c/2843-1.tar.gz",
+    "position": 109777101077,
+    "taille": 182032,
+    "sha256": "22be977dce5c1dc8bfe352331dd992c591b54485cd87812cff9356bab828f009",
+    "fichier": "0_clang++ MPIPETSc Debug.txt"
+   },
+   "job": "clang++ MPIPETSc Debug",
+   "etape": {
+    "commande": "make test",
+    "debut": "2023-11-08T14:11:02Z",
+    "fin": "2023-11-08T14:14:50Z",
+    "premiere_ligne": 2616,
+    "derniere_ligne": 3373
+   }
+  },
+  {
+   "id": "NAT-86",
+   "famille": "tests",
+   "rang": 86,
+   "depot": "parcel-bundler/lightningcss",
+   "execution": "https://github.com/parcel-bundler/lightningcss/actions/runs/6676924318",
+   "date": "2023-10-28T12:46:37Z",
+   "journal": {
+    "archive": "logs/parcel-bundler/lightningcss/test_9f86/825-1.tar.gz",
+    "position": 107215845665,
+    "taille": 77552,
+    "sha256": "66d70eec8bae966ed92d1564462eb70846f39cd3e335b88403ded1b539a850f8",
+    "fichier": "0_test-wasm.txt"
+   },
+   "job": "test-wasm",
+   "etape": {
+    "commande": "TEST_WASM=browser yarn test",
+    "debut": "2023-10-28T12:46:33Z",
+    "fin": "2023-10-28T12:46:34Z",
+    "premiere_ligne": 853,
+    "derniere_ligne": 869
+   }
+  },
+  {
+   "id": "NAT-87",
+   "famille": "tests",
+   "rang": 87,
+   "depot": "Ocramius/GeneratedHydrator",
+   "execution": "https://github.com/Ocramius/GeneratedHydrator/actions/runs/6371888130",
+   "date": "2023-10-01T16:22:36Z",
+   "journal": {
+    "archive": "logs/Ocramius/GeneratedHydrator/Continuous_Integration_77c8/1290-1.tar.gz",
+    "position": 16129106120,
+    "taille": 226640,
+    "sha256": "17e665f849a625913d3c22748cc038dce5c8c4e02e8fcd7ee9a6783cfb421e4c",
+    "fichier": "1_QA Checks (README Linting [8.1, locked], ubuntu-latest, la.txt"
+   },
+   "job": "QA Checks (README Linting [8.1, locked], ubuntu-latest, la",
+   "etape": {
+    "commande": "laminas/laminas-continuous-integration-action@1.35.1",
+    "debut": "2023-10-01T16:22:13Z",
+    "fin": "2023-10-01T16:22:24Z",
+    "premiere_ligne": 166,
+    "derniere_ligne": 494
+   }
+  },
+  {
+   "id": "NAT-88",
+   "famille": "tests",
+   "rang": 88,
+   "depot": "ploi/roadmap",
+   "execution": "https://github.com/ploi/roadmap/actions/runs/6028223247",
+   "date": "2023-08-30T17:40:11Z",
+   "journal": {
+    "archive": "logs/ploi/roadmap/PHP_Composer_c435/616-1.tar.gz",
+    "position": 108911642233,
+    "taille": 63200,
+    "sha256": "ae3fd88df0e8a8950371126f4a509d4ae675ad8aa548e6fd0baeb11c0f23cb33",
+    "fichier": "1_PHP 8.1.txt"
+   },
+   "job": "PHP 8.1",
+   "etape": {
+    "commande": "npm run production",
+    "debut": "2023-08-30T17:40:05Z",
+    "fin": "2023-08-30T17:40:06Z",
+    "premiere_ligne": 1068,
+    "derniere_ligne": 1100
+   }
+  },
+  {
+   "id": "NAT-93",
+   "famille": "tests",
+   "rang": 93,
+   "depot": "reduxjs/redux-devtools",
+   "execution": "https://github.com/reduxjs/redux-devtools/actions/runs/6819618716",
+   "date": "2023-11-10T01:38:57Z",
+   "journal": {
+    "archive": "logs/reduxjs/redux-devtools/CI_fe8e/5206-1.tar.gz",
+    "position": 117766413500,
+    "taille": 48287,
+    "sha256": "c0595e55e36c1d62aa450fdc4b10571dda195094b0c16fb4a53662966720e5c1",
+    "fichier": "0_build.txt"
+   },
+   "job": "build",
+   "etape": {
+    "commande": "pnpm run build:all",
+    "debut": "2023-11-10T01:34:15Z",
+    "fin": "2023-11-10T01:38:50Z",
+    "premiere_ligne": 693,
+    "derniere_ligne": 1680
+   }
+  },
+  {
+   "id": "NAT-97",
+   "famille": "tests",
+   "rang": 97,
+   "depot": "reactivemarbles/ObservableEvents",
+   "execution": "https://github.com/reactivemarbles/ObservableEvents/actions/runs/6386304454",
+   "date": "2023-10-02T22:50:01Z",
+   "journal": {
+    "archive": "logs/reactivemarbles/ObservableEvents/Build_bdd2/576-1.tar.gz",
+    "position": 117285160190,
+    "taille": 10357,
+    "sha256": "dd7ded1111319b8310234bfccdd0bf1fe7d7773ef97c8204ed59861a47a00b10",
+    "fichier": "1_build.txt"
+   },
+   "job": "build",
+   "etape": {
+    "commande": "dotnet build --configuration=Release --verbosity=minimal --no-restore",
+    "debut": "2023-10-02T22:49:25Z",
+    "fin": "2023-10-02T22:49:57Z",
+    "premiere_ligne": 305,
+    "derniere_ligne": 355
+   }
+  },
+  {
+   "id": "NAT-99",
+   "famille": "deploiement_configuration",
+   "rang": 99,
+   "depot": "silenceper/wechat",
+   "execution": "https://github.com/silenceper/wechat/actions/runs/6287590041",
+   "date": "2023-09-24T02:48:56Z",
+   "journal": {
+    "archive": "logs/silenceper/wechat/goreleaser_531f/16-1.tar.gz",
+    "position": 123674501779,
+    "taille": 20569,
+    "sha256": "16dab9b2e3a7bb106aee66389a6a77af6aa05ecff7bdb086938cf35f6e9f648a",
+    "fichier": "1_goreleaser (1).txt"
+   },
+   "job": "goreleaser (1)",
+   "etape": {
+    "commande": "goreleaser/goreleaser-action@v4",
+    "debut": "2023-09-24T02:48:51Z",
+    "fin": "2023-09-24T02:48:53Z",
+    "premiere_ligne": 655,
+    "derniere_ligne": 675
+   }
+  },
+  {
+   "id": "NAT-100",
+   "famille": "docker",
+   "rang": 100,
+   "depot": "kubernetes-sigs/security-profiles-operator",
+   "execution": "https://github.com/kubernetes-sigs/security-profiles-operator/actions/runs/6777935467",
+   "date": "2023-11-06T23:57:02Z",
+   "journal": {
+    "archive": "logs/kubernetes-sigs/security-profiles-operator/build_4457/5657-1.tar.gz",
+    "position": 85018950664,
+    "taille": 470108,
+    "sha256": "7b0cd7658cb875dbf09d05da7b4b55c1afb70c56601b6f7bacab9b22edef1136",
+    "fichier": "0_ubi-image.txt"
+   },
+   "job": "ubi-image",
+   "etape": {
+    "commande": "docker/build-push-action@0565240e2d4ab88bba5387d719585280857ece09",
+    "debut": "2023-11-06T23:48:13Z",
+    "fin": "2023-11-06T23:51:08Z",
+    "premiere_ligne": 509,
+    "derniere_ligne": 800
+   }
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+  "periode": [
+    "2025-06-27T08:44:58.603027+00:00",
+    "2025-06-27T23:59:59.747688+00:00"
+  ],
+  "evenements": {
+    "auth.failure": 231987,
+    "auth.success": 60580,
+    "session.command": 68834
+  },
+  "pots": 159,
+  "sessions_ouvertes": 60580,
+  "sessions_avec_commande": 55225,
+  "adresses_avec_commande": 1204,
+  "incidents_R1": 3482,
+  "adresses_R1": 265,
+  "incidents_C1": 68,
+  "adresses_C1": 42,
+  "part_des_sessions_actives_vues_par_C1": 0.001231326392032594
+}

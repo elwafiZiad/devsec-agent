@@ -8,20 +8,27 @@ from pathlib import Path
 import secrets
 import threading
 import uuid
-from fastapi import FastAPI, Request, Response, HTTPException
+from fastapi import Depends, FastAPI, Request, Response, HTTPException
+from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
-from pydantic import BaseModel, Field
+from pydantic import AwareDatetime, BaseModel, Field, IPvAnyAddress
 from .schedules import Schedules, account_id
 from .config import settings
 from .database import utcnow
+from .denylist import LONGEST, DenyList, protected
 from .schemas import DEMO_SESSION_LIFETIME, SESSION_PATH
 
 
 class Credentials(BaseModel):
     username: str = Field(min_length=1, max_length=80)
     password: str = Field(min_length=1, max_length=256)
+
+
+class Block(BaseModel):
+    address: IPvAnyAddress
+    expires_at: AwareDatetime
 
 
 def create_demo(config=None):
@@ -31,6 +38,7 @@ def create_demo(config=None):
     lock = threading.Lock()
     session_lock = threading.Lock()
     demo_sessions = {}
+    denied = DenyList(Path(config["log_file"]).with_name("blocages.json"))
     templates = Jinja2Templates(directory=str(Path(__file__).parent / "templates"))
     app.mount("/static", StaticFiles(directory=str(Path(__file__).parent / "static")), name="static")
 
@@ -48,8 +56,13 @@ def create_demo(config=None):
         request.state.request_id = str(uuid.uuid4())
         status = 500
         try:
-            response = await call_next(request)
+            # The address comes from the connection. The internal routes keep their own key, so a block can always be lifted.
+            if denied.refuses(request.client.host) and not request.url.path.startswith("/internal/"):
+                response = refusal(request)
+            else:
+                response = await call_next(request)
             status = response.status_code
+            response.headers["X-Client-Address"] = request.client.host
             return response
         finally:
             path = request.scope["raw_path"].split(b"?", 1)[0].decode("ascii")
@@ -62,9 +75,43 @@ def create_demo(config=None):
                 **getattr(request.state, "access_context", {}),
             })
 
+    def refusal(request):
+        if "text/html" in request.headers.get("accept", ""):
+            return templates.TemplateResponse(request=request, name="blocked.html", context={"address": request.client.host}, status_code=403)
+        return JSONResponse({"detail": "Accès refusé : cette adresse est bloquée temporairement."}, 403)
+
+    def action_auth(request: Request):
+        token = config.get("action_token")
+        if not token or not hmac.compare_digest(request.headers.get("authorization", "").encode(), f"Bearer {token}".encode()):
+            raise HTTPException(401, "Action non autorisée")
+
+    def known(block):
+        if block is None:
+            raise HTTPException(404, "Blocage inconnu")
+        return block
+
+    @app.put("/internal/blocks/{block_id}", dependencies=[Depends(action_auth)])
+    def block_address(block_id: uuid.UUID, block: Block):
+        # Checked again here: the application never trusts the agent for its own limits.
+        if protected(config, str(block.address)):
+            raise HTTPException(422, "Adresse protégée")
+        if block.expires_at > datetime.now(timezone.utc) + LONGEST:
+            raise HTTPException(422, "Durée trop longue")
+        return denied.add(str(block_id), str(block.address), block.expires_at)
+
+    @app.get("/internal/blocks/{block_id}", dependencies=[Depends(action_auth)])
+    def read_block(block_id: uuid.UUID):
+        return known(denied.describe(str(block_id)))
+
+    @app.delete("/internal/blocks/{block_id}", dependencies=[Depends(action_auth)])
+    def lift_block(block_id: uuid.UUID):
+        return known(denied.lift(str(block_id)))
+
     @app.get("/")
     def home(request: Request):
-        return templates.TemplateResponse(request=request, name="demo.html", context={"agent_url": config["api_url"]})
+        address = request.client.host
+        return templates.TemplateResponse(request=request, name="demo.html", context={
+            "agent_url": config["api_url"], "address": address, "protected": protected(config, address), "client_url": config.get("client_url")})
 
     @app.get("/health")
     def health():

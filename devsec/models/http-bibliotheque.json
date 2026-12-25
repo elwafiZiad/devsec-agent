@@ -1,0 +1,30 @@
+{
+  "version": "devsec-http v3",
+  "variables": [
+    "requests",
+    "routes",
+    "errors"
+  ],
+  "seuil": "decision_function < 0",
+  "parametres": {
+    "contamination": 0.02,
+    "random_state": 42,
+    "n_estimators": 100,
+    "max_samples": 256
+  },
+  "donnees": {
+    "source": "Zenodo 3477932, CC BY 4.0",
+    "fichier": "public_v2.json",
+    "md5": "2f126f1f33a8cb7851c2863094998788",
+    "requetes_ecartees": 30764,
+    "journees": "1 au 14 mars 2018 (heure d'Athènes)",
+    "sha256_fenetres": "fa213c2015c94f7599063b17dc983905268bc6c921f216e2c7caae0c7abf3211"
+  },
+  "volume_appris": {
+    "mediane": 4.0,
+    "centile_99": 81.0,
+    "maximum": 309
+  },
+  "sklearn": "1.5.2",
+  "sha256": "aec7c26705db9fb3a0bbe4de3fc260634d96a2493095c846d9d7b7da607ae8f1"
+}

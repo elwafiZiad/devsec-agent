@@ -1,0 +1,16 @@
+{
+  "appels": 1875858,
+  "identites_et_adresses": 11589,
+  "explorables": 315,
+  "periode": [
+    "2017-02-12T19:57:06+00:00",
+    "2020-10-07T18:32:38+00:00"
+  ],
+  "incidents_R2": 150,
+  "couples_R2": 77,
+  "incidents_C2": 16,
+  "couples_C2": 15,
+  "acces_sensibles": {
+    "ec2:DescribeInstanceAttribute": 21
+  }
+}

@@ -4,7 +4,6 @@ from test_pipeline import config, sample, send, login
 from devsec.api import create_app
 from devsec.rules import evaluate, episodes
 from devsec.database import Event
-from sqlalchemy import select
 import json
 
 

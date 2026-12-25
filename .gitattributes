@@ -1,0 +1,6 @@
+# Fins de ligne : LF dans le dépôt, converties par Git selon le poste.
+* text=auto
+*.pkl binary
+*.gz binary
+*.pdf binary
+*.png binary

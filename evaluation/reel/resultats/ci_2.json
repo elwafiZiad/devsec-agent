@@ -1,0 +1,603 @@
+{
+  "jeu": "ci-reels-2026-12-25",
+  "etiquettes_sha256": "29ff40ba56abd478e881cda21fe6d2a1c66859f5a9b04d297f5a372c6f058b1c",
+  "echecs": 20,
+  "agent": {
+    "incidents_crees": 20,
+    "famille_juste": 15,
+    "famille_fausse": 3,
+    "indeterminee": 2,
+    "ligne_juste": 15,
+    "par_famille": {
+      "dependances": 3,
+      "tests": 4,
+      "docker": 3,
+      "deploiement_configuration": 5
+    }
+  },
+  "reflexe_ligne_juste": 7,
+  "saines": {
+    "total": 5,
+    "incidents_inventes": 0,
+    "lues_comme_un_echec": {
+      "test": 1,
+      "unknown": 4
+    }
+  },
+  "modele": {
+    "version": "devsec-ci-1",
+    "ligne_juste": 11,
+    "famille_juste": 0,
+    "famille_etiquetee": 0
+  },
+  "proportion_naturelle": {
+    "echecs": 67,
+    "famille_juste": 53,
+    "indeterminee": 6,
+    "famille_fausse": 8
+  },
+  "cas": [
+    {
+      "id": "DEP-N1",
+      "famille": "dependances",
+      "incident": true,
+      "categorie": "dependency",
+      "agent": "dependances",
+      "ligne_agent": 681,
+      "ligne_reflexe": 692,
+      "ligne_modele": 681,
+      "confiance_ligne": 0.9342282491837077,
+      "famille_modele": "Préparation de l'environnement",
+      "confiance_famille": 0.5685839056968689
+    },
+    {
+      "id": "DEP-N2",
+      "famille": "dependances",
+      "incident": true,
+      "categorie": "dependency",
+      "agent": "dependances",
+      "ligne_agent": 669,
+      "ligne_reflexe": 680,
+      "ligne_modele": 654,
+      "confiance_ligne": 0.9753563228081964,
+      "famille_modele": "Préparation de l'environnement",
+      "confiance_famille": 0.7190064191818237
+    },
+    {
+      "id": "DEP-N3",
+      "famille": "dependances",
+      "incident": true,
+      "categorie": "dependency",
+      "agent": "dependances",
+      "ligne_agent": 684,
+      "ligne_reflexe": 880,
+      "ligne_modele": 846,
+      "confiance_ligne": 0.98691242419977,
+      "famille_modele": "Préparation de l'environnement",
+      "confiance_famille": 0.8103174567222595
+    },
+    {
+      "id": "DEP-N4",
+      "famille": "dependances",
+      "incident": true,
+      "categorie": "test",
+      "agent": "tests",
+      "ligne_agent": 1491,
+      "ligne_reflexe": 1483,
+      "ligne_modele": 1078,
+      "confiance_ligne": 0.9488632073384132,
+      "famille_modele": "Tests",
+      "confiance_famille": 0.8042876124382019
+    },
+    {
+      "id": "DEP-N5",
+      "famille": "dependances",
+      "incident": true,
+      "categorie": "unknown",
+      "agent": null,
+      "ligne_agent": null,
+      "ligne_reflexe": 454,
+      "ligne_modele": 459,
+      "confiance_ligne": 0.979985216538088,
+      "famille_modele": "Compilation et empaquetage",
+      "confiance_famille": 0.8170779347419739
+    },
+    {
+      "id": "TST-N1",
+      "famille": "tests",
+      "incident": true,
+      "categorie": "test",
+      "agent": "tests",
+      "ligne_agent": 2172,
+      "ligne_reflexe": 2394,
+      "ligne_modele": 2393,
+      "confiance_ligne": 0.7797683457069382,
+      "famille_modele": "Tests",
+      "confiance_famille": 0.9490918517112732
+    },
+    {
+      "id": "TST-N2",
+      "famille": "tests",
+      "incident": true,
+      "categorie": "unknown",
+      "agent": null,
+      "ligne_agent": null,
+      "ligne_reflexe": 1057,
+      "ligne_modele": 1055,
+      "confiance_ligne": 0.9300429118731601,
+      "famille_modele": "Compilation et empaquetage",
+      "confiance_famille": 0.5009856820106506
+    },
+    {
+      "id": "TST-N3",
+      "famille": "tests",
+      "incident": true,
+      "categorie": "test",
+      "agent": "tests",
+      "ligne_agent": 666,
+      "ligne_reflexe": 669,
+      "ligne_modele": 665,
+      "confiance_ligne": 0.712954476157171,
+      "famille_modele": "Préparation de l'environnement",
+      "confiance_famille": 0.7735761404037476
+    },
+    {
+      "id": "TST-N4",
+      "famille": "tests",
+      "incident": true,
+      "categorie": "code",
+      "agent": "tests",
+      "ligne_agent": 584,
+      "ligne_reflexe": null,
+      "ligne_modele": 585,
+      "confiance_ligne": 0.9831888753567964,
+      "famille_modele": "Contrôle du code",
+      "confiance_famille": 0.9362765550613403
+    },
+    {
+      "id": "TST-N5",
+      "famille": "tests",
+      "incident": true,
+      "categorie": "test",
+      "agent": "tests",
+      "ligne_agent": 5812,
+      "ligne_reflexe": 5812,
+      "ligne_modele": 4404,
+      "confiance_ligne": 0.620873268070531,
+      "famille_modele": "Tests",
+      "confiance_famille": 0.9331674575805664
+    },
+    {
+      "id": "DOC-N1",
+      "famille": "docker",
+      "incident": true,
+      "categorie": "deployment",
+      "agent": "deploiement_configuration",
+      "ligne_agent": 556,
+      "ligne_reflexe": 556,
+      "ligne_modele": 556,
+      "confiance_ligne": 0.5902503767699224,
+      "famille_modele": "Préparation de l'environnement",
+      "confiance_famille": 0.9237410426139832
+    },
+    {
+      "id": "DOC-N2",
+      "famille": "docker",
+      "incident": true,
+      "categorie": "build",
+      "agent": "docker",
+      "ligne_agent": 1025,
+      "ligne_reflexe": 1035,
+      "ligne_modele": 781,
+      "confiance_ligne": 0.9488744507543531,
+      "famille_modele": "Préparation de l'environnement",
+      "confiance_famille": 0.9450064897537231
+    },
+    {
+      "id": "DOC-N3",
+      "famille": "docker",
+      "incident": true,
+      "categorie": "dependency",
+      "agent": "dependances",
+      "ligne_agent": 516,
+      "ligne_reflexe": null,
+      "ligne_modele": 488,
+      "confiance_ligne": 0.9740716160570783,
+      "famille_modele": "Préparation de l'environnement",
+      "confiance_famille": 0.8012018799781799
+    },
+    {
+      "id": "DOC-N4",
+      "famille": "docker",
+      "incident": true,
+      "categorie": "build",
+      "agent": "docker",
+      "ligne_agent": 374,
+      "ligne_reflexe": 375,
+      "ligne_modele": 358,
+      "confiance_ligne": 0.9167602179261902,
+      "famille_modele": "Préparation de l'environnement",
+      "confiance_famille": 0.7249690294265747
+    },
+    {
+      "id": "DOC-N5",
+      "famille": "docker",
+      "incident": true,
+      "categorie": "build",
+      "agent": "docker",
+      "ligne_agent": 3671,
+      "ligne_reflexe": 3807,
+      "ligne_modele": 3787,
+      "confiance_ligne": 0.8996423162923948,
+      "famille_modele": "Compilation et empaquetage",
+      "confiance_famille": 0.5685391426086426
+    },
+    {
+      "id": "DPL-N1",
+      "famille": "deploiement_configuration",
+      "incident": true,
+      "categorie": "deployment",
+      "agent": "deploiement_configuration",
+      "ligne_agent": 735,
+      "ligne_reflexe": 735,
+      "ligne_modele": 735,
+      "confiance_ligne": 0.8496547385901038,
+      "famille_modele": "Préparation de l'environnement",
+      "confiance_famille": 0.5437416434288025
+    },
+    {
+      "id": "DPL-N2",
+      "famille": "deploiement_configuration",
+      "incident": true,
+      "categorie": "configuration",
+      "agent": "deploiement_configuration",
+      "ligne_agent": 34,
+      "ligne_reflexe": null,
+      "ligne_modele": 34,
+      "confiance_ligne": 0.1762345200169661,
+      "famille_modele": "Préparation de l'environnement",
+      "confiance_famille": 0.8908010125160217
+    },
+    {
+      "id": "DPL-N3",
+      "famille": "deploiement_configuration",
+      "incident": true,
+      "categorie": "deployment",
+      "agent": "deploiement_configuration",
+      "ligne_agent": 889,
+      "ligne_reflexe": 889,
+      "ligne_modele": 889,
+      "confiance_ligne": 0.9038992762449487,
+      "famille_modele": "Préparation de l'environnement",
+      "confiance_famille": 0.7841139435768127
+    },
+    {
+      "id": "DPL-N4",
+      "famille": "deploiement_configuration",
+      "incident": true,
+      "categorie": "configuration",
+      "agent": "deploiement_configuration",
+      "ligne_agent": 700,
+      "ligne_reflexe": null,
+      "ligne_modele": 682,
+      "confiance_ligne": 0.9714972713270776,
+      "famille_modele": "Préparation de l'environnement",
+      "confiance_famille": 0.9210100173950195
+    },
+    {
+      "id": "DPL-N5",
+      "famille": "deploiement_configuration",
+      "incident": true,
+      "categorie": "configuration",
+      "agent": "deploiement_configuration",
+      "ligne_agent": 233,
+      "ligne_reflexe": null,
+      "ligne_modele": 188,
+      "confiance_ligne": 0.15878078287000483,
+      "famille_modele": "Préparation de l'environnement",
+      "confiance_famille": 0.6254436373710632
+    },
+    {
+      "id": "SAI-N1",
+      "famille": "saines",
+      "incident": false,
+      "categorie": null,
+      "agent": null,
+      "ligne_agent": null,
+      "ligne_reflexe": null,
+      "ligne_modele": null,
+      "confiance_ligne": null,
+      "famille_modele": null,
+      "confiance_famille": null
+    },
+    {
+      "id": "SAI-N2",
+      "famille": "saines",
+      "incident": false,
+      "categorie": null,
+      "agent": null,
+      "ligne_agent": null,
+      "ligne_reflexe": null,
+      "ligne_modele": null,
+      "confiance_ligne": null,
+      "famille_modele": null,
+      "confiance_famille": null
+    },
+    {
+      "id": "SAI-N3",
+      "famille": "saines",
+      "incident": false,
+      "categorie": null,
+      "agent": null,
+      "ligne_agent": null,
+      "ligne_reflexe": null,
+      "ligne_modele": null,
+      "confiance_ligne": null,
+      "famille_modele": null,
+      "confiance_famille": null
+    },
+    {
+      "id": "SAI-N4",
+      "famille": "saines",
+      "incident": false,
+      "categorie": null,
+      "agent": null,
+      "ligne_agent": null,
+      "ligne_reflexe": null,
+      "ligne_modele": null,
+      "confiance_ligne": null,
+      "famille_modele": null,
+      "confiance_famille": null
+    },
+    {
+      "id": "SAI-N5",
+      "famille": "saines",
+      "incident": false,
+      "categorie": null,
+      "agent": null,
+      "ligne_agent": null,
+      "ligne_reflexe": null,
+      "ligne_modele": null,
+      "confiance_ligne": null,
+      "famille_modele": null,
+      "confiance_famille": null
+    }
+  ],
+  "autres": [
+    {
+      "id": "NAT-29",
+      "famille": "tests",
+      "agent": "tests"
+    },
+    {
+      "id": "NAT-32",
+      "famille": "tests",
+      "agent": "tests"
+    },
+    {
+      "id": "NAT-34",
+      "famille": "dependances",
+      "agent": "dependances"
+    },
+    {
+      "id": "NAT-37",
+      "famille": "deploiement_configuration",
+      "agent": "deploiement_configuration"
+    },
+    {
+      "id": "NAT-38",
+      "famille": "tests",
+      "agent": "tests"
+    },
+    {
+      "id": "NAT-40",
+      "famille": "tests",
+      "agent": null
+    },
+    {
+      "id": "NAT-41",
+      "famille": "tests",
+      "agent": "tests"
+    },
+    {
+      "id": "NAT-42",
+      "famille": "tests",
+      "agent": "tests"
+    },
+    {
+      "id": "NAT-43",
+      "famille": "dependances",
+      "agent": "tests"
+    },
+    {
+      "id": "NAT-46",
+      "famille": "tests",
+      "agent": "tests"
+    },
+    {
+      "id": "NAT-47",
+      "famille": "tests",
+      "agent": "tests"
+    },
+    {
+      "id": "NAT-50",
+      "famille": "tests",
+      "agent": "tests"
+    },
+    {
+      "id": "NAT-51",
+      "famille": "tests",
+      "agent": "tests"
+    },
+    {
+      "id": "NAT-52",
+      "famille": "tests",
+      "agent": "deploiement_configuration"
+    },
+    {
+      "id": "NAT-53",
+      "famille": "tests",
+      "agent": null
+    },
+    {
+      "id": "NAT-56",
+      "famille": "tests",
+      "agent": "dependances"
+    },
+    {
+      "id": "NAT-57",
+      "famille": "tests",
+      "agent": "tests"
+    },
+    {
+      "id": "NAT-60",
+      "famille": "dependances",
+      "agent": "dependances"
+    },
+    {
+      "id": "NAT-61",
+      "famille": "dependances",
+      "agent": "dependances"
+    },
+    {
+      "id": "NAT-62",
+      "famille": "tests",
+      "agent": "tests"
+    },
+    {
+      "id": "NAT-63",
+      "famille": "tests",
+      "agent": "tests"
+    },
+    {
+      "id": "NAT-64",
+      "famille": "tests",
+      "agent": "tests"
+    },
+    {
+      "id": "NAT-65",
+      "famille": "tests",
+      "agent": "tests"
+    },
+    {
+      "id": "NAT-66",
+      "famille": "dependances",
+      "agent": "tests"
+    },
+    {
+      "id": "NAT-68",
+      "famille": "deploiement_configuration",
+      "agent": "deploiement_configuration"
+    },
+    {
+      "id": "NAT-69",
+      "famille": "tests",
+      "agent": "tests"
+    },
+    {
+      "id": "NAT-70",
+      "famille": "tests",
+      "agent": "tests"
+    },
+    {
+      "id": "NAT-72",
+      "famille": "tests",
+      "agent": "tests"
+    },
+    {
+      "id": "NAT-73",
+      "famille": "tests",
+      "agent": "tests"
+    },
+    {
+      "id": "NAT-74",
+      "famille": "dependances",
+      "agent": "dependances"
+    },
+    {
+      "id": "NAT-75",
+      "famille": "tests",
+      "agent": "tests"
+    },
+    {
+      "id": "NAT-76",
+      "famille": "tests",
+      "agent": null
+    },
+    {
+      "id": "NAT-77",
+      "famille": "tests",
+      "agent": "deploiement_configuration"
+    },
+    {
+      "id": "NAT-78",
+      "famille": "tests",
+      "agent": "tests"
+    },
+    {
+      "id": "NAT-79",
+      "famille": "dependances",
+      "agent": null
+    },
+    {
+      "id": "NAT-80",
+      "famille": "tests",
+      "agent": "tests"
+    },
+    {
+      "id": "NAT-82",
+      "famille": "dependances",
+      "agent": "dependances"
+    },
+    {
+      "id": "NAT-83",
+      "famille": "tests",
+      "agent": "tests"
+    },
+    {
+      "id": "NAT-84",
+      "famille": "tests",
+      "agent": "tests"
+    },
+    {
+      "id": "NAT-85",
+      "famille": "tests",
+      "agent": "tests"
+    },
+    {
+      "id": "NAT-86",
+      "famille": "tests",
+      "agent": "tests"
+    },
+    {
+      "id": "NAT-87",
+      "famille": "tests",
+      "agent": "tests"
+    },
+    {
+      "id": "NAT-88",
+      "famille": "tests",
+      "agent": "tests"
+    },
+    {
+      "id": "NAT-93",
+      "famille": "tests",
+      "agent": "tests"
+    },
+    {
+      "id": "NAT-97",
+      "famille": "tests",
+      "agent": "tests"
+    },
+    {
+      "id": "NAT-99",
+      "famille": "deploiement_configuration",
+      "agent": "deploiement_configuration"
+    },
+    {
+      "id": "NAT-100",
+      "famille": "docker",
+      "agent": "docker"
+    }
+  ]
+}

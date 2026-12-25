@@ -3,14 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Incidents de sécurité · DevSec</title>
+  <title>Incidents de sécurité · {{ modes[mode] }} · DevSec</title>
   <link rel="stylesheet" href="/static/style.css">
   <link rel="stylesheet" href="/static/console.css">
+  <script src="/static/treatment.js" defer></script>
   <script src="/static/dashboard.js" defer></script>
+  <script src="/static/mode.js" defer></script>
 </head>
-<body class="console" data-role="{{ role }}">
+<body class="console" data-role="{{ role }}" data-start="{{ start_id }}" data-mode="{{ mode }}" data-mode-name="{{ modes[mode] }}">
   <aside class="rail">
     <a class="wordmark" href="#incidents"><span aria-hidden="true">ds</span> DevSec</a>
+    <div class="mode" role="group" aria-label="Mode">
+      {% for key, name in modes.items() %}
+      {% if can_switch %}<button type="button" data-mode="{{ key }}" aria-pressed="{{ 'true' if key == mode else 'false' }}">{{ name }}</button>
+      {% elif key == mode %}<span>Mode : {{ name }}</span>{% endif %}
+      {% endfor %}
+    </div>
     <nav aria-label="Vues de supervision">
       <a href="#incidents" aria-current="page">Incidents de sécurité</a>
       <a href="#livraison">CI et déploiements</a>
@@ -18,13 +26,15 @@
       <a href="#journal">Journal des événements</a>
     </nav>
     <div class="rail-tools">
-      <a href="{{ demo_url }}" target="_blank" rel="noopener">Application de test ↗</a>
+      {% if demo_url %}<a href="{{ demo_url }}" target="_blank" rel="noopener">Application de test ↗</a>{% endif %}
+      {% if client_url %}<a href="{{ client_url }}" target="_blank" rel="noopener">Poste client de test ↗</a>{% endif %}
       <span class="account">{{ username }} · {{ role }}</span>
       <form method="post" action="/logout"><button>Déconnexion</button></form>
     </div>
   </aside>
   <main class="workspace">
-    <div class="workspace-bar"><span>Supervision</span><span class="live" id="connection">Chargement…</span></div>
+    <div class="workspace-bar"><span><strong class="mode-name">{{ modes[mode] }}</strong> {% if mode == "laboratoire" %}Événements de l’application de test{% else %}Journaux publics réels, rejoués avec leurs vraies dates{% endif %}</span><span class="live" id="connection">Chargement…</span></div>
+    {% if notice %}<p class="notice error" role="alert">{{ notice }}</p>{% endif %}
     <h1 id="view-title">Incidents de sécurité</h1>
     <div class="stats">
       <article><span>Incidents de sécurité</span><strong id="incident-count">—</strong></article>
@@ -34,25 +44,33 @@
     </div>
 
     <section data-view="incidents" class="panel">
-      <div class="panel-heading"><h2>Incidents récents</h2><span class="legend">R1 à R4 · Corrélation C1</span></div>
+      <div class="panel-heading"><h2>Incidents récents</h2><label class="filter">État <select id="incident-state"><option value="">Tous les états</option><option value="new">Nouveau</option><option value="to_review">À examiner</option><option value="confirmed">Confirmé</option><option value="in_progress">Action en cours</option><option value="false_positive">Faux positif</option><option value="resolved">Résolu</option><option value="unresolved">Non résolu</option></select></label></div>
       <div id="incident-list">Chargement…</div>
       <div class="table-footer"><button id="incidents-latest" class="subtle" hidden>Plus récents</button><button id="incidents-older" class="subtle" hidden>Plus anciens →</button></div>
     </section>
 
     <div data-view="livraison" hidden>
-      <section class="panel"><div class="panel-heading"><h2>Échecs de CI</h2><span class="legend">GitHub Actions</span></div><div class="records" id="ci-list">Chargement…</div></section>
+      <section class="panel"><div class="panel-heading"><h2>Échecs de CI</h2><span class="legend">GitHub Actions</span></div>
+        <div class="filters"><span id="ci-source">Chargement…</span> <button type="button" class="subtle" id="ci-read">Relire maintenant</button></div>
+        <form class="filters" id="ci-source-form" hidden>
+          <label>Dépôt GitHub <input id="ci-repo" maxlength="300" placeholder="propriétaire/nom" required></label>
+          <label>Workflow <input id="ci-workflow" maxlength="110" placeholder="tous"></label>
+          <button class="subtle">Suivre ce dépôt</button>
+          <span id="ci-source-error" role="alert"></span>
+        </form>
+        <div class="records" id="ci-list">Chargement…</div></section>
       <section class="panel"><div class="panel-heading"><h2>Déploiements de test</h2></div><p id="last-healthy"></p><div class="records" id="deployments"></div></section>
     </div>
 
     <section data-view="trafic" class="panel" hidden>
       <div class="panel-heading"><div><h2>Fenêtres HTTP</h2><p class="muted">50 dernières minutes analysées par IP et service. Un score négatif signale une fenêtre atypique.</p></div><span class="legend">Isolation Forest · Observation</span></div>
       <div class="table-wrap"><table><thead><tr><th>Minute</th><th>IP / service</th><th>Verdict</th><th>Score</th><th>Requêtes</th><th>Routes</th><th>Erreurs</th><th>Preuves</th></tr></thead><tbody id="traffic-windows"></tbody></table></div>
-      <div class="table-footer">Le jeu d’entraînement couvre 8 à 75 requêtes par minute.</div>
+      <div class="table-footer">Modèle entraîné sur deux semaines de trafic réel : 99 % de ses fenêtres comptent au plus 81 requêtes, la plus chargée 309.</div>
     </section>
 
     <section data-view="journal" class="panel" hidden>
       <div class="panel-heading"><h2>Événements collectés</h2><span class="legend" id="storage">—</span></div>
-      <div class="filters"><label>Type <select id="filter"><option value="">Tous les types</option><option value="auth.failure">Connexions refusées</option><option value="auth.success">Connexions acceptées</option><option value="http.access">Accès HTTP</option><option value="audit.role_change">Changements de rôle</option><option value="audit.sensitive_action">Actions sensibles</option><option value="audit.task_granted">Autorisations accordées</option><option value="audit.task_action">Opérations de tâche</option></select></label>
+      <div class="filters"><label>Type <select id="filter"><option value="">Tous les types</option><option value="auth.failure">Connexions refusées</option><option value="auth.success">Connexions acceptées</option><option value="http.access">Accès HTTP</option><option value="audit.role_change">Changements de rôle</option><option value="audit.sensitive_action">Actions sensibles</option><option value="audit.task_granted">Autorisations accordées</option><option value="audit.task_action">Opérations de tâche</option><option value="audit.rights_change">Changements de droits (serveur)</option><option value="audit.privileged_operation">Opérations privilégiées (serveur)</option><option value="session.command">Commandes en session SSH</option><option value="api.call">Appels d’API cloud</option></select></label>
       <form id="ip-form"><label>Adresse IP <input id="ip" placeholder="Toutes les IP"></label><button class="subtle">Filtrer</button><span id="ip-error" role="status"></span></form></div>
       <p id="collector-status" class="source-status">En attente du collecteur…</p>
       <div class="table-wrap"><table><thead><tr><th>Heure</th><th>Résultat</th><th>Adresse IP</th><th>Méthode et chemin</th><th>Utilisateur</th><th>Preuve</th></tr></thead><tbody id="events"></tbody></table></div>
@@ -60,9 +78,28 @@
       <div class="table-footer"><span id="updated"></span><button class="subtle" id="latest" hidden>Plus récents</button><button class="subtle" id="older" hidden>Événements plus anciens →</button></div>
     </section>
   </main>
+  {% if can_switch %}
+  <dialog id="switching" aria-labelledby="switching-title">
+    <div class="panel-heading"><h2 id="switching-title"></h2></div>
+    <section><p id="switching-status" role="status"></p><button type="button" class="subtle" id="switching-close" hidden>Fermer</button></section>
+  </dialog>
+  {% endif %}
   <dialog id="inspector" aria-labelledby="inspector-title">
     <div class="panel-heading"><h2 id="inspector-title">Détail</h2><form method="dialog"><button class="subtle" id="close-detail">Fermer</button></form></div>
     <section id="detail" hidden><pre id="payload"></pre></section>
+    <section id="treatment" hidden>
+      <p><span id="treatment-state" class="badge"></span> <span id="treatment-facts"></span></p>
+      <p id="treatment-new" class="notice" hidden></p>
+      <h3>Décision</h3>
+      <label for="treatment-note">Justification <span id="treatment-required" class="muted"></span></label>
+      <textarea id="treatment-note" maxlength="500" rows="2"></textarea>
+      <div id="treatment-choices" class="choices"></div>
+      <h3>Blocage temporaire de l’adresse</h3>
+      <div id="treatment-block"></div>
+      <p id="treatment-error" class="notice error" role="alert" hidden></p>
+      <h3>Historique</h3>
+      <ol id="treatment-history"></ol>
+    </section>
     <section id="explanation-panel" hidden><p id="explanation-output" aria-live="polite"></p></section>
     <section id="traffic-proof" hidden><pre id="traffic-events"></pre><button class="subtle" id="traffic-more" hidden>Afficher la suite des logs</button></section>
   </dialog>

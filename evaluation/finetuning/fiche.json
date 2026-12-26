@@ -1,0 +1,201 @@
+{
+  "version": "devsec-ci-1",
+  "essai": false,
+  "modele_de_base": "distilbert/distilroberta-base",
+  "longueur": 512,
+  "jetons_ligne": 48,
+  "lignes_max": 4000,
+  "jeton_debut": 0,
+  "jeton_ligne": 2,
+  "familles": [
+    "Tests",
+    "Contrôle du code",
+    "Compilation et empaquetage",
+    "Préparation de l'environnement"
+  ],
+  "date": "2026-12-24",
+  "donnees": {
+    "endroit": {
+      "source": "10.5281/zenodo.3632351",
+      "licence": "CC BY 4.0",
+      "journaux": 784,
+      "depots": 80,
+      "passages_introuvables": 13
+    },
+    "famille": {
+      "source": "10.6084/m9.figshare.31141711.v3",
+      "executions": 308,
+      "depots": 29,
+      "par_famille": {
+        "Tests": 164,
+        "Contrôle du code": 62,
+        "Compilation et empaquetage": 47,
+        "Préparation de l'environnement": 35
+      }
+    },
+    "md5": {
+      "LogChunks.zip": "aafa45079bdae44e340f4474ca5c4340",
+      "unzipped_logs.zip": "5e385a0685cad187ebeaeb9ef31c23b9",
+      "labels.csv": "79d75590f816d93faa89fecc3f4ab874"
+    }
+  },
+  "reglages": {
+    "plis": 5,
+    "epoques_endroit": 4,
+    "epoques_famille": 8,
+    "lot": 16,
+    "taux": 3e-05,
+    "graine": 42,
+    "jobs_max": 4
+  },
+  "resultats": {
+    "endroit": {
+      "reflexe": {
+        "bonne_ligne": 0.16454081632653061,
+        "parmi_trois": 0.3635204081632653
+      },
+      "tfidf": {
+        "bonne_ligne": 0.49744897959183676,
+        "parmi_trois": 0.5969387755102041
+      },
+      "affine": {
+        "bonne_ligne": 0.5841836734693877,
+        "parmi_trois": 0.7206632653061225
+      },
+      "ecart_reflexe_ic95": [
+        0.3299735226474776,
+        0.506378346414364
+      ],
+      "ecart_tfidf_ic95": [
+        0.008818915788645142,
+        0.1683676748334295
+      ],
+      "seuils": {
+        "0.5": {
+          "part": 0.9043367346938775,
+          "bonne_ligne": 0.5952045133991537
+        },
+        "0.7": {
+          "part": 0.8443877551020408,
+          "bonne_ligne": 0.6072507552870091
+        },
+        "0.8": {
+          "part": 0.8035714285714286,
+          "bonne_ligne": 0.6031746031746031
+        },
+        "0.9": {
+          "part": 0.7308673469387755,
+          "bonne_ligne": 0.6073298429319371
+        },
+        "0.95": {
+          "part": 0.6198979591836735,
+          "bonne_ligne": 0.6131687242798354
+        }
+      }
+    },
+    "famille": {
+      "affine": {
+        "exactitude": 0.6331168831168831,
+        "f1_macro": 0.5059616563020639,
+        "rappel": {
+          "Tests": 0.8353658536585366,
+          "Contrôle du code": 0.1935483870967742,
+          "Compilation et empaquetage": 0.6808510638297872,
+          "Préparation de l'environnement": 0.4
+        }
+      },
+      "tfidf": {
+        "exactitude": 0.7012987012987013,
+        "f1_macro": 0.5816599202559088,
+        "rappel": {
+          "Tests": 0.8963414634146342,
+          "Contrôle du code": 0.3064516129032258,
+          "Compilation et empaquetage": 0.7872340425531915,
+          "Préparation de l'environnement": 0.37142857142857144
+        }
+      },
+      "toujours_tests": {
+        "exactitude": 0.5324675324675324,
+        "f1_macro": 0.17372881355932204,
+        "rappel": {
+          "Tests": 1.0,
+          "Contrôle du code": 0.0,
+          "Compilation et empaquetage": 0.0,
+          "Préparation de l'environnement": 0.0
+        }
+      },
+      "ecart_f1_macro_ic95": [
+        -0.17388415097512114,
+        0.013397690143402727
+      ],
+      "ecart_exactitude_ic95": [
+        -0.143714531720872,
+        0.00485138786538925
+      ],
+      "seuils": {
+        "0.5": {
+          "part": 0.775974025974026,
+          "exactitude": 0.702928870292887
+        },
+        "0.6": {
+          "part": 0.6785714285714286,
+          "exactitude": 0.7416267942583732
+        },
+        "0.7": {
+          "part": 0.564935064935065,
+          "exactitude": 0.7701149425287356
+        },
+        "0.8": {
+          "part": 0.4318181818181818,
+          "exactitude": 0.8120300751879699
+        },
+        "0.9": {
+          "part": 0.237012987012987,
+          "exactitude": 0.9178082191780822
+        }
+      }
+    },
+    "confusion_famille": [
+      [
+        137,
+        9,
+        4,
+        14
+      ],
+      [
+        17,
+        12,
+        18,
+        15
+      ],
+      [
+        9,
+        2,
+        32,
+        4
+      ],
+      [
+        13,
+        3,
+        5,
+        14
+      ]
+    ]
+  },
+  "accord_onnx": {
+    "endroit": "20/20",
+    "famille": "20/20"
+  },
+  "sha256": {
+    "endroit.onnx": "a3f98aeaa62a6bff27a6c5a614a2fb8d21f42c2124aa4c04e6f858180c5c5504",
+    "famille.onnx": "713f3341fa5e95c38acd6f3777f9acf3c3b91eec63ff47cf9710496b6ab8872c",
+    "tokenizer.json": "2bb1a22cfbe25b8e5a232b7fc4d7fc5073923b45724a5f813b00811bb6620f66"
+  },
+  "environnement": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "sklearn": "1.6.1",
+    "appareil": "Tesla T4"
+  }
+}

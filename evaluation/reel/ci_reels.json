@@ -1,0 +1,881 @@
+{
+ "version": "ci-reels-2026-12-24",
+ "source": "GHALogs, doi 10.5281/zenodo.14796970, CC BY-SA 4.0",
+ "annotateurs": 1,
+ "definitions": {
+  "dependances": "Un paquet, une version ou un outil tiers manque, est introuvable, incompatible, ou ne s'installe pas.",
+  "tests": "Le code du dépôt ou un test est en cause : test, compilation, types ou style.",
+  "docker": "L'étape qui construit une image échoue, quelle que soit l'instruction en cause.",
+  "deploiement_configuration": "L'étape de livraison échoue (publication, connexion au serveur, contrôle de santé), ou un secret, une variable ou un droit attendu manque."
+ },
+ "regle_du_passage": "Toutes les lignes où le journal énonce la cause, y compris quand l'outil la répète. Un simple rappel de la commande en échec ou du code de sortie ne compte pas.",
+ "tirage": {
+  "graine": 20261224,
+  "echecs_hors_figshare": 79494,
+  "depots": 15243,
+  "tires": 500,
+  "journaux_avec_etape": 395,
+  "sans_ligne_error": 35,
+  "annules": 33,
+  "trop_lourds": 30,
+  "sans_commande": 7,
+  "methode": "Une exécution au hasard par dépôt, dans l'ordre du tirage. La commande de l'étape en échec propose une famille ; la lecture du journal la confirme ou écarte le cas. Les cinq premiers de chaque famille sont gardés."
+ },
+ "cas": [
+  {
+   "id": "DEP-R1",
+   "famille": "dependances",
+   "famille_figshare": "Setup & Initialization",
+   "rang": 43,
+   "depot": "google/uncertainty-baselines",
+   "execution": "https://github.com/google/uncertainty-baselines/actions/runs/6554090746",
+   "date": "2023-10-17T23:36:49Z",
+   "journal": {
+    "archive": "logs/google/uncertainty-baselines/GitHub_Action_pytest_27f1/3673-1.tar.gz",
+    "position": 70799184082,
+    "taille": 122491,
+    "sha256": "e905ac95de6dfaf8f64844132f06ad01613d197132a67cf141c7caf96c5c84c6",
+    "fichier": "1_test (1).txt"
+   },
+   "job": "test (1)",
+   "etape": {
+    "commande": "set -v",
+    "debut": "2023-10-17T23:37:04Z",
+    "fin": "2023-10-17T23:38:20Z",
+    "premiere_ligne": 520,
+    "derniere_ligne": 563
+   },
+   "ligne": 550,
+   "passages": [
+    [
+     544,
+     550
+    ]
+   ],
+   "citation": "*** Orbax is a namespace, and not a standalone package. For model checkpointing and exporting utilities, please install `orbax-checkpoint` and `orbax-export` respectively (instead of `orbax`). ***",
+   "cause": "Le paquet orbax ne s'installe plus sous ce nom : il faut demander orbax-checkpoint ou orbax-export."
+  },
+  {
+   "id": "DEP-R2",
+   "famille": "dependances",
+   "famille_figshare": "Setup & Initialization",
+   "rang": 270,
+   "depot": "narenmanoharan/gpt-code-assistant",
+   "execution": "https://github.com/narenmanoharan/gpt-code-assistant/actions/runs/5798610979",
+   "date": "2023-08-08T15:00:55Z",
+   "journal": {
+    "archive": "logs/narenmanoharan/gpt-code-assistant/Verification_7140/59-2.tar.gz",
+    "position": 96733490376,
+    "taille": 17679,
+    "sha256": "daadfff64f64c0d17e21f2acaa00a5ca0da99c1c625b89cdd568f20586a80ea0",
+    "fichier": "1_verification (1).txt"
+   },
+   "job": "verification (1)",
+   "etape": {
+    "commande": "source .venv/bin/activate",
+    "debut": "2023-08-09T13:49:03Z",
+    "fin": "2023-08-09T13:49:04Z",
+    "premiere_ligne": 426,
+    "derniere_ligne": 438
+   },
+   "ligne": 437,
+   "passages": [
+    [
+     437,
+     437
+    ]
+   ],
+   "citation": "Because gpt-code-assistant depends on litellm (^0.1.356) which doesn't match any versions, version solving failed.",
+   "cause": "Aucune version de litellm ne correspond à la contrainte ^0.1.356."
+  },
+  {
+   "id": "DEP-R3",
+   "famille": "dependances",
+   "famille_figshare": "Setup & Initialization",
+   "rang": 296,
+   "depot": "linuxdeepin/dtkwidget",
+   "execution": "https://github.com/linuxdeepin/dtkwidget/actions/runs/6822445661",
+   "date": "2023-11-10T08:24:46Z",
+   "journal": {
+    "archive": "logs/linuxdeepin/dtkwidget/doxygen_check_c957/1070-1.tar.gz",
+    "position": 87919423234,
+    "taille": 6920,
+    "sha256": "68f8547a56edc47ef2efdf6fa0e4e9c08ddca6d65555265a600f46f5ea4204e9",
+    "fichier": "0_check_job  DOXYGEN_CHECK.txt"
+   },
+   "job": "check_job  DOXYGEN_CHECK",
+   "etape": {
+    "commande": "echo 'debconf debconf/frontend select Noninteractive' | debconf-set-selections",
+    "debut": "2023-11-10T08:25:19Z",
+    "fin": "2023-11-10T08:26:04Z",
+    "premiere_ligne": 89,
+    "derniere_ligne": 200
+   },
+   "ligne": 192,
+   "passages": [
+    [
+     177,
+     199
+    ]
+   ],
+   "citation": "E: Failed to fetch https://ci.deepin.com/repo/obs/deepin:/Develop:/main/standard/./amd64/libc6-dev_2.37-12deepin2_amd64.deb Could not connect to ci.deepin.com:443 (61.183.83.58), connection timed out",
+   "cause": "Le dépôt de paquets ci.deepin.com ne répond pas, donc les paquets système ne s'installent pas."
+  },
+  {
+   "id": "DEP-R4",
+   "famille": "dependances",
+   "famille_figshare": "Compilation & Packaging",
+   "rang": 334,
+   "depot": "keras-team/keras-cv",
+   "execution": "https://github.com/keras-team/keras-cv/actions/runs/6113325303",
+   "date": "2023-09-07T18:13:54Z",
+   "journal": {
+    "archive": "logs/keras-team/keras-cv/Release_e020/16-1.tar.gz",
+    "position": 83284418536,
+    "taille": 43907,
+    "sha256": "fc073e5945de479a9b7dcac12edcb1cfb25cc567030d4ff140654541c994984c",
+    "fichier": "1_Build and deploy release wheels without custom ops.txt"
+   },
+   "job": "Build and deploy release wheels without custom ops",
+   "etape": {
+    "commande": "pip install tensorflow==2.13.0",
+    "debut": "2023-09-07T18:14:05Z",
+    "fin": "2023-09-07T18:15:05Z",
+    "premiere_ligne": 536,
+    "derniere_ligne": 1317
+   },
+   "ligne": 1303,
+   "passages": [
+    [
+     1278,
+     1303
+    ]
+   ],
+   "citation": "ModuleNotFoundError: No module named 'regex'",
+   "cause": "Le module Python regex n'est pas installé dans le job qui construit le paquet."
+  },
+  {
+   "id": "DEP-R5",
+   "famille": "dependances",
+   "famille_figshare": null,
+   "rang": 456,
+   "depot": "meshtastic/python",
+   "execution": "https://github.com/meshtastic/python/actions/runs/6737461153",
+   "date": "2023-11-02T19:41:06Z",
+   "journal": {
+    "archive": "logs/meshtastic/python/CI_fe8e/780-1.tar.gz",
+    "position": 91709188632,
+    "taille": 170946,
+    "sha256": "3606cc8dd8eab904cfd82cd93e302990ff71166deecedee724273c614e2a6063",
+    "fichier": "0_build (3.8).txt"
+   },
+   "job": "build (3.8)",
+   "etape": {
+    "commande": "pip3 install .",
+    "debut": "2023-11-02T19:41:38Z",
+    "fin": "2023-11-02T19:41:42Z",
+    "premiere_ligne": 705,
+    "derniere_ligne": 754
+   },
+   "ligne": 753,
+   "passages": [
+    [
+     746,
+     753
+    ]
+   ],
+   "citation": "ModuleNotFoundError: No module named 'pkg_resources'",
+   "cause": "Le module pkg_resources manque : Python 3.12 n'installe plus setuptools par défaut."
+  },
+  {
+   "id": "TST-R1",
+   "famille": "tests",
+   "famille_figshare": "Testing",
+   "rang": 13,
+   "depot": "SeldonIO/alibi-detect",
+   "execution": "https://github.com/SeldonIO/alibi-detect/actions/runs/6210401899",
+   "date": "2023-09-17T00:19:44Z",
+   "journal": {
+    "archive": "logs/SeldonIO/alibi-detect/test_all_notebooks_e0f4/139-1.tar.gz",
+    "position": 22328080346,
+    "taille": 604914,
+    "sha256": "b42472f20e342d612a90c75908f3dc8bddad311417df35715cac8e237d826c45",
+    "fichier": "3_test_notebooks (ubuntu-latest, 3.10).txt"
+   },
+   "job": "test_notebooks (ubuntu-latest, 3.10)",
+   "etape": {
+    "commande": "pytest --suppress-no-test-exit-code --no-cov -rA --durations=0 -vv -p no:randomly testing/test_notebooks.py",
+    "debut": "2023-09-17T00:25:43Z",
+    "fin": "2023-09-17T00:55:17Z",
+    "premiere_ligne": 1887,
+    "derniere_ligne": 2424
+   },
+   "ligne": 2422,
+   "passages": [
+    [
+     1978,
+     1981
+    ],
+    [
+     2422,
+     2423
+    ]
+   ],
+   "citation": "FAILED testing/test_notebooks.py::test_notebook_execution[cd_clf_cifar10.ipynb] - Failed: Timeout >600.0s",
+   "cause": "Le test du notebook cd_clf_cifar10 dépasse la limite de 600 secondes."
+  },
+  {
+   "id": "TST-R2",
+   "famille": "tests",
+   "famille_figshare": "Code Check",
+   "rang": 23,
+   "depot": "signorrayan/RedTeam_toolkit",
+   "execution": "https://github.com/signorrayan/RedTeam_toolkit/actions/runs/6276389860",
+   "date": "2023-09-22T15:49:40Z",
+   "journal": {
+    "archive": "logs/signorrayan/RedTeam_toolkit/lint_python_1f02/344-1.tar.gz",
+    "position": 123594745153,
+    "taille": 37628,
+    "sha256": "204ccb0a34c32c411812a6f6d37528c7a02414153eb62f5d793027a29434b8d2",
+    "fichier": "1_lint_python (1).txt"
+   },
+   "job": "lint_python (1)",
+   "etape": {
+    "commande": "flake8 . --count --ignore=B,E203,E722,W503,W605 --max-complexity=28 --max-line-length=220 --show-source --statistics",
+    "debut": "2023-09-22T15:50:42Z",
+    "fin": "2023-09-22T15:50:43Z",
+    "premiere_ligne": 910,
+    "derniere_ligne": 953
+   },
+   "ligne": 921,
+   "passages": [
+    [
+     921,
+     952
+    ]
+   ],
+   "citation": "./toolkit/scripts/webapp/subbrute/subbrute.py:93:20: E721 do not compare types, for exact checks use `is` / `is not`, for instance checks use `isinstance()`",
+   "cause": "flake8 refuse les comparaisons de types avec == dans subbrute.py (règle E721)."
+  },
+  {
+   "id": "TST-R3",
+   "famille": "tests",
+   "famille_figshare": "Testing",
+   "rang": 32,
+   "depot": "PQClean/PQClean",
+   "execution": "https://github.com/PQClean/PQClean/actions/runs/6477928877",
+   "date": "2023-10-11T04:20:45Z",
+   "journal": {
+    "archive": "logs/PQClean/PQClean/Test_kyber768_90s_6c89/1370-1.tar.gz",
+    "position": 18710946400,
+    "taille": 1096961,
+    "sha256": "cfb873da9df29124aabca682ac700efa7896efdfb4534078d23670ffaf055e31",
+    "fichier": "1_test-windows (x64).txt"
+   },
+   "job": "test-windows (x64)",
+   "etape": {
+    "commande": "cd test",
+    "debut": "2023-10-11T04:52:58Z",
+    "fin": "2023-10-11T04:53:38Z",
+    "premiere_ligne": 798,
+    "derniere_ligne": 5388
+   },
+   "ligne": 5343,
+   "passages": [
+    [
+     5248,
+     5254
+    ],
+    [
+     5342,
+     5344
+    ]
+   ],
+   "citation": "FAILED test_format.py::test_format[clean implementation of kyber768-90s] - AssertionError: assert 'Formatted' not in 'Unchanged ...verify.h\\r\\n'",
+   "cause": "Le test de mise en forme du code C de kyber768-90s échoue : un fichier n'est pas formaté."
+  },
+  {
+   "id": "TST-R4",
+   "famille": "tests",
+   "famille_figshare": "Code Check",
+   "rang": 41,
+   "depot": "mindee/doctr",
+   "execution": "https://github.com/mindee/doctr/actions/runs/6826067110",
+   "date": "2023-11-10T14:28:20Z",
+   "journal": {
+    "archive": "logs/mindee/doctr/style_cb86/2619-1.tar.gz",
+    "position": 94031685305,
+    "taille": 59110,
+    "sha256": "4f12b415779b9058f0ed5b89b5ccd7dcc03e521476af313936b0917d0fa6a834",
+    "fichier": "0_mypy (ubuntu-latest, 3.9).txt"
+   },
+   "job": "mypy (ubuntu-latest, 3.9)",
+   "etape": {
+    "commande": "mypy --version",
+    "debut": "2023-11-10T14:41:58Z",
+    "fin": "2023-11-10T14:42:49Z",
+    "premiere_ligne": 1002,
+    "derniere_ligne": 1196
+   },
+   "ligne": 1015,
+   "passages": [
+    [
+     1015,
+     1195
+    ]
+   ],
+   "citation": "doctr/utils/visualization.py:139: error: Unused \"type: ignore\" comment",
+   "cause": "mypy signale 41 erreurs, surtout des commentaires « type: ignore » devenus inutiles."
+  },
+  {
+   "id": "TST-R5",
+   "famille": "tests",
+   "famille_figshare": "Testing",
+   "rang": 55,
+   "depot": "caronc/apprise-api",
+   "execution": "https://github.com/caronc/apprise-api/actions/runs/6520550203",
+   "date": "2023-10-14T23:29:42Z",
+   "journal": {
+    "archive": "logs/caronc/apprise-api/Tests_e5c9/42-1.tar.gz",
+    "position": 48298272538,
+    "taille": 39008,
+    "sha256": "34ee0e1dce550b5bf8aac9d44939a62234a03934dad99b9cf6fb04712be1801d",
+    "fichier": "1_Python 3.10 on ubuntu-latest.txt"
+   },
+   "job": "Python 3.10 on ubuntu-latest",
+   "etape": {
+    "commande": "coverage run -m pytest apprise_api",
+    "debut": "2023-10-14T23:30:12Z",
+    "fin": "2023-10-14T23:30:16Z",
+    "premiere_ligne": 611,
+    "derniere_ligne": 1378
+   },
+   "ligne": 1374,
+   "passages": [
+    [
+     898,
+     900
+    ],
+    [
+     1162,
+     1164
+    ],
+    [
+     1305,
+     1307
+    ],
+    [
+     1373,
+     1377
+    ]
+   ],
+   "citation": "FAILED apprise_api/api/tests/test_notify.py::NotifyTests::test_notify_by_loaded_urls - AttributeError: 'URLBase' object has no attribute 'request_url'",
+   "cause": "Trois tests échouent : l'objet URLBase n'a pas d'attribut request_url."
+  },
+  {
+   "id": "DOC-R1",
+   "famille": "docker",
+   "famille_figshare": "Compilation & Packaging",
+   "rang": 3,
+   "depot": "debezium/debezium-ui",
+   "execution": "https://github.com/debezium/debezium-ui/actions/runs/6845226480",
+   "date": "2023-11-13T03:14:47Z",
+   "journal": {
+    "archive": "logs/debezium/debezium-ui/End_to_End_Tests_Oracle_af57/1275-1.tar.gz",
+    "position": 55228762981,
+    "taille": 884021,
+    "sha256": "80185047e04e3704ca0fb03ba9f656384164c2ba9e8e4f533f992390bec9a63c",
+    "fichier": "0_e2e-test.txt"
+   },
+   "job": "e2e-test",
+   "etape": {
+    "commande": "DOCKER_BUILDKIT=1 docker build --cache-from debezium/debezium-ui --file ./Dockerfile.oracle --tag dbzui-backend:${GITHUB_SHA} .",
+    "debut": "2023-11-13T03:15:50Z",
+    "fin": "2023-11-13T03:17:41Z",
+    "premiere_ligne": 971,
+    "derniere_ligne": 43538
+   },
+   "ligne": 43467,
+   "passages": [
+    [
+     43466,
+     43486
+    ]
+   ],
+   "citation": "#18 12.37 [INFO] npm ERR! ERESOLVE unable to resolve dependency tree",
+   "cause": "npm install échoue dans l'image : @testing-library/react 14 demande React 18 alors que le projet utilise React 17."
+  },
+  {
+   "id": "DOC-R2",
+   "famille": "docker",
+   "famille_figshare": "Compilation & Packaging",
+   "rang": 51,
+   "depot": "ydb-platform/ydb",
+   "execution": "https://github.com/ydb-platform/ydb/actions/runs/6806969191",
+   "date": "2023-11-09T03:16:47Z",
+   "journal": {
+    "archive": "logs/ydb-platform/ydb/Publish_docker_image_8d16/128-1.tar.gz",
+    "position": 140989530119,
+    "taille": 146943,
+    "sha256": "38df405d236d97e01d270c217f958730a6bd2bf6a304e9cc2992efc2304b3111",
+    "fichier": "0_build.txt"
+   },
+   "job": "build",
+   "etape": {
+    "commande": "docker/build-push-action@v4",
+    "debut": "2023-11-09T03:20:24Z",
+    "fin": "2023-11-09T03:23:12Z",
+    "premiere_ligne": 594,
+    "derniere_ligne": 4152
+   },
+   "ligne": 4110,
+   "passages": [
+    [
+     4110,
+     4110
+    ],
+    [
+     4123,
+     4123
+    ]
+   ],
+   "citation": "#12 118.8 ninja: error: '/ydbwork/ydb/ydb/public/lib/ydb_cli/commands/-', needed by 'ydb/public/lib/ydb_cli/commands/b8d15ad6db6ce7c2ee084fce0f43d0f3.cpp', missing and no known rule to make it",
+   "cause": "ninja ne trouve pas un fichier source attendu pendant la compilation dans l'image."
+  },
+  {
+   "id": "DOC-R3",
+   "famille": "docker",
+   "famille_figshare": null,
+   "rang": 205,
+   "depot": "selkies-project/selkies-gstreamer",
+   "execution": "https://github.com/selkies-project/selkies-gstreamer/actions/runs/6576985987",
+   "date": "2023-10-19T15:39:28Z",
+   "journal": {
+    "archive": "logs/selkies-project/selkies-gstreamer/Build_changed_images_ca29/11-1.tar.gz",
+    "position": 122258770659,
+    "taille": 52485,
+    "sha256": "656c297a7f87a4648079871c9f50e1b736f1bcd6ef5c204f5aea73a723a3f5b2",
+    "fichier": "1_gst-py-example-ubuntu20.04 image build & publish.txt"
+   },
+   "job": "gst-py-example-ubuntu20.04 image build & publish",
+   "etape": {
+    "commande": "set -x",
+    "debut": "2023-10-19T15:40:01Z",
+    "fin": "2023-10-19T15:40:03Z",
+    "premiere_ligne": 182,
+    "derniere_ligne": 318
+   },
+   "ligne": 317,
+   "passages": [
+    [
+     298,
+     299
+    ],
+    [
+     306,
+     317
+    ]
+   ],
+   "citation": "ERROR: failed to solve: ghcr.io/selkies-project/selkies-gstreamer/gst-web:pr-ubuntu20.04: ghcr.io/selkies-project/selkies-gstreamer/gst-web:pr-ubuntu20.04: not found",
+   "cause": "L'image de base gst-web:pr-ubuntu20.04 n'existe pas dans le registre."
+  },
+  {
+   "id": "DOC-R4",
+   "famille": "docker",
+   "famille_figshare": "Compilation & Packaging",
+   "rang": 210,
+   "depot": "openedx/edx-platform",
+   "execution": "https://github.com/openedx/edx-platform/actions/runs/6554952009",
+   "date": "2023-10-18T01:25:40Z",
+   "journal": {
+    "archive": "logs/openedx/edx-platform/Push_CI_Runner_Docker_Image_9fc8/116-1.tar.gz",
+    "position": 103467313198,
+    "taille": 145696,
+    "sha256": "466e7c03003abd965a77d4b41985299413d964db1fc0fe62c0793a2783b7a70b",
+    "fichier": "1_push.txt"
+   },
+   "job": "push",
+   "etape": {
+    "commande": "docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG -f scripts/ci-runner.Dockerfile .",
+    "debut": "2023-10-18T01:25:59Z",
+    "fin": "2023-10-18T01:31:46Z",
+    "premiere_ligne": 547,
+    "derniere_ligne": 3096
+   },
+   "ligne": 3056,
+   "passages": [
+    [
+     3043,
+     3056
+    ]
+   ],
+   "citation": "#23 253.4 error: package directory 'common' does not exist",
+   "cause": "pip install -e . échoue dans l'image : le dossier common n'a pas été copié."
+  },
+  {
+   "id": "DOC-R5",
+   "famille": "docker",
+   "famille_figshare": "Compilation & Packaging",
+   "rang": 239,
+   "depot": "quay/quay",
+   "execution": "https://github.com/quay/quay/actions/runs/6849973071",
+   "date": "2023-11-13T12:29:41Z",
+   "journal": {
+    "archive": "logs/quay/quay/CI_fe8e/7890-1.tar.gz",
+    "position": 115639389170,
+    "taille": 1136024,
+    "sha256": "6519fadc07eeba900c05194aa9eabf5da66e46a4ceaf0541321fe6fb5c207c0d",
+    "fichier": "0_Cypress Tests.txt"
+   },
+   "job": "Cypress Tests",
+   "etape": {
+    "commande": "docker build -t localhost/quay-local:latest .",
+    "debut": "2023-11-13T12:29:54Z",
+    "fin": "2023-11-13T12:33:00Z",
+    "premiere_ligne": 737,
+    "derniere_ligne": 6701
+   },
+   "ligne": 6503,
+   "passages": [
+    [
+     6501,
+     6657
+    ]
+   ],
+   "citation": "#31 133.1 TS1144: '{' or ';' expected.",
+   "cause": "TypeScript refuse la syntaxe des types de @types/node pendant la construction de l'image."
+  },
+  {
+   "id": "DPL-R1",
+   "famille": "deploiement_configuration",
+   "famille_figshare": null,
+   "rang": 42,
+   "depot": "chakra-ui/zag",
+   "execution": "https://github.com/chakra-ui/zag/actions/runs/6752082255",
+   "date": "2023-11-04T02:00:05Z",
+   "journal": {
+    "archive": "logs/chakra-ui/zag/Visualize_Logic_5a61/66-1.tar.gz",
+    "position": 48858459552,
+    "taille": 4975,
+    "sha256": "9285eebf54e6b6a9fd1e73afe7992570177bc756ec7b6e716250bed3198f1314",
+    "fichier": "0_build.txt"
+   },
+   "job": "build",
+   "etape": {
+    "commande": "thollander/actions-comment-pull-request@v2",
+    "debut": "2023-11-04T02:00:26Z",
+    "fin": "2023-11-04T02:00:26Z",
+    "premiere_ligne": 137,
+    "derniere_ligne": 145
+   },
+   "ligne": 145,
+   "passages": [
+    [
+     145,
+     145
+    ]
+   ],
+   "citation": "##[error]Resource not accessible by integration",
+   "cause": "Le jeton du workflow n'a pas le droit d'écrire un commentaire sur la pull request."
+  },
+  {
+   "id": "DPL-R2",
+   "famille": "deploiement_configuration",
+   "famille_figshare": null,
+   "rang": 53,
+   "depot": "inlang/monorepo",
+   "execution": "https://github.com/inlang/monorepo/actions/runs/6505322949",
+   "date": "2023-10-13T07:28:53Z",
+   "journal": {
+    "archive": "logs/inlang/monorepo/Publish_ide_extension_fd6c/24-1.tar.gz",
+    "position": 77619245380,
+    "taille": 50611,
+    "sha256": "72d239bcd492ac9ac6a42652b1f16a180e1b19d8ba0938cf3b924a36d3b578f9",
+    "fichier": "1_vs-code-marketplace (1).txt"
+   },
+   "job": "vs-code-marketplace (1)",
+   "etape": {
+    "commande": "npx @vscode/vsce publish -p ***",
+    "debut": "2023-10-13T07:35:16Z",
+    "fin": "2023-10-13T07:35:55Z",
+    "premiere_ligne": 1958,
+    "derniere_ligne": 1966
+   },
+   "ligne": 1965,
+   "passages": [
+    [
+     1965,
+     1965
+    ]
+   ],
+   "citation": "##[error]inlang.vs-code-extension v1.12.0 already exists.",
+   "cause": "La version 1.12.0 de l'extension est déjà publiée sur la place de marché."
+  },
+  {
+   "id": "DPL-R3",
+   "famille": "deploiement_configuration",
+   "famille_figshare": null,
+   "rang": 78,
+   "depot": "SamuraiT/mecab-python3",
+   "execution": "https://github.com/SamuraiT/mecab-python3/actions/runs/6185274280",
+   "date": "2023-09-14T12:15:29Z",
+   "journal": {
+    "archive": "logs/SamuraiT/mecab-python3/Build_Python_Windows_wheels_6971/93-1.tar.gz",
+    "position": 21982061759,
+    "taille": 68412,
+    "sha256": "1bf089a5c2d5ba2b4d37c318fa0d442a1943357c06547001c374fe7fc6312e95",
+    "fichier": "1_build (3.6).txt"
+   },
+   "job": "build (3.6)",
+   "etape": {
+    "commande": "python --version",
+    "debut": "2023-09-14T12:19:57Z",
+    "fin": "2023-09-14T12:20:16Z",
+    "premiere_ligne": 525,
+    "derniere_ligne": 614
+   },
+   "ligne": 612,
+   "passages": [
+    [
+     611,
+     613
+    ]
+   ],
+   "citation": "HTTPError: 403 Forbidden from https://upload.pypi.org/legacy/",
+   "cause": "PyPI refuse la publication (403) : le jeton est invalide ou absent."
+  },
+  {
+   "id": "DPL-R4",
+   "famille": "deploiement_configuration",
+   "famille_figshare": null,
+   "rang": 90,
+   "depot": "edgedb/edgedb",
+   "execution": "https://github.com/edgedb/edgedb/actions/runs/6831742416",
+   "date": "2023-11-11T03:08:14Z",
+   "journal": {
+    "archive": "logs/edgedb/edgedb/Tests_on_Managed_PostgreSQL_2e32/353-1.tar.gz",
+    "position": 60062555304,
+    "taille": 674466,
+    "sha256": "04cb23cec0b10bed98f3933037f671b06f34c03cc6381373a95519d6245350c2",
+    "fichier": "0_setup-aws-aurora.txt"
+   },
+   "job": "setup-aws-aurora",
+   "etape": {
+    "commande": "terraform apply -auto-approve",
+    "debut": "2023-11-11T03:08:36Z",
+    "fin": "2023-11-11T03:08:39Z",
+    "premiere_ligne": 807,
+    "derniere_ligne": 966
+   },
+   "ligne": 957,
+   "passages": [
+    [
+     957,
+     962
+    ]
+   ],
+   "citation": "│ Error: creating RDS Cluster (aws-aurora-instance): InvalidParameterCombination: Cannot find version 13.4 for aurora-postgresql",
+   "cause": "AWS ne trouve pas la version 13.4 d'Aurora PostgreSQL demandée par Terraform."
+  },
+  {
+   "id": "DPL-R5",
+   "famille": "deploiement_configuration",
+   "famille_figshare": null,
+   "rang": 102,
+   "depot": "frzyc/genshin-optimizer",
+   "execution": "https://github.com/frzyc/genshin-optimizer/actions/runs/6838879641",
+   "date": "2023-11-12T05:37:49Z",
+   "journal": {
+    "archive": "logs/frzyc/genshin-optimizer/Clean_deployment_1343_Update_scanner_versions_a80e/88-1.tar.gz",
+    "position": 66531229218,
+    "taille": 17827,
+    "sha256": "f9641cf315a2799d5b7e9bbedd8b72906de091a568ff7bd4e9374762f1cd6af3",
+    "fichier": "0_deploy.txt"
+   },
+   "job": "deploy",
+   "etape": {
+    "commande": "git config user.name \"github-actions[bot]\"",
+    "debut": "2023-11-12T05:38:04Z",
+    "fin": "2023-11-12T05:38:04Z",
+    "premiere_ligne": 593,
+    "derniere_ligne": 602
+   },
+   "ligne": 601,
+   "passages": [
+    [
+     601,
+     601
+    ]
+   ],
+   "citation": "fatal: pathspec './1343' did not match any files",
+   "cause": "Le dossier 1343 à supprimer de la branche gh-pages n'existe pas."
+  }
+ ],
+ "sains": [
+  {
+   "id": "SAI-R1",
+   "famille": "saines",
+   "rang": 55,
+   "depot": "iqm-finland/KQCircuits",
+   "execution": "https://github.com/iqm-finland/KQCircuits/actions/runs/6347736952",
+   "date": "2023-09-29T06:02:31Z",
+   "journal": {
+    "archive": "logs/iqm-finland/KQCircuits/CI_fe8e/178-1.tar.gz",
+    "position": 78892534443,
+    "taille": 567202,
+    "sha256": "aa8344fd6933edb328a0d2824d9fcf50e50f51a71fac5aabcb72d25907d680ff",
+    "fichier": "1_Static code analysis.txt"
+   },
+   "job": "Static code analysis",
+   "etape": {
+    "commande": "tox -e static_analysis",
+    "debut": "2023-09-29T06:03:34Z",
+    "fin": "2023-09-29T06:04:29Z",
+    "premiere_ligne": 603,
+    "derniere_ligne": 673
+   }
+  },
+  {
+   "id": "SAI-R2",
+   "famille": "saines",
+   "rang": 59,
+   "depot": "caronc/apprise",
+   "execution": "https://github.com/caronc/apprise/actions/runs/6770517988",
+   "date": "2023-11-06T12:10:26Z",
+   "journal": {
+    "archive": "logs/caronc/apprise/Tests_e5c9/491-1.tar.gz",
+    "position": 48300456001,
+    "taille": 313169,
+    "sha256": "54f3f4a9065d9cd309f88e0d650712c2ec6963a8a9c45203a000c3812d074b4b",
+    "fichier": "0_Python 3.10 on ubuntu-latest.txt"
+   },
+   "job": "Python 3.10 on ubuntu-latest",
+   "etape": {
+    "commande": "coverage run -m pytest",
+    "debut": "2023-11-06T12:11:17Z",
+    "fin": "2023-11-06T12:12:11Z",
+    "premiere_ligne": 833,
+    "derniere_ligne": 980
+   }
+  },
+  {
+   "id": "SAI-R3",
+   "famille": "saines",
+   "rang": 72,
+   "depot": "pyjanitor-devs/pyjanitor",
+   "execution": "https://github.com/pyjanitor-devs/pyjanitor/actions/runs/6809293038",
+   "date": "2023-11-09T08:35:19Z",
+   "journal": {
+    "archive": "logs/pyjanitor-devs/pyjanitor/documentation_caf9/842-1.tar.gz",
+    "position": 112699655383,
+    "taille": 80643,
+    "sha256": "41091114184f2c5adb6a0b4b0f1d7b4d25faf6dee4ae5feac0f024b90e16b7b4",
+    "fichier": "0_build.txt"
+   },
+   "job": "build",
+   "etape": {
+    "commande": "pytest -m \"documentation\"",
+    "debut": "2023-11-09T08:37:53Z",
+    "fin": "2023-11-09T08:38:00Z",
+    "premiere_ligne": 1723,
+    "derniere_ligne": 1754
+   }
+  },
+  {
+   "id": "SAI-R4",
+   "famille": "saines",
+   "rang": 77,
+   "depot": "joweich/chat-miner",
+   "execution": "https://github.com/joweich/chat-miner/actions/runs/6789918990",
+   "date": "2023-11-07T20:24:12Z",
+   "journal": {
+    "archive": "logs/joweich/chat-miner/black_c006/228-1.tar.gz",
+    "position": 81152079737,
+    "taille": 5192,
+    "sha256": "a55bb68aa18b9c556f976ee868eeabb4c19db3abd9819532a6662a1959cb0851",
+    "fichier": "0_lint.txt"
+   },
+   "job": "lint",
+   "etape": {
+    "commande": "psf/black@stable",
+    "debut": "2023-11-07T20:24:23Z",
+    "fin": "2023-11-07T20:24:23Z",
+    "premiere_ligne": 123,
+    "derniere_ligne": 129
+   }
+  },
+  {
+   "id": "SAI-R5",
+   "famille": "saines",
+   "rang": 185,
+   "depot": "hsahovic/poke-env",
+   "execution": "https://github.com/hsahovic/poke-env/actions/runs/6797128738",
+   "date": "2023-11-08T10:46:02Z",
+   "journal": {
+    "archive": "logs/hsahovic/poke-env/tests_5983/374-1.tar.gz",
+    "position": 75359181837,
+    "taille": 205400,
+    "sha256": "a8bb2275e54ef3b533dfaf975915e172bc26f1b138b9e7c162e97cd2ff96f959",
+    "fichier": "0_tests (3.8).txt"
+   },
+   "job": "tests (3.8)",
+   "etape": {
+    "commande": "PYTHONPATH=src pytest -x --cov=src/poke_env unit_tests/",
+    "debut": "2023-11-08T10:46:33Z",
+    "fin": "2023-11-08T10:46:38Z",
+    "premiere_ligne": 453,
+    "derniere_ligne": 550
+   }
+  }
+ ],
+ "ecartes": [
+  {
+   "rang": 19,
+   "famille_proposee": "deploiement_configuration",
+   "execution": "https://github.com/openkruise/rollouts/actions/runs/6821287102",
+   "raison": "Des tests de bout en bout échouent, et non la livraison."
+  },
+  {
+   "rang": 48,
+   "famille_proposee": "deploiement_configuration",
+   "execution": "https://github.com/mwouts/jupytext/actions/runs/6506974288",
+   "raison": "Un script de construction du paquet échoue sur un nom de fichier : aucune des quatre définitions ne s'applique nettement."
+  },
+  {
+   "rang": 98,
+   "famille_proposee": "deploiement_configuration",
+   "execution": "https://github.com/huridocs/uwazi/actions/runs/6851116373",
+   "raison": "Des tests Cypress échouent, et non la livraison."
+  },
+  {
+   "rang": 153,
+   "famille_proposee": "dependances",
+   "execution": "https://github.com/xUnholy/k8s-gitops/actions/runs/6418150257",
+   "raison": "Le chemin du fichier requirements.txt est faux : aucun paquet n'est en cause."
+  },
+  {
+   "rang": 157,
+   "famille_proposee": "dependances",
+   "execution": "https://github.com/pydantic/pydantic-core/actions/runs/6850429121",
+   "raison": "Le code du dépôt ne se compile pas."
+  },
+  {
+   "rang": 166,
+   "famille_proposee": "dependances",
+   "execution": "https://github.com/networkx/nx-guides/actions/runs/6050996395",
+   "raison": "Des tests échouent après une installation réussie."
+  },
+  {
+   "rang": 218,
+   "famille_proposee": "dependances",
+   "execution": "https://github.com/microsoft/promptflow/actions/runs/6481782887",
+   "raison": "Un script du dépôt refuse une image après une installation réussie."
+  },
+  {
+   "rang": 362,
+   "famille_proposee": "dependances",
+   "execution": "https://github.com/nucleic/atom/actions/runs/6792193018",
+   "raison": "Un test échoue après une installation réussie."
+  }
+ ]
+}

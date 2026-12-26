@@ -1,0 +1,53 @@
+{
+  "modele": "devsec-http v3",
+  "requetes": 127993,
+  "adresses": 2521,
+  "fenetres": 53025,
+  "periode": [
+    "2025-03-15T15:29",
+    "2025-05-01T00:20"
+  ],
+  "incidents_R2": 201,
+  "adresses_R2": 86,
+  "incidents_R2_avec_sondage": 111,
+  "fenetres_de_sondage": {
+    "R2 seule": {
+      "vus": 186,
+      "total": 1232,
+      "part": 0.151,
+      "autres_signalees": 486
+    },
+    "modèle seul": {
+      "vus": 604,
+      "total": 1232,
+      "part": 0.4903,
+      "autres_signalees": 1324
+    },
+    "ensemble": {
+      "vus": 606,
+      "total": 1232,
+      "part": 0.4919,
+      "autres_signalees": 1327
+    }
+  },
+  "adresses_par_jour_avec_sondage": {
+    "R2 seule": {
+      "vus": 106,
+      "total": 825,
+      "part": 0.1285,
+      "autres_signalees": 55
+    },
+    "modèle seul": {
+      "vus": 414,
+      "total": 825,
+      "part": 0.5018,
+      "autres_signalees": 474
+    },
+    "ensemble": {
+      "vus": 414,
+      "total": 825,
+      "part": 0.5018,
+      "autres_signalees": 474
+    }
+  }
+}

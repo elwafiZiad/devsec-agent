@@ -7,6 +7,7 @@ x-app: &app
     DEVSEC_STACK: "1"
     DEVSEC_API_URL: http://127.0.0.1:8020
     DEVSEC_DEMO_URL: http://127.0.0.1:8021
+    DEVSEC_CLIENT_URL: http://127.0.0.1:8022
   healthcheck:
     disable: true
   restart: unless-stopped
@@ -44,6 +45,8 @@ services:
       DEVSEC_OLLAMA_URL: http://ollama:11434
       DEVSEC_LLM_TIMEOUT: '300'
       DEVSEC_RERUN_TOKEN: ${DEVSEC_RERUN_TOKEN:-}
+      DEVSEC_GITHUB_REPO: ${DEVSEC_GITHUB_REPO:-}
+      DEVSEC_GITHUB_WORKFLOW: ${DEVSEC_GITHUB_WORKFLOW:-}
     depends_on:
       db: {condition: service_healthy}
     ports: ["127.0.0.1:8020:8010"]
@@ -57,6 +60,20 @@ services:
     <<: *app
     ports: ["127.0.0.1:8021:8011"]
     command: [python, -m, uvicorn, "devsec.demo:create_demo", --factory, --host, 0.0.0.0, --port, "8011", --no-proxy-headers, --no-access-log]
+  client:
+    <<: *app
+    ports: ["127.0.0.1:8022:8012"]
+    environment:
+      <<: *base-env
+      DEVSEC_DEMO_INTERNAL: http://demo:8011
+    command: [python, -m, uvicorn, "devsec.client:create_client", --factory, --host, 0.0.0.0, --port, "8012", --no-proxy-headers, --no-access-log]
+  blocking:
+    <<: *app
+    environment:
+      <<: *base-env
+      DEVSEC_DEMO_INTERNAL: http://demo:8011
+      DEVSEC_CLIENT_INTERNAL: http://client:8012
+    command: [python, -m, devsec.blocking]
   collector:
     <<: *app
     environment:
@@ -74,6 +91,8 @@ services:
     environment:
       <<: *base-env
       DEVSEC_GITHUB_TOKEN: ${DEVSEC_GITHUB_TOKEN:-}
+      DEVSEC_GITHUB_REPO: ${DEVSEC_GITHUB_REPO:-}
+      DEVSEC_GITHUB_WORKFLOW: ${DEVSEC_GITHUB_WORKFLOW:-}
     command: [python, -m, devsec.ci]
   ollama:
     image: ollama/ollama:0.13.5
@@ -87,7 +106,7 @@ services:
     image: ollama/ollama:0.13.5
     environment:
       OLLAMA_HOST: http://ollama:11434
-    command: [pull, qwen3-vl:2b]
+    command: [pull, "qwen3:4b-instruct"]
     depends_on:
       ollama: {condition: service_healthy}
     restart: on-failure:3

@@ -1,0 +1,1030 @@
+{
+ "jeu": "ci-reels-2026-12-25-libre",
+ "mesure_le": "2026-12-25",
+ "lecteur": "un seul, une IA, qui savait quelle version avait écrit chaque texte",
+ "agent": {
+  "ligne_juste": 18
+ },
+ "version_precedente": {
+  "ligne_juste": 14
+ },
+ "modele_affine_ligne_juste": 13,
+ "explications": {
+  "modele": "qwen3:4b-instruct",
+  "points": {
+   "cause": 18,
+   "preuves": 18,
+   "rien_invente": 8,
+   "conseil": 14,
+   "expliquee": 14,
+   "coherente": 8
+  },
+  "durees": {
+   "mediane": 44,
+   "maximum": 97
+  }
+ },
+ "cas": [
+  {
+   "id": "LIB-1",
+   "categorie": "configuration",
+   "ligne_agent": 85,
+   "preuve": "Ligne 85 · # ❌ Some of the required to succeed jobs failed 😢😢😢",
+   "ligne_juste": true,
+   "ligne_modele": 85,
+   "modele_juste": true,
+   "rang": 1165,
+   "avant": {
+    "categorie": "configuration",
+    "preuve": "Ligne 85 · # ❌ Some of the required to succeed jobs failed 😢😢😢",
+    "ligne_juste": true
+   },
+   "explication": {
+    "references": [
+     "L85",
+     "L88"
+    ],
+    "resume": "Le job « Analyze results » s’arrête à l’étape « Run python -m normalize_needed_jobs_status \\ ». Erreur relevée à la ligne 85 du journal : # ❌ Some of the required to succeed jobs failed 😢😢😢",
+    "hypothese": "Le script python dépend d'un job de test qui a échoué, donc il ne peut pas fonctionner. Cela vient du fait que le job de test n'a pas réussi, même s'il est appelé en amont.",
+    "recommandation": "Vérifier le job \"test\" dans la même exécution et s'assurer qu'il a bien été exécuté et qu'il n'a pas échoué.",
+    "secondes": 51,
+    "notes": {
+     "cause": true,
+     "preuves": true,
+     "rien_invente": false,
+     "conseil": true,
+     "expliquee": true
+    }
+   },
+   "explication_avant": {
+    "references": [
+     "L85",
+     "L88"
+    ],
+    "resume": "La commande python s'arrête parce qu'un job requis, test, a échoué. Ce job est nécessaire pour que la commande réussisse.",
+    "hypothese": "Le script python ne peut pas fonctionner s'il manque un résultat d'un autre job. Cela vient du fait que le job test a échoué, même s'il n'est pas visible ici.",
+    "recommandation": "Vérifier le job test dans la même exécution, puis corriger son échec avant de relancer la commande.",
+    "secondes": 196,
+    "notes": {
+     "cause": true,
+     "preuves": true,
+     "rien_invente": false,
+     "conseil": true,
+     "expliquee": true
+    }
+   }
+  },
+  {
+   "id": "LIB-2",
+   "categorie": "located",
+   "ligne_agent": 183,
+   "preuve": "Ligne 183 · textwrap:0.16.0 missing [\"safe-to-run\"]",
+   "ligne_juste": true,
+   "ligne_modele": 181,
+   "modele_juste": true,
+   "rang": 1166,
+   "avant": {
+    "categorie": "unknown",
+    "preuve": "Aucune signature reconnue dans le journal de l’étape.",
+    "ligne_juste": false
+   },
+   "explication": {
+    "references": [
+     "L183",
+     "L182"
+    ],
+    "resume": "La commande cargo vet --locked échoue car deux dépendances manquent du champ \"safe-to-run\" : jsonschema-valid:0.5.2 et textwrap:0.16.0.",
+    "hypothese": "Le package cargo vet vérifie que toutes les dépendances ont les fonctionnalités nécessaires ; ces deux dépendances ne disposent pas du champ \"safe-to-run\", ce qui cause l'erreur.",
+    "recommandation": "Partir de la ligne citée : elle porte l’erreur la plus probable de l’étape. Relancer ensuite la même commande en local.",
+    "secondes": 33,
+    "notes": {
+     "cause": true,
+     "preuves": true,
+     "rien_invente": false,
+     "conseil": false,
+     "expliquee": false
+    }
+   },
+   "explication_avant": {
+    "references": [
+     "L182",
+     "L183"
+    ],
+    "resume": "La commande cargo vet --locked échoue car deux dépendances manquent du champ \"safe-to-run\" : jsonschema-valid:0.5.2 et textwrap:0.16.0.",
+    "hypothese": "Les dépendances ne sont pas correctement configurées pour être validées par cargo vet. Cela pourrait venir d'une version trop ancienne ou d'un fichier de configuration manquant.",
+    "recommandation": "Vérifier que les dépendances jsonschema-valid et textwrap ont bien les champs \"safe-to-run\" dans leur fichier de configuration ou dans leur code source.",
+    "secondes": 32,
+    "notes": {
+     "cause": true,
+     "preuves": true,
+     "rien_invente": false,
+     "conseil": false,
+     "expliquee": false
+    }
+   }
+  },
+  {
+   "id": "LIB-3",
+   "categorie": "dependency",
+   "ligne_agent": 613,
+   "preuve": "Ligne 613 · Error [ERR_REQUIRE_ESM]: require() of ES Module /home/runner/work/construct-hub/construct-hub/node_modules/wrap-ansi/index.js from /home/runner/work/construct-hub/construct-hub/node_modules/jsii/node…",
+   "ligne_juste": true,
+   "ligne_modele": 615,
+   "modele_juste": true,
+   "rang": 1167,
+   "avant": {
+    "categorie": "dependency",
+    "preuve": "Ligne 613 · Error [ERR_REQUIRE_ESM]: require() of ES Module /home/runner/work/construct-hub/construct-hub/node_modules/wrap-ansi/index.js from /home/runner/work/construct-hub/construct-hub/node_modules/jsii/node…",
+    "ligne_juste": true
+   },
+   "explication": {
+    "references": [
+     "L613",
+     "L610",
+     "L614"
+    ],
+    "resume": "La commande npx projen build échoue avec l'erreur : ERR_REQUIRE_ESM : require() de node_modules/wrap-ansi/index.js n'est pas supporté, car ce module est en format ES et require() ne peut pas le charger.",
+    "hypothese": "Le module wrap-ansi est mis à jour en ES, mais le code de l'ancien module CLIUI tente encore de l'importer avec require().",
+    "recommandation": "wrap-ansi n'est plus publié que sous forme de module ES, que require() ne sait pas charger : installer wrap-ansi@7, ou utiliser import.",
+    "secondes": 57,
+    "notes": {
+     "cause": true,
+     "preuves": true,
+     "rien_invente": true,
+     "conseil": true,
+     "expliquee": true
+    }
+   },
+   "explication_avant": {
+    "references": [
+     "L613",
+     "L610",
+     "L614"
+    ],
+    "resume": "La commande npx projen build échoue : le module wrap-ansi ne peut pas être chargé car il est conçu pour les modules ES, mais require() le cherche comme un module classique.",
+    "hypothese": "Le projet utilise une version de Node.js obsolète (sous Node 16), qui ne supporte plus les modules ES. Le module wrap-ansi est mis à jour pour être chargé par import, pas par require, ce qui ne fonctionne plus sur cette version de Node.",
+    "recommandation": "Vérifier que le workflow utilise une version de Node.js supportée (comme 18 ou 20), puis modifier le code pour utiliser import au lieu de require dans node_modules/jsii/node_modules/cliui/build/index.cjs.",
+    "secondes": 58,
+    "notes": {
+     "cause": true,
+     "preuves": true,
+     "rien_invente": false,
+     "conseil": false,
+     "expliquee": true
+    }
+   }
+  },
+  {
+   "id": "LIB-4",
+   "categorie": "build",
+   "ligne_agent": 271,
+   "preuve": "Ligne 271 · ERROR: failed to solve: failed to read dockerfile: failed to load cache key: repository does not contain ref refs/pull/1664/merge, output: \"\"",
+   "ligne_juste": true,
+   "ligne_modele": 271,
+   "modele_juste": true,
+   "rang": 1168,
+   "avant": {
+    "categorie": "build",
+    "preuve": "Ligne 271 · ERROR: failed to solve: failed to read dockerfile: failed to load cache key: repository does not contain ref refs/pull/1664/merge, output: \"\"",
+    "ligne_juste": true
+   },
+   "explication": {
+    "references": [
+     "L266",
+     "L271"
+    ],
+    "resume": "L'action docker/build-push-action@v5 échoue car le référentiel Git ne contient pas la branche refs/pull/1664/merge. L'erreur précise : \"repository does not contain ref refs/pull/1664/merge, output: \"",
+    "hypothese": "Le Dockerfile essaie de charger un référentiel de pull request 1664, mais ce référentiel n'existe pas ou n'est pas accessible dans le contexte du job.",
+    "recommandation": "Vérifier que le workflow utilise le bon référentiel Git, avec la bonne branche ou pull request, et que le dépôt contient bien la référence refs/pull/1664/merge.",
+    "secondes": 45,
+    "notes": {
+     "cause": true,
+     "preuves": true,
+     "rien_invente": false,
+     "conseil": true,
+     "expliquee": true
+    }
+   },
+   "explication_avant": {
+    "references": [
+     "L266",
+     "L271"
+    ],
+    "resume": "La commande docker/build-push-action@v5 échoue : le référentiel Git ne contient pas la branche refs/pull/1664/merge, ce qui empêche la lecture du Dockerfile.",
+    "hypothese": "Le Dockerfile est fourni dans une branche ou un pull request qui n'existe pas dans le référentiel actif. Le workflow essaie de construire à partir d'une référence inexistante.",
+    "recommandation": "Vérifier que le pull request n°1664 existe et est bien référencé dans le workflow, puis corriger le chemin ou la référence du Git dans le fichier de configuration.",
+    "secondes": 42,
+    "notes": {
+     "cause": true,
+     "preuves": true,
+     "rien_invente": true,
+     "conseil": true,
+     "expliquee": true
+    }
+   }
+  },
+  {
+   "id": "LIB-5",
+   "categorie": "test",
+   "ligne_agent": 2162,
+   "preuve": "Ligne 2162 · [ FAILED ] ClassProperties.FieldPointersNonRegistered (0 ms)",
+   "ligne_juste": true,
+   "ligne_modele": 2899,
+   "modele_juste": false,
+   "rang": 1170,
+   "avant": {
+    "categorie": "test",
+    "preuve": "Ligne 2162 · [ FAILED ] ClassProperties.FieldPointersNonRegistered (0 ms)",
+    "ligne_juste": true
+   },
+   "explication": {
+    "references": [
+     "L2159",
+     "L2162",
+     "L3764"
+    ],
+    "resume": "Le test ClassProperties.FieldPointersNonRegistered a échoué : le code attendait qu'une exception soit lancée lors de l'appel à runLua, mais aucune exception n'est apparue.",
+    "hypothese": "Le test suppose que l'appel à runLua déclenche une exception quand une propriété n'est pas enregistrée, mais le code réel ne lance pas d'exception dans ce cas. Cela pourrait venir d'une erreur dans la logique du test ou dans la mise en place de la classe.",
+    "recommandation": "Rejouer le test ClassProperties.FieldPointersNonRegistered avec les mêmes conditions et vérifier que l'appel à runLua lance bien une exception quand une propriété n'est pas enregistrée.",
+    "secondes": 55,
+    "notes": {
+     "cause": true,
+     "preuves": true,
+     "rien_invente": true,
+     "conseil": true,
+     "expliquee": true
+    }
+   },
+   "explication_avant": {
+    "references": [
+     "L2159",
+     "L2160",
+     "L2162"
+    ],
+    "resume": "Le test ClassProperties.FieldPointersNonRegistered a échoué : le code attendait qu'une erreur soit lancée lors de l'appel à runLua, mais aucune erreur n'est apparue.",
+    "hypothese": "Le test suppose que la fonction runLua lance une exception quand elle essaie d'accéder à une donnée non enregistrée, mais le code ne fait pas cette vérification. Cela pourrait venir d'une erreur dans la logique du test ou de la mise en place de la fonction runLua.",
+    "recommandation": "Relancer le test ClassProperties.FieldPointersNonRegistered et vérifier que runLua lance bien une exception quand elle tente d'accéder à une donnée non enregistrée, en regardant le code de ClassTests.cpp à la ligne 1019.",
+    "secondes": 51,
+    "notes": {
+     "cause": true,
+     "preuves": true,
+     "rien_invente": true,
+     "conseil": true,
+     "expliquee": true
+    }
+   }
+  },
+  {
+   "id": "LIB-6",
+   "categorie": "code",
+   "ligne_agent": 3408,
+   "preuve": "Ligne 3408 · ../../../../libpainter/src/painter_utils.c:33:1: error: no previous prototype for ‘do_rop’ [-Werror=missing-prototypes]",
+   "ligne_juste": true,
+   "ligne_modele": 3409,
+   "modele_juste": true,
+   "rang": 1171,
+   "avant": {
+    "categorie": "code",
+    "preuve": "Ligne 3408 · ../../../../libpainter/src/painter_utils.c:33:1: error: no previous prototype for ‘do_rop’ [-Werror=missing-prototypes]",
+    "ligne_juste": true
+   },
+   "explication": {
+    "references": [
+     "L3408",
+     "L3411"
+    ],
+    "resume": "La commande make distcheck -j $(nproc) échoue avec un erreur de compilation : le fichier ../../libpainter/src/painter_utils.c ligne 33 manque une déclaration de prototype pour la fonction do_rop.",
+    "hypothese": "Le code source ne déclare pas les prototypes des fonctions utilisées dans le fichier painter_utils.c. Cela peut venir d'une erreur de mise à jour ou d'un oubli dans le code C du projet.",
+    "recommandation": "Vérifier et corriger la déclaration de prototype de la fonction do_rop dans le fichier ../../libpainter/src/painter_utils.c, puis relancer la commande make distcheck.",
+    "secondes": 53,
+    "notes": {
+     "cause": true,
+     "preuves": true,
+     "rien_invente": true,
+     "conseil": true,
+     "expliquee": true
+    }
+   },
+   "explication_avant": {
+    "references": [
+     "L3408",
+     "L3411"
+    ],
+    "resume": "La commande make distcheck -j $(nproc) échoue avec un erreur de compilation : le fichier painter_utils.c manque une déclaration de fonction (prototype) pour les fonctions do_rop et pixel_convert.",
+    "hypothese": "Le code source ne déclare pas les fonctions do_rop ou pixel_convert avant leur utilisation, ce qui provoque une erreur de compilation en mode strict (-Werror=missing-prototypes). Cela vient du code C lui-même, pas d'une configuration ou d'une dépendance manquante.",
+    "recommandation": "Vérifier le fichier ../../../../libpainter/src/painter_utils.c, ligne 33, et ajouter un prototype pour la fonction do_rop avant son appel, puis relancer la compilation.",
+    "secondes": 107,
+    "notes": {
+     "cause": true,
+     "preuves": true,
+     "rien_invente": true,
+     "conseil": true,
+     "expliquee": true
+    }
+   }
+  },
+  {
+   "id": "LIB-7",
+   "categorie": "test",
+   "ligne_agent": 3402,
+   "preuve": "Ligne 3402 · rspec ./spec/watirspec/browser_spec.rb:427 # Watir::Browser#execute_script wraps elements in a deep object",
+   "ligne_juste": true,
+   "ligne_modele": 3345,
+   "modele_juste": false,
+   "rang": 1172,
+   "avant": {
+    "categorie": "test",
+    "preuve": "Ligne 3402 · rspec ./spec/watirspec/browser_spec.rb:427 # Watir::Browser#execute_script wraps elements in a deep object",
+    "ligne_juste": true
+   },
+   "explication": {
+    "references": [
+     "L3394",
+     "L3395",
+     "L3402"
+    ],
+    "resume": "La commande bundle exec rake spec:edge a échoué : le test à la ligne 427 de browser_spec.rb a échoué, car une méthode attendait une erreur mais aucune n'a été levée.",
+    "hypothese": "Le test suppose que l'appel à execute_script génère une erreur, mais le code ne la produit pas. Cela vient du comportement du test, pas d'une erreur de configuration.",
+    "recommandation": "Relancer le test spécifié dans browser_spec.rb, ligne 427, et vérifier que la méthode Watir::Browser#execute_script retourne bien une erreur comme attendu.",
+    "secondes": 46,
+    "notes": {
+     "cause": false,
+     "preuves": true,
+     "rien_invente": false,
+     "conseil": false,
+     "expliquee": false
+    }
+   },
+   "explication_avant": {
+    "references": [
+     "L3394",
+     "L3395",
+     "L3402"
+    ],
+    "resume": "La commande bundle exec rake spec:edge a échoué : un test spécifique dans browser_spec.rb (ligne 427) a échoué, alors qu'il était attendu comme pending, et une erreur n'a pas été levée.",
+    "hypothese": "Le test attendait une erreur, mais le code n'a pas levé d'erreur, ce qui fait que le test est mal écrit ou mal configuré. Cela vient du code de la méthode execute_script dans Watir, pas d'une erreur de version ou d'installation.",
+    "recommandation": "Relancer le test spécifié dans browser_spec.rb, ligne 427, puis vérifier que le code attend une erreur comme prévu, ou ajuster la valeur attendue dans le test.",
+    "secondes": 49,
+    "notes": {
+     "cause": false,
+     "preuves": true,
+     "rien_invente": false,
+     "conseil": false,
+     "expliquee": false
+    }
+   }
+  },
+  {
+   "id": "LIB-8",
+   "categorie": "code",
+   "ligne_agent": 304,
+   "preuve": "Ligne 304 · packages/fusion/supergraph-runtime/src/types.ts(1,10): error TS2724: '\"graphql\"' has no exported member named 'ConstDirectiveNode'. Did you mean 'DirectiveNode'?",
+   "ligne_juste": true,
+   "ligne_modele": 304,
+   "modele_juste": true,
+   "rang": 1173,
+   "avant": {
+    "categorie": "code",
+    "preuve": "Ligne 304 · packages/fusion/supergraph-runtime/src/types.ts(1,10): error TS2724: '\"graphql\"' has no exported member named 'ConstDirectiveNode'. Did you mean 'DirectiveNode'?",
+    "ligne_juste": true
+   },
+   "explication": {
+    "references": [
+     "L304"
+    ],
+    "resume": "La commande yarn ts:check échoue parce que le fichier packages/fusion/supergraph-runtime/src/types.ts ne trouve pas la déclaration ConstDirectiveNode, qui n'existe pas, et attend DirectiveNode.",
+    "hypothese": "Le code du fichier src/types.ts utilise une erreur de nom, en remplaçant ConstDirectiveNode par DirectiveNode, ce qui est une erreur de typage dans le code source.",
+    "recommandation": "packages/fusion/supergraph-runtime/src/types.ts, ligne 1 : remplacer ConstDirectiveNode par DirectiveNode.",
+    "secondes": 97,
+    "notes": {
+     "cause": true,
+     "preuves": true,
+     "rien_invente": false,
+     "conseil": true,
+     "expliquee": true
+    }
+   },
+   "explication_avant": {
+    "references": [
+     "L304"
+    ],
+    "resume": "La commande yarn ts:check échoue parce que le fichier packages/fusion/supergraph-runtime/src/types.ts ne trouve pas une déclaration appelée ConstDirectiveNode, qui n'existe pas.",
+    "hypothese": "Le code du fichier src/types.ts utilise une erreur de nom : il a probablement copié une ancienne version de GraphQL où ConstDirectiveNode existait, mais cette déclaration a été supprimée et remplacée par DirectiveNode.",
+    "recommandation": "Vérifier que dans packages/fusion/super-than/src/types.ts, la ligne 1 utilise DirectiveNode au lieu de ConstDirectiveNode.",
+    "secondes": 32,
+    "notes": {
+     "cause": true,
+     "preuves": true,
+     "rien_invente": false,
+     "conseil": true,
+     "expliquee": true
+    }
+   }
+  },
+  {
+   "id": "LIB-9",
+   "categorie": "located",
+   "ligne_agent": 834,
+   "preuve": "Ligne 834 · error: pathspec 'hotfix/updated-permissions' did not match any file(s) known to git",
+   "ligne_juste": true,
+   "ligne_modele": 834,
+   "modele_juste": true,
+   "rang": 1176,
+   "avant": {
+    "categorie": "unknown",
+    "preuve": "Aucune signature reconnue dans le journal de l’étape.",
+    "ligne_juste": false
+   },
+   "explication": {
+    "references": [
+     "L834"
+    ],
+    "resume": "La commande git checkout hotfix/updated-permissions a échoué : le chemin spécifié n'existe pas dans le repository.",
+    "hypothese": "Le branche hotfix/updated-permissions n'existe pas dans le repository, ou a été supprimée. Cela ne vient pas du code du projet.",
+    "recommandation": "Vérifier que la branche hotfix/updated-permissions existe dans le repository en exécutant git branch dans le répertoire local, puis relancer la commande.",
+    "secondes": 28,
+    "notes": {
+     "cause": true,
+     "preuves": true,
+     "rien_invente": true,
+     "conseil": true,
+     "expliquee": true
+    }
+   },
+   "explication_avant": {
+    "references": [
+     "L834"
+    ],
+    "resume": "La commande git checkout hotfix/updated-permissions a échoué : le chemin spécifié n'existe pas dans le repository.",
+    "hypothese": "Le branche hotfix/updated-permissions n'existe pas dans le repository, ou a été supprimée.",
+    "recommandation": "Vérifier que la branche hotfix/igne-permissions existe en exécutant git branch -a, puis la créer si nécessaire.",
+    "secondes": 21,
+    "notes": {
+     "cause": true,
+     "preuves": true,
+     "rien_invente": false,
+     "conseil": true,
+     "expliquee": true
+    }
+   }
+  },
+  {
+   "id": "LIB-10",
+   "categorie": "test",
+   "ligne_agent": 1348,
+   "preuve": "Ligne 1348 · ERROR integration_tests/test_base_url.py::test_global_index_request",
+   "ligne_juste": true,
+   "ligne_modele": 1230,
+   "modele_juste": false,
+   "rang": 1177,
+   "avant": {
+    "categorie": "test",
+    "preuve": "Ligne 1348 · ERROR integration_tests/test_base_url.py::test_global_index_request",
+    "ligne_juste": true
+   },
+   "explication": {
+    "references": [
+     "L1348"
+    ],
+    "resume": "La commande pytest s'arrête : le test integration_tests/test_base_url.py::test_global_index_request échoue avec l'erreur socket.gaierror: [Errno 8] nodename nor servname provided, or not known.",
+    "hypothese": "Le test essaie de se connecter à un serveur réseau qui n'est pas correctement configuré ou dont l'adresse est manquante.",
+    "recommandation": "Vérifier que l'URL ou le nom de domaine utilisé dans le test integration_tests/test_base_url.py est complet et valide, puis corriger le code testé ou la valeur attendue.",
+    "secondes": 49,
+    "notes": {
+     "cause": true,
+     "preuves": true,
+     "rien_invente": true,
+     "conseil": true,
+     "expliquee": true
+    }
+   },
+   "explication_avant": {
+    "references": [
+     "L1348"
+    ],
+    "resume": "La commande pytest s'arrête sur le test integration_tests/test_base_url.py::test_global_index_request avec l'erreur socket.gaierror: [Errno 8] nodename nor servname provided, or not known.",
+    "hypothese": "Le test essaie de se connecter à un serveur qui n'a pas été correctement démarré ou dont l'adresse est mal définie. Cela pourrait venir d'une configuration erronée dans le test ou dans le serveur lancé.",
+    "recommandation": "Vérifier que le test integration_tests/test_base_url.py utilise une adresse IP ou un nom de serveur valide, et que le serveur est bien démarré avant l'execution du test.",
+    "secondes": 43,
+    "notes": {
+     "cause": true,
+     "preuves": true,
+     "rien_invente": true,
+     "conseil": true,
+     "expliquee": true
+    }
+   }
+  },
+  {
+   "id": "LIB-11",
+   "categorie": "configuration",
+   "ligne_agent": 1139,
+   "preuve": "Ligne 1139 · ERROR HTTPError: 403 Forbidden from <ref>",
+   "ligne_juste": true,
+   "ligne_modele": 1140,
+   "modele_juste": true,
+   "rang": 1179,
+   "avant": {
+    "categorie": "configuration",
+    "preuve": "Ligne 1139 · ERROR HTTPError: 403 Forbidden from <ref>",
+    "ligne_juste": true
+   },
+   "explication": {
+    "references": [
+     "L1139",
+     "L1140",
+     "L1141"
+    ],
+    "resume": "La commande python -m twine check dist/* échoue avec une erreur 403 Forbidden : l'authentification est invalide ou manquante.",
+    "hypothese": "Le service twine ne reçoit pas les identifiants d'authentification corrects, peut-être parce que le secret est absent, expiré ou mal configuré dans le workflow.",
+    "recommandation": "Vérifier que le secret de publication est bien ajouté dans le workflow, qu'il n'est pas expiré, et qu'il est utilisé dans la commande twine avec le bon nom de variable.",
+    "secondes": 43,
+    "notes": {
+     "cause": true,
+     "preuves": true,
+     "rien_invente": false,
+     "conseil": true,
+     "expliquee": true
+    }
+   },
+   "explication_avant": {
+    "references": [
+     "L1139",
+     "L1140",
+     "L1141"
+    ],
+    "resume": "La commande python -m twine check dist/* échoue avec une erreur 403 Forbidden : l'authentification est invalide ou manquante.",
+    "hypothese": "Le service twine ne reçoit pas les identifiants d'authentification corrects, peut-être parce que le secret est absent, expiré ou mal configuré dans le workflow.",
+    "recommandation": "Vérifier que le secret de dépôt est bien ajouté dans le workflow, que ce soit actif sur la branche, et que le job ne tente pas d'authentifier sur une pull request provenant d'un fork.",
+    "secondes": 42,
+    "notes": {
+     "cause": true,
+     "preuves": true,
+     "rien_invente": false,
+     "conseil": true,
+     "expliquee": true
+    }
+   }
+  },
+  {
+   "id": "LIB-12",
+   "categorie": "configuration",
+   "ligne_agent": 50,
+   "preuve": "Ligne 50 · No release type found in pull request title \"[Snyk] Security upgrade node from 18.17.0 to 18.18.1\". Add a prefix to indicate what kind of release this pull request corresponds to. For reference, see …",
+   "ligne_juste": true,
+   "ligne_modele": 50,
+   "modele_juste": true,
+   "rang": 1180,
+   "avant": {
+    "categorie": "configuration",
+    "preuve": "Ligne 50 · No release type found in pull request title \"[Snyk] Security upgrade node from 18.17.0 to 18.18.1\". Add a prefix to indicate what kind of release this pull request corresponds to. For reference, see …",
+    "ligne_juste": true
+   },
+   "explication": {
+    "references": [
+     "L50"
+    ],
+    "resume": "La commande amannn/action-semantic-pull-request@v4 échoue car le titre de la pull request ne contient pas de type de release (comme fix:, feat: ou chore:).",
+    "hypothese": "L'action exige un type de release dans le titre pour classer la pull request, mais le titre actuel ne le contient pas, donc elle ne peut pas être traitée.",
+    "recommandation": "Modifier le titre de la pull request en ajoutant un type comme feat: ou fix:, par exemple : feat: [Snyk] Security upgrade node from 18.17.0 to 18.18.1, puis relancer le job.",
+    "secondes": 34,
+    "notes": {
+     "cause": true,
+     "preuves": true,
+     "rien_invente": true,
+     "conseil": true,
+     "expliquee": true
+    }
+   },
+   "explication_avant": {
+    "references": [
+     "L50"
+    ],
+    "resume": "La commande amannn/action-semantic-pull-request@v4 échoue : le titre de la pull request ne contient pas de type de release (comme fix:, feat: ou chore:).",
+    "hypothese": "L'action exige un type de release dans le titre de la PR pour identifier le type de modification, mais le titre actuel ne le contient pas.",
+    "recommandation": "Modifier le titre de la pull request en ajoutant un type, par exemple \"feat:\" ou \"fix:\", puis relancer le job.",
+    "secondes": 31,
+    "notes": {
+     "cause": true,
+     "preuves": true,
+     "rien_invente": true,
+     "conseil": true,
+     "expliquee": true
+    }
+   }
+  },
+  {
+   "id": "LIB-13",
+   "categorie": "deployment",
+   "ligne_agent": 546,
+   "preuve": "Ligne 546 · pull request create failed: GraphQL: A pull request already exists for altive:release/1.0.0. (createPullRequest)",
+   "ligne_juste": true,
+   "ligne_modele": 546,
+   "modele_juste": true,
+   "rang": 1181,
+   "avant": {
+    "categorie": "deployment",
+    "preuve": "Ligne 546 · pull request create failed: GraphQL: A pull request already exists for altive:release/1.0.0. (createPullRequest)",
+    "ligne_juste": true
+   },
+   "explication": {
+    "references": [
+     "L546"
+    ],
+    "resume": "La commande gh pr create échoue car une pull request existe déjà pour la branche release/1.0.0.",
+    "hypothese": "Le workflow tente de créer une pull request sur une branche déjà existante, ce qui est impossible selon le système de gestion des PRs.",
+    "recommandation": "Vérifier que la branche release/1.0.0 n'existe pas déjà, ou mettre à jour la pull request existante au lieu de la créer à nouveau.",
+    "secondes": 30,
+    "notes": {
+     "cause": true,
+     "preuves": true,
+     "rien_invente": false,
+     "conseil": true,
+     "expliquee": true
+    }
+   },
+   "explication_avant": {
+    "references": [
+     "L546"
+    ],
+    "resume": "La commande gh pr create échoue car une pull request existe déjà pour la branche release/1.0.0.",
+    "hypothese": "Le workflow tente de créer une pull request qui est déjà présente, ce qui cause une erreur de conflit. Le problème vient du workflow, pas du code du projet.",
+    "recommandation": "Vérifier si une pull request existe déjà pour la branche release/1.0.0, puis mettre à jour ou fermer celle-ci avant de relancer la commande.",
+    "secondes": 29,
+    "notes": {
+     "cause": true,
+     "preuves": true,
+     "rien_invente": true,
+     "conseil": true,
+     "expliquee": true
+    }
+   }
+  },
+  {
+   "id": "LIB-14",
+   "categorie": "code",
+   "ligne_agent": 747,
+   "preuve": "Ligne 747 · \\\\_\\_\\runtime\\cgo/gcc_libinit_windows.c:40: undefined reference to `__imp___iob_func'",
+   "ligne_juste": true,
+   "ligne_modele": 749,
+   "modele_juste": true,
+   "rang": 1182,
+   "avant": {
+    "categorie": "code",
+    "preuve": "Ligne 747 · \\\\_\\_\\runtime\\cgo/gcc_libinit_windows.c:40: undefined reference to `__imp___iob_func'",
+    "ligne_juste": true
+   },
+   "explication": {
+    "references": [
+     "L747",
+     "L748",
+     "L751"
+    ],
+    "resume": "La commande make build_tools échoue avec un erreur de lien : le compilateur C++ ne trouve pas la fonction __imp___iob_func dans le fichier \\_\\_\\runtime\\cgo\\gcc_libinit_windows.c.",
+    "hypothese": "Le code Go utilise une fonction standard de C (iob_func) qui n'est pas disponible dans l'environnement de compilation actuel, probablement à cause d'une mauvaise configuration de l'outil de compilation ou d'une version incompatibles de MinGW.",
+    "recommandation": "Vérifier que le système de compilation MinGW utilisé dans le workflow inclut toutes les bibliothèques C standards nécessaires, puis relancer la commande make build_tools.",
+    "secondes": 74,
+    "notes": {
+     "cause": true,
+     "preuves": true,
+     "rien_invente": true,
+     "conseil": true,
+     "expliquee": true
+    }
+   },
+   "explication_avant": {
+    "references": [
+     "L747",
+     "L748",
+     "L751"
+    ],
+    "resume": "La commande make build_tools échoue : le compilateur C++ du Go ne trouve pas la fonction __imp___iob_func dans la bibliothèque Windows, au niveau de cgo/gcc_libinit_windows.c.",
+    "hypothese": "Le code Go utilise une fonction standard de C (iob_func) qui n'est pas disponible dans l'environnement de compilation actuel, probablement à cause d'une mauvaise configuration de l'outil de compilation ou d'une version incompatibles de MinGW.",
+    "recommandation": "Vérifier que le runtime C de MinGW est correctement installé dans l'environnement de build, puis relancer la commande make build_tools.",
+    "secondes": 76,
+    "notes": {
+     "cause": true,
+     "preuves": true,
+     "rien_invente": true,
+     "conseil": true,
+     "expliquee": true
+    }
+   }
+  },
+  {
+   "id": "LIB-15",
+   "categorie": "unknown",
+   "ligne_agent": 255,
+   "preuve": "Ligne 255 · Major changes detected, changelog required! · dernière ligne affichée. La commande « fi » s’arrête avec le code 1, sans message d’erreur reconnu.",
+   "ligne_juste": true,
+   "ligne_modele": 222,
+   "modele_juste": false,
+   "rang": 1184,
+   "avant": {
+    "categorie": "unknown",
+    "preuve": "Aucune signature reconnue dans le journal de l’étape.",
+    "ligne_juste": false
+   },
+   "explication": {
+    "references": [
+     "L255"
+    ],
+    "resume": "L'instruction if git log --stat detecte une modification importante dans un fichier, mais le script ne trouve pas de changelog.md, donc il échoue avec l'erreur : 'Major changes detected, changelog required!'.",
+    "hypothese": "Le script suppose qu'un changelog.md doit être mis à jour quand des modifications majeures sont détectées, mais ce fichier n'existe pas ou n'est pas mis à jour dans le code.",
+    "recommandation": "Vérifier que le fichier changelog.md existe dans le répertoire du projet et qu'il est mis à jour avec les modifications détectées par git log.",
+    "secondes": 32,
+    "notes": {
+     "cause": true,
+     "preuves": true,
+     "rien_invente": false,
+     "conseil": true,
+     "expliquee": true
+    }
+   },
+   "explication_avant": {
+    "references": [
+     "L255"
+    ],
+    "resume": "L'instruction if git log --stat a échoué : le journal montre 'Major changes detected, changelog required!', ce qui signifie que le changelog est obligatoire mais n'a pas été trouvé.",
+    "hypothese": "Le script pense qu'il y a des modifications majeures, donc il doit mettre à jour le changelog, mais le fichier CHANGELOG.md n'existe pas ou n'est pas mis à jour.",
+    "recommandation": "Vérifier que le fichier CHANGELOG.md existe dans le répertoire racine et qu'il est mis à jour avec les changements récents.",
+    "secondes": 30,
+    "notes": {
+     "cause": true,
+     "preuves": true,
+     "rien_invente": false,
+     "conseil": true,
+     "expliquee": true
+    }
+   }
+  },
+  {
+   "id": "LIB-16",
+   "categorie": "code",
+   "ligne_agent": 7109,
+   "preuve": "Ligne 7109 · ███ resource pack formatting errors before attempting to make use of this ███",
+   "ligne_juste": false,
+   "ligne_modele": 7146,
+   "modele_juste": true,
+   "rang": 1185,
+   "avant": {
+    "categorie": "code",
+    "preuve": "Ligne 7109 · ███ resource pack formatting errors before attempting to make use of this ███",
+    "ligne_juste": false
+   },
+   "explication": {
+    "references": [
+     "L7118",
+     "L7147"
+    ],
+    "resume": "La commande échoue à l'étape de copie du script : l'erreur indique qu'il y a un JSON invalide dans un dossier de blocs ou d'items, comme signalé à la ligne 7147.",
+    "hypothese": "Le fichier JSON dans un dossier de blocs ou d'items est mal formé, ce qui cause une erreur de lecture du script. Cela vient du contenu du fichier, pas de la commande.",
+    "recommandation": "Ouvrir le fichier JSON dans le dossier de blocs ou d'items, vérifier sa structure, corriger les erreurs de syntaxe, puis relancer la commande.",
+    "secondes": 44,
+    "notes": {
+     "cause": true,
+     "preuves": false,
+     "rien_invente": false,
+     "conseil": false,
+     "expliquee": false
+    }
+   },
+   "explication_avant": {
+    "references": [
+     "L7109",
+     "L7147"
+    ],
+    "resume": "La commande échoue à l'étape de copie du script : le job détecte une erreur de format JSON dans un dossier de blocs ou d'items, et le message d'erreur précise que le script n'est pas valide avant utilisation.",
+    "hypothese": "Le fichier JSON dans le dossier de blocs ou d'items est mal formé, ce qui cause l'erreur de validation. Cela pourrait venir d'une erreur de mise en place ou d'un fichier mal généré.",
+    "recommandation": "Ouvrir le fichier JSON dans le dossier de blocs ou d'items, vérifier sa structure, corriger les erreurs de syntaxe, puis relancer la commande en local.",
+    "secondes": 47,
+    "notes": {
+     "cause": true,
+     "preuves": false,
+     "rien_invente": false,
+     "conseil": false,
+     "expliquee": false
+    }
+   }
+  },
+  {
+   "id": "LIB-17",
+   "categorie": "located",
+   "ligne_agent": 121,
+   "preuve": "Ligne 121 · Unhandled error: HttpError: Label does not exist",
+   "ligne_juste": true,
+   "ligne_modele": 46,
+   "modele_juste": false,
+   "rang": 1186,
+   "avant": {
+    "categorie": "unknown",
+    "preuve": "Aucune signature reconnue dans le journal de l’étape.",
+    "ligne_juste": false
+   },
+   "explication": {
+    "references": [
+     "L121"
+    ],
+    "resume": "La commande actions/github-script@v6 échoue avec l'erreur : HttpError: Label does not exist.",
+    "hypothese": "Le script tente d'ajouter ou de modifier une étiquette qui n'existe pas sur le repository, ce qui provoque l'erreur HTTP. Cela vient du code du script, pas du projet.",
+    "recommandation": "Vérifier que la liste des étiquettes existantes dans le repository correspond à celle utilisée dans le script, puis corriger le nom de l'étiquette ou ajouter la bonne étiquette avant d'exécuter la commande.",
+    "secondes": 38,
+    "notes": {
+     "cause": true,
+     "preuves": true,
+     "rien_invente": false,
+     "conseil": false,
+     "expliquee": false
+    }
+   },
+   "explication_avant": {
+    "references": [
+     "L71",
+     "L121"
+    ],
+    "resume": "L'action actions/github-script@v6 échoue avec l'erreur : Label does not exist. L'erreur se produit lors d'une tentative de créer ou de modifier une étiquette sur GitHub.",
+    "hypothese": "Le script essaie d'ajouter une étiquette qui n'existe pas dans le repository, ce qui provoque l'erreur. Cela vient du code du script, pas d'une configuration malveillante.",
+    "recommandation": "Vérifier que le nom de l'étiquette est correct dans le script, puis relancer le job avec le nom exact.",
+    "secondes": 39,
+    "notes": {
+     "cause": true,
+     "preuves": true,
+     "rien_invente": false,
+     "conseil": false,
+     "expliquee": false
+    }
+   }
+  },
+  {
+   "id": "LIB-18",
+   "categorie": "test",
+   "ligne_agent": 467,
+   "preuve": "Ligne 467 · FAILED tests/test_api_jwt.py::TestJWT::test_raise_exception_token_with_aud_none_and_without_audience · jwt/api_jwt.py:362",
+   "ligne_juste": true,
+   "ligne_modele": 317,
+   "modele_juste": false,
+   "rang": 1187,
+   "avant": {
+    "categorie": "test",
+    "preuve": "Ligne 467 · FAILED tests/test_api_jwt.py::TestJWT::test_raise_exception_token_with_aud_none_and_without_audience · jwt/api_jwt.py:362",
+    "ligne_juste": true
+   },
+   "explication": {
+    "references": [
+     "L467"
+    ],
+    "resume": "La commande python -m tox a échoué : le test tests/test_api_jwt.py::TestJWT::test_raise_exception_token_with_aud_none_and_without_audience a échoué avec l'erreur jwt.exceptions.InvalidAudienceError: Audience doesn't match.",
+    "hypothese": "Le test attend une exception lorsqu'un token n'a pas d'audience, mais le code ne génère pas cette erreur. Cela pourrait venir d'une mauvaise configuration du token ou d'une erreur dans la logique de validation du token dans le test.",
+    "recommandation": "Vérifier le code du test tests/test_api_jwt.py dans la méthode test_raise_exception_token_with_aud_none_and_without_audience pour s'assurer qu'il génère bien l'erreur InvalidAudienceError avec les données attendues.",
+    "secondes": 59,
+    "notes": {
+     "cause": true,
+     "preuves": true,
+     "rien_invente": false,
+     "conseil": false,
+     "expliquee": false
+    }
+   },
+   "explication_avant": {
+    "references": [
+     "L467",
+     "L472"
+    ],
+    "resume": "La commande python -m tox a échoué : le test test_raise_exception_token_with_aud_none_and_without_audience a échoué avec une erreur d'audience, alors que les autres tests sont sautés ou passés.",
+    "hypothese": "Le test ne vérifie pas correctement que le token sans audience lance une exception. Cela pourrait venir d'une mauvaise configuration du token ou d'une erreur dans le code de test, pas de la version de Python ou de tox.",
+    "recommandation": "Relancer le test test_api_jwt.py::TestJWT::test_raise_exception_token_with_aud_none_and_without_audience avec le fichier testé, pour voir l'assertion complète, puis corriger le code ou la valeur attendue.",
+    "secondes": 63,
+    "notes": {
+     "cause": true,
+     "preuves": false,
+     "rien_invente": false,
+     "conseil": false,
+     "expliquee": false
+    }
+   }
+  },
+  {
+   "id": "LIB-19",
+   "categorie": "code",
+   "ligne_agent": 1295,
+   "preuve": "Ligne 1295 · /Users/runner/work/FlaxEngine/FlaxEngine/Source/Engine/Platform/Apple/AppleFileSystem.cpp(136,41): error: too few template arguments for class template 'Array'",
+   "ligne_juste": true,
+   "ligne_modele": 1302,
+   "modele_juste": true,
+   "rang": 1188,
+   "avant": {
+    "categorie": "code",
+    "preuve": "Ligne 1295 · /Users/runner/work/FlaxEngine/FlaxEngine/Source/Engine/Platform/Apple/AppleFileSystem.cpp(136,41): error: too few template arguments for class template 'Array'",
+    "ligne_juste": true
+   },
+   "explication": {
+    "references": [
+     "L1295",
+     "L1301"
+    ],
+    "resume": "La commande de build s'arrête à la ligne 1295 : le compilateur signale une erreur de type 'too few template arguments for class template 'Array'",
+    "hypothese": "Le code dans AppleFileSystem.cpp utilise mal la classe Array, sans fournir les arguments de template nécessaires. Cela pourrait venir d'une erreur de code dans le fichier source.",
+    "recommandation": "Vérifier que le fichier Source/Engine/Platform/Apple/AppleFileSystem.cpp utilise correctement la classe Array avec les arguments de template requis, puis relancer la compilation.",
+    "secondes": 44,
+    "notes": {
+     "cause": true,
+     "preuves": true,
+     "rien_invente": true,
+     "conseil": true,
+     "expliquee": true
+    }
+   },
+   "explication_avant": {
+    "references": [
+     "L1295",
+     "L1301"
+    ],
+    "resume": "La commande de build s'arrête à la ligne 1295 : le compilateur signale une erreur de syntaxe sur la classe Array, avec manque de paramètres dans une fonction utilisant Array.",
+    "hypothese": "Le code de la fonction AppleFileSystem utilise mal la classe Array, sans fournir les arguments nécessaires au template. Cela pourrait venir d'une erreur de code dans le fichier AppleFileSystem.cpp.",
+    "recommandation": "Vérifier que le fichier AppleFileSystem.cpp passe les bons arguments à la classe Array, puis relancer la commande de build.",
+    "secondes": 49,
+    "notes": {
+     "cause": true,
+     "preuves": true,
+     "rien_invente": false,
+     "conseil": true,
+     "expliquee": true
+    }
+   }
+  },
+  {
+   "id": "LIB-20",
+   "categorie": "unknown",
+   "ligne_agent": 88,
+   "preuve": "Ligne 88 · [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --progress --no-recurse-submodules --depth=1 origin +refs/heads/main*:refs/remotes/origin/main* +refs/tags/main*:refs/tags/main* · dernière ligne affichée. Aucune signature reconnue dans le journal de l’étape.",
+   "ligne_juste": false,
+   "ligne_modele": 84,
+   "modele_juste": false,
+   "rang": 1189,
+   "avant": {
+    "categorie": "unknown",
+    "preuve": "Aucune signature reconnue dans le journal de l’étape.",
+    "ligne_juste": false
+   },
+   "explication": {
+    "references": [
+     "L88"
+    ],
+    "resume": "La commande actions/checkout a échoué lors de la récupération du code : elle a tenté de fetch le référentiel main mais a échoué sans erreur explicite.",
+    "hypothese": "Le dépôt principal n'est pas accessible ou le token d'authentification est invalide. Cela pourrait venir d'une clé secrète mal configurée ou expirée.",
+    "recommandation": "Vérifier que le secret GitHub dans le workflow est correctement défini et que le token a encore une validité.",
+    "secondes": 35,
+    "notes": {
+     "cause": false,
+     "preuves": false,
+     "rien_invente": false,
+     "conseil": false,
+     "expliquee": false
+    }
+   },
+   "explication_avant": {
+    "references": [
+     "L77",
+     "L78",
+     "L79"
+    ],
+    "resume": "L'étape actions/checkout a échoué en tentant de configurer un header secret pour Git, avec un message d'erreur sur un header masqué par un mot de passe.",
+    "hypothese": "Le workflow essaie d'accéder à une configuration secrète de Git qui n'est pas autorisée ou n'existe pas dans l'environnement actuel.",
+    "recommandation": "Vérifier que le fichier .gitconfig local n'a pas de ligne mal formée ou de header secret inutile, puis supprimer ou corriger ces lignes si nécessaire.",
+    "secondes": 42,
+    "notes": {
+     "cause": false,
+     "preuves": false,
+     "rien_invente": false,
+     "conseil": false,
+     "expliquee": false
+    }
+   }
+  }
+ ],
+ "explications_version_precedente": {
+  "modele": "qwen3:4b-instruct",
+  "points": {
+   "cause": 18,
+   "preuves": 17,
+   "rien_invente": 7,
+   "conseil": 13,
+   "expliquee": 14,
+   "coherente": 7
+  }
+ },
+ "apres_la_mesure": {
+  "fichiers": [
+   "api.py",
+   "ci.py",
+   "ci_corrections.py",
+   "ci_diagnosis.py",
+   "ci_excerpt.py",
+   "ci_fixes.py",
+   "ci_repository.py",
+   "database.py",
+   "explanations.py"
+  ],
+  "verifie": "Sur les 20 cas : diagnostic, preuve, conseil et texte donné à l'IA identiques à ceux de la version mesurée. Les 20 réponses de l'IA passent sans changement dans les nouveaux contrôles."
+ }
+}

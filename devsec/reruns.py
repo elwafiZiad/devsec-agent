@@ -8,6 +8,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
 from .ci import API, REPO, repository_git_token
+from .ci_corrections import WORKFLOW
 from .database import CIIncident, RerunDecision, utcnow
 
 
@@ -51,7 +52,7 @@ def decide(sessions, run_id, attempt, operator, approved, client):
         run = remote.json()
         current = (run["run_attempt"] == attempt and run["head_sha"] == sha and
                    run["status"] == "completed" and run["conclusion"] == "failure" and
-                   run["path"] == ".github/workflows/tests.yml" and
+                   run["path"] == WORKFLOW and
                    (run.get("head_repository") or {}).get("full_name","").lower() == REPO.lower())
         if current:
             submitting = True

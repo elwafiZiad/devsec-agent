@@ -1,0 +1,1681 @@
+{
+ "version": "explications-2026-12-25",
+ "protocole": "Grille écrite avant toute lecture. Code mis au point sur d'autres échecs de GHALogs, puis figé. Versions mélangées au hasard dans chaque cas, notées sans leur nom, puis démasquées. Dans le doute : non.",
+ "lecteurs": 1,
+ "grille_ecrite_le": "2026-12-25T09:51:39Z",
+ "code_fige_le": "2026-12-25T10:18:28Z",
+ "ollama": "0.13.5, processeur seul (4 cœurs)",
+ "code_fige": {
+  "explanations.py": "d5b84579a061e4547984c601d306513df365ec349a69ab202ba7b5ef3fa995a4",
+  "ci_excerpt.py": "30451a08f0917f2e2a924e1aee42f3cc6ee7e390afdcebdb85ac29f69b36d477"
+ },
+ "points": [
+  "cause",
+  "preuves",
+  "rien d'inventé",
+  "conseil",
+  "erreur expliquée (pannes CI, compté à part)"
+ ],
+ "rapports_mixtes": [
+  "DEP-N3",
+  "DPL-N5",
+  "DEP-N2",
+  "DOC-N3",
+  "DPL-N1",
+  "DPL-N2",
+  "DOC-N4",
+  "DEP-N5",
+  "DOC-N2",
+  "TST-N2",
+  "SEC-C3-31",
+  "SEC-R3-23",
+  "SEC-R3-24",
+  "SEC-R2-20",
+  "SEC-R2-21",
+  "SEC-R2-22",
+  "SEC-C1-28",
+  "SEC-C1-27",
+  "SEC-R1-6",
+  "SEC-R1-8"
+ ],
+ "versions": {
+  "ancienne": {
+   "nom": "version précédente, sans le texte de l'erreur",
+   "modele": "qwen3-vl:2b",
+   "le_modele_recoit_pour_une_panne": "la catégorie, le numéro de ligne et le conseil, sans le texte de l'erreur",
+   "cas": [
+    {
+     "id": "DEP-N1",
+     "notes": [
+      1,
+      1,
+      0,
+      0,
+      1
+     ],
+     "motif": "Même conseil, qui ne répare pas.",
+     "secondes": 13.9,
+     "references": [
+      "P1",
+      "P2"
+     ],
+     "resume": "Dépendance introuvable pour numpy dans le projet.",
+     "hypothese": "L'absence de numpy dans les dépendances du projet est due à une erreur de configuration ou à une dépendance non installée.",
+     "recommandation": "Ajouter numpy à requirements.txt et relancer l'installation."
+    },
+    {
+     "id": "DEP-N2",
+     "notes": [
+      1,
+      1,
+      0,
+      1,
+      0
+     ],
+     "motif": "Dit que l'installation de setuptools échoue ; distutils n'est pas nommé.",
+     "secondes": 14.8,
+     "references": [
+      "P1",
+      "P2"
+     ],
+     "resume": "Le journal indique une tentative d'installation de setuptools qui échoue, avec une dépendance introuvable.",
+     "hypothese": "Le problème provient d'une dépendance introuvable de setuptools dans la configuration du job, ce qui pourrait être causé par une version incompatible ou une erreur de configuration.",
+     "recommandation": "Ajouter setuptools aux dépendances installées par le job, ou demander python-version: '3.11' pour éviter les problèmes de compatibilité."
+    },
+    {
+     "id": "DEP-N3",
+     "notes": [
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "motif": "Aucun paquet nommé ; le paquet n'est pas introuvable, il ne se compile pas.",
+     "secondes": 9.9,
+     "references": [
+      "P1",
+      "P2"
+     ],
+     "resume": "Dépendance introuvable dans le journal du job, ligne 684.",
+     "hypothese": "La dépendance a été installée incorrectement ou est défectueuse.",
+     "recommandation": "Vérifier le nom et la version de la dépendance, puis son installation dans le job."
+    },
+    {
+     "id": "DEP-N4",
+     "notes": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "motif": "Parle d'une attaque.",
+     "secondes": 12.1,
+     "references": [
+      "P1",
+      "P2"
+     ],
+     "resume": "Test en échec pour l'exécution GitHub 6614567527, tentative 1.",
+     "hypothese": "L'attaque a été tentée via une tentative de test non autorisée sur le code source GitHub 6614567527.",
+     "recommandation": "Rejouer le test indiqué et comparer le résultat obtenu au résultat attendu."
+    },
+    {
+     "id": "DEP-N5",
+     "notes": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "motif": "Invente une connexion non autorisée.",
+     "secondes": 10.7,
+     "references": [
+      "P1"
+     ],
+     "resume": "Exécution GitHub 6763215183, tentative 1. Diagnostic technique : Cause indéterminée.",
+     "hypothese": "L'erreur pourrait être due à une tentative de connexion non autorisée ou à une configuration incorrecte du serveur.",
+     "recommandation": "Consultez le journal de l'étape en échec pour identifier la première erreur."
+    },
+    {
+     "id": "TST-N1",
+     "notes": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "motif": "Parle d'une attaque.",
+     "secondes": 11.0,
+     "references": [
+      "P1",
+      "P2"
+     ],
+     "resume": "Test en échec pour l'exécution GitHub 6424986764, tentative 1.",
+     "hypothese": "L'attaque ou le défaut du code provient d'une tentative de test non autorisée sur le code source.",
+     "recommandation": "Rejouer le test indiqué et comparer le résultat obtenu au résultat attendu."
+    },
+    {
+     "id": "TST-N2",
+     "notes": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "motif": "Parle d'une vulnérabilité.",
+     "secondes": 11.7,
+     "references": [
+      "P1"
+     ],
+     "resume": "Exécution GitHub 6823686284, tentative 1. Diagnostic technique : Cause indéterminée.",
+     "hypothese": "La tentative 1 de l'exécution GitHub 6823686284 pourrait être due à une erreur de configuration ou une vulnérabilité dans le code source.",
+     "recommandation": "Consultez le journal de l'étape en échec pour identifier la première erreur."
+    },
+    {
+     "id": "TST-N3",
+     "notes": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "motif": "Parle d'un test de sécurité et d'une attaque.",
+     "secondes": 20.3,
+     "references": [
+      "P1",
+      "P2"
+     ],
+     "resume": "Un test de sécurité a été exécuté sur le code source GitHub 6658753952, avec une tentative 1. Le test a échoué, et le journal indique une ligne 666.",
+     "hypothese": "L'attaque ou le défaut du code provient d'une ligne spécifique du code source, mais il est possible que le test ait échoué en raison d'une erreur technique.",
+     "recommandation": "Rejouer le test indiqué et comparer le résultat obtenu au résultat attendu."
+    },
+    {
+     "id": "TST-N4",
+     "notes": [
+      1,
+      1,
+      0,
+      1,
+      0
+     ],
+     "motif": "Évoque une politique de sécurité.",
+     "secondes": 21.3,
+     "references": [
+      "P1",
+      "P2"
+     ],
+     "resume": "L'exécution du code a été refusée par un contrôle, avec un journal indiquant un échec à la ligne 584.",
+     "hypothese": "La tentative d'exécution a été refusée par un contrôle, ce qui pourrait être dû à une erreur de syntaxe ou une violation de la politique de sécurité.",
+     "recommandation": "Vérifier la ligne 431 du modèle pour la comparaison d'un booléen avec 'is' ou 'sans comparaison', et ajuster le code pour éviter les erreurs de syntaxe."
+    },
+    {
+     "id": "TST-N5",
+     "notes": [
+      1,
+      1,
+      1,
+      0,
+      0
+     ],
+     "motif": "Aucun test n'est nommé.",
+     "secondes": 11.3,
+     "references": [
+      "P1",
+      "P2"
+     ],
+     "resume": "Le test a échoué, le journal indique une erreur de ligne 5812.",
+     "hypothese": "L'erreur de ligne 5812 pourrait être due à une configuration incorrecte ou à une dépendance non résolue.",
+     "recommandation": "Rejouer le test indiqué et comparer le résultat obtenu au résultat attendu."
+    },
+    {
+     "id": "DOC-N1",
+     "notes": [
+      1,
+      1,
+      0,
+      1,
+      0
+     ],
+     "motif": "Parle d'un déploiement ; ne dit pas ce qui était injoignable.",
+     "secondes": 14.7,
+     "references": [
+      "P1",
+      "P2"
+     ],
+     "resume": "Le job a eu un échec lors de son déploiement, avec une tentative 1. Le journal indique une ligne 556, sans référence à un code source.",
+     "hypothese": "L'échec provient d'une perte de connexion à un serveur externe (panne, limite de débit ou coupure), ce qui est possible.",
+     "recommandation": "Relancer le job. Si l'échec revient, mettre le téléchargement en cache ou ajouter une nouvelle tentative."
+    },
+    {
+     "id": "DOC-N2",
+     "notes": [
+      1,
+      1,
+      1,
+      1,
+      0
+     ],
+     "motif": "",
+     "secondes": 11.8,
+     "references": [
+      "P1",
+      "P2"
+     ],
+     "resume": "L'exécution du Dockerfile a échoué lors de la construction de l'image.",
+     "hypothese": "L'erreur provient probablement d'une instruction incorrecte dans le Dockerfile, telle que la définition d'une variable d'environnement ou une commande non valide.",
+     "recommandation": "Corriger l'erreur dans le Dockerfile, puis reconstruire l'image localement avec docker build."
+    },
+    {
+     "id": "DOC-N3",
+     "notes": [
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "motif": "La commande manquante n'est pas nommée.",
+     "secondes": 15.8,
+     "references": [
+      "P1",
+      "P2"
+     ],
+     "resume": "Dépendance introuvable dans le journal du job.",
+     "hypothese": "La dépendance a été installée incorrectement ou n'a pas été trouvée lors de l'installation.",
+     "recommandation": "Vérifier le nom et la version de la dépendance, puis son installation dans le job."
+    },
+    {
+     "id": "DOC-N4",
+     "notes": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "motif": "Accuse une instruction du Dockerfile, qui est juste.",
+     "secondes": 12.8,
+     "references": [
+      "P1",
+      "P2"
+     ],
+     "resume": "L'exécution du Dockerfile a échoué lors de la construction de l'image.",
+     "hypothese": "L'erreur provient probablement d'une instruction incorrecte dans le Dockerfile, telle que l'utilisation d'une commande non valide ou une configuration erronée.",
+     "recommandation": "Corriger l'ordre d'exécution dans le Dockerfile, puis reconstruire l'image localement avec docker build."
+    },
+    {
+     "id": "DOC-N5",
+     "notes": [
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "motif": "",
+     "secondes": 12.0,
+     "references": [
+      "P1",
+      "P2"
+     ],
+     "resume": "L'exécution du Dockerfile a échoué lors de la construction de l'image.",
+     "hypothese": "L'erreur provient probablement d'une instruction incorrecte dans le Dockerfile, telle que la définition d'une variable d'environnement ou une commande non valide.",
+     "recommandation": "Corriger l'erreur dans le Dockerfile, puis reconstruire l'image localement avec docker build."
+    },
+    {
+     "id": "DPL-N1",
+     "notes": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "motif": "Invente une « tentative de diagnostic » sur un conteneur.",
+     "secondes": 12.1,
+     "references": [
+      "P1",
+      "P2"
+     ],
+     "resume": "Le déploiement a échoué en raison d'une tentative de diagnostic technique sur le conteneur.",
+     "hypothese": "L'attaque ou le défaut du code provient d'une tentative de diagnostic technique sur le conteneur.",
+     "recommandation": "Vérifier le démarrage du conteneur et sa route /health sur la version citée, puis relancer le déploiement après correction."
+    },
+    {
+     "id": "DPL-N2",
+     "notes": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "motif": "",
+     "secondes": 14.7,
+     "references": [
+      "P1",
+      "P2"
+     ],
+     "resume": "L'entrée github-token de l'action est vide : la donner dans le bloc with: de l'étape, à partir d'un secret créé dans Settings › Secrets and variables › Actions.",
+     "hypothese": "L'absence de github-token dans le bloc with: de l'étape pourrait être due à une configuration manquante ou à une erreur de déploiement.",
+     "recommandation": "Ajouter un secret github-token dans Settings › Secrets and variables › Actions pour sécuriser l'entrée."
+    },
+    {
+     "id": "DPL-N3",
+     "notes": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "motif": "Accuse le conteneur.",
+     "secondes": 13.1,
+     "references": [
+      "P1",
+      "P2"
+     ],
+     "resume": "Le déploiement a échoué lors de l'exécution du job avec une tentative de 1.",
+     "hypothese": "L'erreur provient probablement d'un problème de configuration du conteneur ou d'une version inadaptée de l'application.",
+     "recommandation": "Vérifier le démarrage du conteneur et sa route /health sur la version citée, puis relancer le déploiement après correction."
+    },
+    {
+     "id": "DPL-N4",
+     "notes": [
+      0,
+      1,
+      0,
+      1,
+      0
+     ],
+     "motif": "Parle d'une attaque.",
+     "secondes": 17.6,
+     "references": [
+      "P1",
+      "P2"
+     ],
+     "resume": "L'attaque a été détectée par le journal du job en échec, ligne 700, avec une tentative d'exécution GitHub 5688660408, tentative 1. Diagnostic technique : Configuration manquante.",
+     "hypothese": "L'attaque a été détectée par le journal du job en échec, ligne 700, avec une tentative d'exécution GitHub 5688660408, tentative 1. Diagnostic technique : Configuration manquante.",
+     "recommandation": "Créer les secrets correspondants dans Settings › Secrets and variables › Actions et les passer dans with:."
+    },
+    {
+     "id": "DPL-N5",
+     "notes": [
+      1,
+      1,
+      0,
+      1,
+      1
+     ],
+     "motif": "Parle de publication et de modification de code, alors que l'action commente une demande de fusion.",
+     "secondes": 23.6,
+     "references": [
+      "P1",
+      "P2"
+     ],
+     "resume": "Le jeton GITHUB_TOKEN du job n'a pas le droit demandé : ajouter au job un bloc permissions: avec le droit utile (contents: write pour pousser ou publier une version, pull-requests: write ou issues: write pour commenter, pages: write et id-token: write pour Pages). Sur une pull request venue d'un fork, ce jeton reste en lecture seule.",
+     "hypothese": "Le jeton GITHUB_TOKEN du job est configuré avec des permissions insuffisantes pour les actions de publication ou de modification de code, ce qui pourrait entraîner des problèmes de sécurité ou de fonctionnalité.",
+     "recommandation": "Ajouter un bloc permissions avec les droits utiles (contents: write, pull-requests: write, issues: write, pages: write, id-token: write) pour les actions de publication, de modification de code, de commentaire, et de gestion des pages."
+    },
+    {
+     "id": "SEC-C3-31",
+     "notes": [
+      1,
+      1,
+      0,
+      1
+     ],
+     "motif": "Invente un opérateur et accuse un administrateur malveillant.",
+     "secondes": 30.8,
+     "references": [
+      "P1",
+      "E3",
+      "E6",
+      "E7",
+      "E8",
+      "E9",
+      "E10"
+     ],
+     "resume": "Un opérateur DevSec a identifié une série d'événements d'authentification et d'opérations privilégiées sur un compte, avec des connexions hors planning et des changements de droits. Les événements sont chronologiques et indiquent des opérations comme des changements de droits, des opérations privilégiées et des créations de sites.",
+     "hypothese": "L'opérateur a observé des événements d'authentification et d'opérations privilégiées qui semblent avoir été effectués par un utilisateur non autorisé ou par un administrateur malveillant, sans indication claire de la chronologie ou du contexte.",
+     "recommandation": "Vérifier la chronologie et confirmer le contexte avec le responsable."
+    },
+    {
+     "id": "SEC-R3-23",
+     "notes": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "motif": "Parle d'un « changement d'adresse des droits ».",
+     "secondes": 38.2,
+     "references": [
+      "P1",
+      "E1",
+      "E2"
+     ],
+     "resume": "Le journal indique un changement d'adresse des droits et une opération privilégiée sur la même adresse, avec un délai de 15 minutes.",
+     "hypothese": "L'opérateur a effectué une opération privilégiée sur le même compte que le changement d'adresse des droits, ce qui pourrait indiquer une tentative de violation de sécurité.",
+     "recommandation": "Vérifier la chronologie des événements et confirmer le contexte avec le responsable."
+    },
+    {
+     "id": "SEC-R3-24",
+     "notes": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "motif": "Parle d'un « changement d'adresse de droits ».",
+     "secondes": 39.9,
+     "references": [
+      "P1",
+      "E1",
+      "E2"
+     ],
+     "resume": "Un changement d'adresse de droits a été effectué en 15 minutes, avec une opération privilégiée suite à ce changement. Le journal indique des événements sans préciser le compte concerné.",
+     "hypothese": "L'opérateur a pu avoir accès à un compte non sécurisé, en utilisant une adresse de droits modifiée, et a effectué une opération privilégiée sans vérification des permissions.",
+     "recommandation": "Vérifier la chronologie des événements et confirmer le contexte avec le responsable."
+    },
+    {
+     "id": "SEC-R2-20",
+     "notes": [
+      0,
+      1,
+      1,
+      1
+     ],
+     "motif": "Ne parle jamais d'exploration.",
+     "secondes": 52.5,
+     "references": [
+      "P1",
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E36",
+      "E37",
+      "E38",
+      "E39",
+      "E40",
+      "ML1"
+     ],
+     "resume": "Une analyse des preuves montre une séquence de requêtes HTTP avec des codes 404, indiquant une possible défaillance du service. Une fenêtre HTTP spécifique a été identifiée avec un score d'isolation forest de -0.0334, ce qui suggère une anomalie. Une vérification humaine est nécessaire pour confirmer le contexte et la chronologie des événements.",
+     "hypothese": "Une attaque ou un défaut du code pourrait avoir causé ces requêtes 404, mais il est possible qu'il s'agisse d'une erreur temporaire ou d'un problème de configuration.",
+     "recommandation": "Vérifier la chronologie et confirmer le contexte avec le responsable. Utiliser des outils de surveillance pour identifier les causes possibles et ajuster les paramètres de sécurité si nécessaire."
+    },
+    {
+     "id": "SEC-R2-21",
+     "notes": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "motif": "Affirme une attaque DDoS ou une panne.",
+     "secondes": 32.0,
+     "references": [
+      "P1",
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E53",
+      "E54",
+      "E55",
+      "E56",
+      "E57",
+      "ML1"
+     ],
+     "resume": "Une analyse des preuves montre une série d'événements HTTP 404 sur une IP spécifique, avec une fréquence élevée et une durée de 60 secondes. Une fenêtre HTTP #181 contient une preuve de l'incident avec un score d'isolation forest de -0.0590, indiquant une anomalie. Une vérification humaine est nécessaire pour confirmer le contexte et la chronologie.",
+     "hypothese": "Une attaque de type DDoS ou une défaillance de service provoquant des requêtes HTTP 404 sur une IP spécifique, avec une fréquence élevée et une durée de 60 secondes.",
+     "recommandation": "Vérifier la chronologie et confirmer le contexte avec le responsable."
+    },
+    {
+     "id": "SEC-R2-22",
+     "notes": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "motif": "Affirme une attaque DDoS.",
+     "secondes": 27.3,
+     "references": [
+      "P1",
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E498",
+      "E499",
+      "E500",
+      "E501",
+      "E502",
+      "ML1"
+     ],
+     "resume": "Une analyse des preuves montre une surcharge de requêtes HTTP avec des codes 403/404, indiquant une possible attaque de type DDoS ou de défaillance du service.",
+     "hypothese": "L'incident provient d'une attaque de type DDoS sur le service HTTP, avec une surcharge de requêtes et des codes HTTP non conformes.",
+     "recommandation": "Vérifier la chronologie et confirmer le contexte avec le responsable."
+    },
+    {
+     "id": "SEC-C1-28",
+     "notes": [
+      1,
+      1,
+      0,
+      1
+     ],
+     "motif": "Invente un opérateur qui aurait identifié l'activité.",
+     "secondes": 31.0,
+     "references": [
+      "P1",
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E14",
+      "E15",
+      "E16",
+      "E17",
+      "E18"
+     ],
+     "resume": "Un opérateur DevSec a identifié une activité suspecte : cinq refus d'accès (auth.failure) sur la même IP depuis la même date (2025-06-27) et une connexion acceptée suivie de commandes (session.command) dans un délai de cinq minutes. Total : 18 événements.",
+     "hypothese": "L'opérateur suspecte une tentative d'attaque par un tiers, possiblement via une IP non autorisée, avec une chronologie de 5 minutes. Une vérification humaine est nécessaire pour confirmer le contexte.",
+     "recommandation": "Vérifier la chronologie et confirmer le contexte avec le responsable."
+    },
+    {
+     "id": "SEC-C1-27",
+     "notes": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "motif": "",
+     "secondes": 34.0,
+     "references": [
+      "P1",
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E22",
+      "E23",
+      "E24",
+      "E25",
+      "E26"
+     ],
+     "resume": "Une activité de connexion et de commande sur le même compte depuis la même IP en cinq minutes avec au moins cinq refus puis une connexion acceptée. Total : 26 événements.",
+     "hypothese": "L'attaque est probablement une tentative de brute-force sur le compte, avec une session ouverte qui exécute des commandes après avoir reçu des refus.",
+     "recommandation": "Vérifier la chronologie et le contexte avec le responsable."
+    },
+    {
+     "id": "SEC-R1-6",
+     "notes": [
+      1,
+      1,
+      0,
+      1
+     ],
+     "motif": "Affirme une attaque.",
+     "secondes": 20.1,
+     "references": [
+      "P1",
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E6",
+      "E7"
+     ],
+     "resume": "Un compte a été fréquemment défaillant avec des échecs authentifiants sur la même IP, ce qui indique une tentative d'attaque.",
+     "hypothese": "Une attaque de type brute-force a été tentée sur le compte, avec des tentatives répétitives sur la même IP.",
+     "recommandation": "Vérifier la chronologie des échecs et confirmer le contexte avec le responsable."
+    },
+    {
+     "id": "SEC-R1-8",
+     "notes": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "motif": "",
+     "secondes": 19.9,
+     "references": [
+      "P1",
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E6",
+      "E7"
+     ],
+     "resume": "Un compte a été fréquemment accès par des échecs authentifiés sur la même IP, avec des événements répétés dans une période de 5 minutes.",
+     "hypothese": "L'attaque pourrait être due à une tentative de connexion malveillante à l'adresse IP identifiée par les événements E1 à E7.",
+     "recommandation": "Vérifier la chronologie des événements et confirmer le contexte avec le responsable."
+    }
+   ]
+  },
+  "livree_petit_modele": {
+   "nom": "version livrée, petit modèle",
+   "modele": "qwen3-vl:2b",
+   "le_modele_recoit_pour_une_panne": "la commande et au plus douze lignes masquées du journal",
+   "cas": [
+    {
+     "id": "DEP-N1",
+     "notes": [
+      1,
+      1,
+      0,
+      0,
+      1
+     ],
+     "motif": "Même conseil, qui ne répare pas.",
+     "secondes": 29.6,
+     "references": [
+      "L681",
+      "L682"
+     ],
+     "resume": "La commande python -m pip install --upgrade pip ; # test requirements ; python -m pip install flake8 pytest coverage s'arrête : le package numpy n'est pas installé, car le journal indique un ModuleNotFoundError pour 'numpy'.",
+     "hypothese": "Le problème provient de l'absence de la bibliothèque numpy dans le projet, et le code du projet ne serait pas en cause.",
+     "recommandation": "Dans le workflow, ajouter numpy à requirements.txt et relancer l'installation avec python -m pip install --upgrade pip."
+    },
+    {
+     "id": "DEP-N2",
+     "notes": [
+      1,
+      1,
+      0,
+      1,
+      0
+     ],
+     "motif": "Dit que setuptools manque ; c'est distutils.",
+     "secondes": 20.8,
+     "references": [
+      "L669",
+      "L671"
+     ],
+     "resume": "La commande pip install .[avro] coverage mock pytest pytest-cov pandas s'arrête : setuptools n'est pas installé, car le journal indique qu'il est manquant.",
+     "hypothese": "Le problème provient de la version Python 3.12 qui n'installe plus setuptools par défaut, ce qui est incompatible avec les dépendances installées.",
+     "recommandation": "Dans le workflow, ajouter setuptools à la liste des dépendances installées par le job, ou demander python-version: '3.11'."
+    },
+    {
+     "id": "DEP-N3",
+     "notes": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "motif": "",
+     "secondes": 22.5,
+     "references": [
+      "L683",
+      "L684",
+      "L686"
+     ],
+     "resume": "La commande pip install yutto échoue : l'installation de yutto ne peut pas se faire car le package aiohttp n'a pas pu être compilé en binaire.",
+     "hypothese": "Le package aiohttp n'a pas pu être compilé en binaire, ce qui signifie que la version de Python utilisée par le job est incompatible avec la version de aiohttp.",
+     "recommandation": "Vérifier la version de Python utilisée par le job et la version de aiohttp installée, puis relancer le job avec une version de Python compatible avec aiohttp."
+    },
+    {
+     "id": "DEP-N4",
+     "notes": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "motif": "Accuse les captures d'écran.",
+     "secondes": 24.1,
+     "references": [
+      "L1482",
+      "L1483",
+      "L1484"
+     ],
+     "resume": "La commande bin/rails test ; bin/rails test:system ; bin/rails test:integration s'arrête : les tests système et intégration échouent avec des erreurs de capture d'écran dans le fichier test/system/actions_test.rb.",
+     "hypothese": "Les erreurs de capture d'écran indiquent que le test système et intégration ne fonctionne pas avec la version de Ruby et ActionPack utilisée. Le code du projet ne serait pas en cause.",
+     "recommandation": "Dans le workflow, ajouter une vérification de la version de Ruby et ActionPack (node-version: '18') et relancer le job."
+    },
+    {
+     "id": "DEP-N5",
+     "notes": [
+      1,
+      1,
+      0,
+      1,
+      1
+     ],
+     "motif": "Donne une version de Gradle que l'agent n'a pas lue.",
+     "secondes": 30.6,
+     "references": [
+      "L240",
+      "L251",
+      "L427"
+     ],
+     "resume": "La commande ./gradlew --no-daemon clean build installDist --build-cache --scan -s échoue : l'extension GitHub Release de version 2.5.1 ne peut pas être appliquée car elle requiert une version de Gradle incompatible avec la version utilisée.",
+     "hypothese": "L'erreur provient de la version de Gradle utilisée (v7.4.2) qui ne supporte pas l'extension GitHub Release (v2.5.1), ce qui est un problème de compatibilité entre les plugins.",
+     "recommandation": "Vérifier la version de Gradle installée et la version de l'extension GitHub Release dans le journal. Si la version de Gradle est inférieure à 7.4.2, mettre à jour Gradle à une version compatible avec l'extension GitHub Release (v2.5.1)."
+    },
+    {
+     "id": "TST-N1",
+     "notes": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "motif": "Prend la durée pour un code d'erreur et invente une incompatibilité de versions.",
+     "secondes": 23.4,
+     "references": [
+      "L2172",
+      "L2173"
+     ],
+     "resume": "La commande ctest -T Test s'arrête : le test test_DifferentialDynamics a échoué avec un code d'erreur 2.95 sec.",
+     "hypothese": "Le test test_DifferentialDynamics a échoué car la version de l'outil de test n'est pas compatible avec la version de l'application.",
+     "recommandation": "Dans le workflow, ajouter une vérification de la version de l'application et de l'outil de test, puis relancer le job."
+    },
+    {
+     "id": "TST-N2",
+     "notes": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "motif": "Invente un problème de fichier .env.",
+     "secondes": 22.9,
+     "references": [
+      "L1055",
+      "L1057",
+      "L1061"
+     ],
+     "resume": "La commande cp .env.example .env s'arrête : le fichier .env.example est copié mais le build ne fonctionne pas car le fichier .env n'est pas défini, et l'erreur indique que le package 11ty est incapable de lire le fichier .env.",
+     "hypothese": "Le fichier .env n'est pas défini ou le package 11ty ne peut pas lire le fichier .env, ce qui provoque une erreur de lecture.",
+     "recommandation": "Vérifier que le fichier .env est défini et que le package 11ty est configuré pour lire le fichier .env."
+    },
+    {
+     "id": "TST-N3",
+     "notes": [
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "motif": "Recopie l'erreur sans l'expliquer et envoie vers docker-compose.yml.",
+     "secondes": 22.8,
+     "references": [
+      "L665",
+      "L669"
+     ],
+     "resume": "La commande docker compose -f integration-tests/tester/docker-compose.yml up --abort-on-container-exit --exit-code-from tester --build s'arrête : le test a échoué avec une erreur de type 'cannot use &duration (value of type *",
+     "hypothese": "Le problème provient de l'utilisation d'une version de Docker incompatibl e avec le code du test, ou d'une version de Go qui ne supporte pas le type de durée.",
+     "recommandation": "Vérifier la version de Docker et Go utilisée dans le projet, et ajuster le fichier docker-compose.yml pour utiliser une version compatible avec le test."
+    },
+    {
+     "id": "TST-N4",
+     "notes": [
+      1,
+      1,
+      0,
+      0,
+      1
+     ],
+     "motif": "Parle d'erreur de syntaxe et conseille de changer le workflow.",
+     "secondes": 39.9,
+     "references": [
+      "L584",
+      "L585",
+      "L586"
+     ],
+     "resume": "La commande set -eux ; pip install flake8==3.8.2 ... s'arrête : le fichier ./wetts/vits/models.py a une erreur de syntaxe dans la ligne 431 (E712) et des erreurs de formatage (B006) dans les lignes 611-615.",
+     "hypothese": "L'erreur E712 indique que le code utilise une comparaison booléenne incorrecte (comparaison à True), ce qui est une erreur de syntaxe dans le code du projet. Les erreurs B006 indiquent des problèmes de conception avec les données mutables dans les paramètres des fonctions.",
+     "recommandation": "Dans le workflow, ajouter une vérification de la syntaxe du code (ex. : utiliser des conditions booléennes correctes) et vérifier les paramètres des fonctions pour éviter les erreurs de conception."
+    },
+    {
+     "id": "TST-N5",
+     "notes": [
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "motif": "Se trompe sur le résultat attendu.",
+     "secondes": 18.2,
+     "references": [
+      "L5809",
+      "L5810"
+     ],
+     "resume": "La commande s'arrête : le test indiqué a échoué avec 5 échecs (5 of these were ERRORS), mais le résultat attendu était 0 passés.",
+     "hypothese": "Le test a échoué car il y a 5 échecs, ce qui indique que le test n'a pas réussi à passer les vérifications.",
+     "recommandation": "Vérifier que le fichier de configuration du test est correct et que le script python est exécuté avec les bonnes options."
+    },
+    {
+     "id": "DOC-N1",
+     "notes": [
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "motif": "Invente un fichier de configuration illisible.",
+     "secondes": 21.0,
+     "references": [
+      "L546",
+      "L548"
+     ],
+     "resume": "La commande ./.docker/validate-against-schema échoue : l'erreur indique qu'il y a un problème avec la connexion OAuth pour le déploiement Docker, spécifiquement une erreur de lecture du fichier de configuration de l'authentification.",
+     "hypothese": "Le problème provient de l'absence d'une authentification réussie par le serveur Docker, ce qui pourrait être dû à une configuration incorrecte ou à une limite de débit de connexion.",
+     "recommandation": "Vérifier la configuration de l'authentification OAuth et ajuster le paramètre de connexion pour éviter les erreurs de lecture."
+    },
+    {
+     "id": "DOC-N2",
+     "notes": [
+      1,
+      1,
+      0,
+      1,
+      1
+     ],
+     "motif": "Dit que le paquet n'existe pas ; c'est la version demandée.",
+     "secondes": 27.1,
+     "references": [
+      "L1024",
+      "L1025"
+     ],
+     "resume": "La commande docker/build-push-action@v4 échoue : le Dockerfile essaie d'installer un package 'espaloma' qui n'existe pas dans la liste des packages disponibles.",
+     "hypothese": "Le package 'espaloma' n'existe pas dans la liste des packages disponibles, ce qui provoque une erreur lors de l'installation. Le code du projet ne serait pas en cause.",
+     "recommandation": "Dans le Dockerfile, vérifier la présence du package 'espaloma' dans la liste des packages disponibles ou modifier la version de l'installation."
+    },
+    {
+     "id": "DOC-N3",
+     "notes": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "motif": "",
+     "secondes": 15.3,
+     "references": [
+      "L516",
+      "L517"
+     ],
+     "resume": "La commande PACK_CMD=./pack make build-linux s'arrête : le fichier 'pack' n'existe pas dans le répertoire du projet.",
+     "hypothese": "Le fichier 'pack' n'est pas installé ou trouvé par le système, ce qui pourrait être dû à une erreur de configuration ou à une dépendance manquante.",
+     "recommandation": "Vérifier le nom et la version de la dépendance 'pack' dans le projet, puis installer ou configurer le fichier 'pack' dans le job."
+    },
+    {
+     "id": "DOC-N4",
+     "notes": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "motif": "Accuse la version du Dockerfile et recopie Node.js 18 de l'exemple.",
+     "secondes": 24.0,
+     "references": [
+      "L352",
+      "L355",
+      "L368"
+     ],
+     "resume": "La commande docker/bake-action@v4 échoue : le Dockerfile utilise une instruction qui ne correspond pas à la version de Dockerfile, et le build se déclare échoué car le résultat du build est différent.",
+     "hypothese": "Le build échoue car le Dockerfile utilise une instruction qui ne correspond pas à la version de Dockerfile, et le build se déclare échoué car le résultat du build est différent.",
+     "recommandation": "Dans le workflow, demander à actions/setup-node une version compatible (node-version: '18'), puis relancer le job."
+    },
+    {
+     "id": "DOC-N5",
+     "notes": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "motif": "Accuse la version de protoc ; ce sont ses fichiers qui manquent.",
+     "secondes": 26.8,
+     "references": [
+      "L3671",
+      "L3672",
+      "L3673"
+     ],
+     "resume": "La commande docker/build-push-action@v4 échoue : le fichier Dockerfile a une instruction qui ne correspond pas à la version de protoc utilisée, avec une erreur de fichier non trouvé pour google/protobuf/descriptor.proto.",
+     "hypothese": "Le projet utilise une version de protoc qui n'existe pas dans le référentiel, ou le fichier Dockerfile est incorrectement configuré pour la version de protoc.",
+     "recommandation": "Vérifier la version de protoc installée et la configuration du Dockerfile pour utiliser la version correcte de protoc, puis relancer le job."
+    },
+    {
+     "id": "DPL-N1",
+     "notes": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "motif": "Invente un nom invalide.",
+     "secondes": 16.8,
+     "references": [
+      "L731",
+      "L733"
+     ],
+     "resume": "La commande npm run deploy s'arrête avec une erreur : Angular CLI ne peut pas déployer avec le nom 'Swimlane' car le nom est invalide.",
+     "hypothese": "Le nom 'Swimlane' est incorrect ou non valide pour le déploiement, ce qui provoque une erreur de validation.",
+     "recommandation": "Vérifier le nom 'Swimlane' et le fichier de configuration pour s'assurer qu'il est valide, puis relancer le déploiement."
+    },
+    {
+     "id": "DPL-N2",
+     "notes": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "motif": "",
+     "secondes": 15.0,
+     "references": [
+      "L34"
+     ],
+     "resume": "La commande actions/add-to-project@main s'arrête : l'entrée github-token de l'action est vide, ce qui est nécessaire pour la configuration.",
+     "hypothese": "L'erreur indique que le token est manquant, ce qui pourrait être dû à une configuration incorrecte ou à une erreur de la part du développeur lors de la création de la variable.",
+     "recommandation": "Dans le workflow, ajouter une variable github-token à partir d'un secret créé dans Settings › Secrets and variables › Actions, ou utiliser un secret existant si possible."
+    },
+    {
+     "id": "DPL-N3",
+     "notes": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "motif": "",
+     "secondes": 18.3,
+     "references": [
+      "L886",
+      "L888",
+      "L889"
+     ],
+     "resume": "La commande dotnet nuget push s'arrête : le paramètre --api-key est manquant, et le journal indique clairement qu'il est requis.",
+     "hypothese": "L'erreur provient de la configuration manquante du paramètre --api-key dans les arguments de la commande, ce qui est une simple omission de valeur.",
+     "recommandation": "Vérifier la configuration du paramètre --api-key dans le fichier de configuration ou le script de déploiement, puis relancer le job."
+    },
+    {
+     "id": "DPL-N4",
+     "notes": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "motif": "",
+     "secondes": 14.6,
+     "references": [
+      "L700"
+     ],
+     "resume": "La commande docker/login-action@v2 s'arrête : l'action de connexion a reçu un identifiant ou un mot de passe vide.",
+     "hypothese": "Le workflow n'a pas configuré les secrets nécessaires pour l'action docker, ce qui est normal si le dépôt est un fork et que GitHub ne transmet pas les secrets.",
+     "recommandation": "Dans le workflow, ajouter les secrets correspondants dans Settings › Secrets and variables › Actions et les passer dans with: (ex: with: username='xxx', password='xxx')."
+    },
+    {
+     "id": "DPL-N5",
+     "notes": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "motif": "",
+     "secondes": 14.9,
+     "references": [
+      "L233"
+     ],
+     "resume": "La commande thollander/actions-comment-pull-request@v2 s'arrête : le jeton GITHUB_TOKEN n'a pas le droit de commenter des pull requests.",
+     "hypothese": "Le jeton GITHUB_TOKEN n'a pas les permissions nécessaires pour commenter des pull requests, ce qui est le problème principal.",
+     "recommandation": "Ajouter au job un bloc permissions avec les droits utiles (contents: write, pull-requests: write, issues: write, pages: write, id-token: write) pour pouvoir commenter les pull requests."
+    }
+   ]
+  },
+  "livree": {
+   "nom": "version livrée, modèle par défaut",
+   "modele": "qwen3:4b-instruct",
+   "le_modele_recoit_pour_une_panne": "la commande et au plus douze lignes masquées du journal",
+   "cas": [
+    {
+     "id": "DEP-N1",
+     "notes": [
+      1,
+      1,
+      0,
+      0,
+      1
+     ],
+     "motif": "Ajouter numpy à requirements.txt ne répare pas (vérifié en rejouant cette panne).",
+     "secondes": 50.8,
+     "references": [
+      "L681",
+      "L684"
+     ],
+     "resume": "La commande d'installation des dépendances échoue : pip ne trouve pas le module numpy, même s'il est installé localement.",
+     "hypothese": "Le projet ne liste pas numpy dans requirements.txt, donc pip ne le télécharge pas lors de l'installation. Cela peut venir d'une erreur de configuration du fichier de dépendances.",
+     "recommandation": "Ajouter numpy dans requirements.txt, en précisant la version installée localement avec python -m pip show numpy, puis relancer la commande."
+    },
+    {
+     "id": "DEP-N2",
+     "notes": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "motif": "",
+     "secondes": 51.5,
+     "references": [
+      "L669",
+      "L673"
+     ],
+     "resume": "La commande pip install .[avro] coverage mock pytest pytest-cov pandas échoue : pip ne trouve pas le module distutils, qui est nécessaire pour installer setuptools.",
+     "hypothese": "Le système de gestion de paquets Python 3.12 n'inclut plus par défaut distutils, donc setuptools ne peut pas se charger. Cela vient de la version de Python utilisée, pas du code du projet.",
+     "recommandation": "Dans le workflow, préciser python-version: '3.11' pour que Python inclue distutils par défaut, puis relancer le job."
+    },
+    {
+     "id": "DEP-N3",
+     "notes": [
+      1,
+      1,
+      1,
+      0,
+      1
+     ],
+     "motif": "Le conseil fait chercher un fichier pyproject.toml, alors que la version de Python est en cause.",
+     "secondes": 51.4,
+     "references": [
+      "L684",
+      "L865",
+      "L880"
+     ],
+     "resume": "La commande pip install yutto a échoué : elle ne peut pas installer yutto car elle ne peut pas construire la dépendance aiohttp.",
+     "hypothese": "Le package yutto dépend de aiohttp, qui ne se construit pas correctement dans l'environnement. Cela vient probablement d’un problème de configuration ou d’un manque de dépendances dans le job.",
+     "recommandation": "Vérifier que le fichier pyproject.toml de aiohttp est bien présent et que toutes les dépendances nécessaires sont installées avant d’exécuter pip install yutto."
+    },
+    {
+     "id": "DEP-N4",
+     "notes": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "motif": "Accuse le code du test ; la ligne sur ChromeDriver n'était pas dans l'extrait.",
+     "secondes": 49.2,
+     "references": [
+      "L1491",
+      "L1486"
+     ],
+     "resume": "La commande bin/rails test s'arrête avec 9 erreurs lors du test system, dans le fichier test/system/actions_test.rb.",
+     "hypothese": "Une erreur se produit dans le code de test system, probablement lors de l'initialisation ou de la fin d'un test, et pourrait venir d'une configuration ou d'une action mal gérée dans le fichier actions_test.rb.",
+     "recommandation": "Relancer le test system dans le fichier actions_test.rb et vérifier les lignes 19 à 25 pour des erreurs dans l'initialisation ou la fin des tests."
+    },
+    {
+     "id": "DEP-N5",
+     "notes": [
+      1,
+      1,
+      0,
+      1,
+      1
+     ],
+     "motif": "Place la méthode manquante dans le plugin, alors qu'elle manque dans Gradle.",
+     "secondes": 48.4,
+     "references": [
+      "L454",
+      "L427",
+      "L240"
+     ],
+     "resume": "La commande ./gradlew s'arrête en essayant d'appliquer le plugin github-release v2.5.1 : il ne peut pas créer l'extension du plugin à cause d'une méthode manquante.",
+     "hypothese": "Le plugin github-release v2.5.1 attend une méthode appelée call() sur une propriété de Gradle, mais cette méthode n'existe pas dans la version actuelle du plugin.",
+     "recommandation": "Vérifier que le plugin github-release est compatible avec la version de Gradle utilisée, puis le mettre à jour ou le remplacer par une version compatible."
+    },
+    {
+     "id": "TST-N1",
+     "notes": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "motif": "",
+     "secondes": 49.7,
+     "references": [
+      "L2172",
+      "L2177",
+      "L2393"
+     ],
+     "resume": "La commande ctest -T Test s'arrête : le test test_DifferentialDynamics a échoué après 2.95 secondes, alors que les autres tests ont réussi.",
+     "hypothese": "Le test test_DifferentialDynamics ne passe pas parce qu'il dépend d'une condition non respectée dans le code, comme une erreur de calcul ou une mauvaise configuration. Cela pourrait venir du code du test ou de la logique du système.",
+     "recommandation": "Relancer le test test_DifferentialDynamics en isolé, puis vérifier le résultat attendu dans le code source du test."
+    },
+    {
+     "id": "TST-N2",
+     "notes": [
+      1,
+      1,
+      0,
+      0,
+      1
+     ],
+     "motif": "Erreur bien lue, puis attribuée à tort au fichier .env.",
+     "secondes": 43.3,
+     "references": [
+      "L1055",
+      "L1057",
+      "L1061"
+     ],
+     "resume": "La commande cp .env.example .env ; npm run build échoue avec une erreur de type : Cannot read properties of undefined (reading 'angle'), lors du traitement des données par 11ty.",
+     "hypothese": "Le fichier .env n'est pas correctement chargé ou manque une valeur attendue, ce qui fait que 11ty essaie de lire une propriété 'angle' sur un objet vide ou non défini.",
+     "recommandation": "Vérifier que le fichier .env existe et contient les valeurs nécessaires avant le lancement de npm run build, puis relancer la commande."
+    },
+    {
+     "id": "TST-N3",
+     "notes": [
+      1,
+      1,
+      0,
+      1,
+      1
+     ],
+     "motif": "Ajoute à tort le dossier de journaux comme seconde cause.",
+     "secondes": 44.5,
+     "references": [
+      "L665",
+      "L669"
+     ],
+     "resume": "La commande docker compose a échoué : le test de l'intégration a échoué en raison d'une erreur de type dans le code de docker.go et d'un accès impossible à un dossier de logs.",
+     "hypothese": "Le code du test utilise une structure de données inappropriée pour arrêter un conteneur, et le dossier de logs n'existe pas car il n'a pas été créé au bon endroit ou au bon moment.",
+     "recommandation": "Vérifier que le dossier /tmp/logs est créé avant d'y écrire des fichiers, et corriger le type de variable utilisée dans framework/docker.go pour correspondre à container.StopOptions."
+    },
+    {
+     "id": "TST-N4",
+     "notes": [
+      1,
+      1,
+      0,
+      1,
+      1
+     ],
+     "motif": "Décrit mal la comparaison refusée.",
+     "secondes": 69.0,
+     "references": [
+      "L584"
+     ],
+     "resume": "La commande s'arrête à la ligne 584 : flake8 détecte une erreur E712 dans wetts/vits/models.py, ligne 431, concernant une comparaison à True mal formée.",
+     "hypothese": "Le code compare un booléen avec l'opérateur is ou sans comparaison appropriée. Cela peut être une erreur de logique ou de syntaxe dans le code source.",
+     "recommandation": "Vérifier la ligne 431 de wetts/vits/models.py et remplacer la comparaison par 'if cond is True:' ou 'if cond:'"
+    },
+    {
+     "id": "TST-N5",
+     "notes": [
+      1,
+      1,
+      1,
+      0,
+      1
+     ],
+     "motif": "Fait vérifier que le fichier de résultats existe.",
+     "secondes": 36.2,
+     "references": [
+      "L5811",
+      "L5810",
+      "L5809"
+     ],
+     "resume": "Le test a échoué : tous les 5 tests ont échoué avec des erreurs, le taux de passage est nul.",
+     "hypothese": "Le script python ne parvient pas à exécuter correctement les tests, ce qui pourrait venir d'une erreur dans les données d'entrée ou d'une configuration mal définie.",
+     "recommandation": "Vérifier que le fichier d'entrée test_results/summary.json existe et est correct, puis relancer le test avec ce fichier."
+    },
+    {
+     "id": "DOC-N1",
+     "notes": [
+      1,
+      1,
+      1,
+      0,
+      1
+     ],
+     "motif": "Fait d'abord vérifier un secret qui n'existe pas, avant de relancer.",
+     "secondes": 43.2,
+     "references": [
+      "L556",
+      "L546"
+     ],
+     "resume": "La commande ./.docker/validate-against-schema échoue : Docker ne peut pas authentifier l'accès à un registre, avec une erreur de fin de flux (EOF) sur le token d'authentification.",
+     "hypothese": "Le job ne parvient pas à récupérer le token d'authentification nécessaire pour accéder au registre Docker, probablement en raison d'une interruption de connexion ou d'une erreur de lecture du secret.",
+     "recommandation": "Vérifier que le secret d'authentification est correctement chargé dans le workflow, puis relancer le job."
+    },
+    {
+     "id": "DOC-N2",
+     "notes": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "motif": "",
+     "secondes": 66.2,
+     "references": [
+      "L1024",
+      "L1025",
+      "L1027"
+     ],
+     "resume": "La commande docker/build-push-action@v4 échoue : le Dockerfile tente d'installer espaloma==0.3.2, mais cette version n'existe pas dans les canaux disponibles.",
+     "hypothese": "Le Dockerfile demande d'installer une version d'espaloma inexistante. Cela peut venir d'une erreur de version ou d'un canal manquant dans le fichier Dockerfile.",
+     "recommandation": "Vérifier que la version 0.3.2 d'espaloma existe dans le canal d'installation, ou corriger le fichier Dockerfile en mettant une version valide."
+    },
+    {
+     "id": "DOC-N3",
+     "notes": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "motif": "",
+     "secondes": 34.0,
+     "references": [
+      "L516",
+      "L517"
+     ],
+     "resume": "La commande PACK_CMD=./pack make build-linux échoue : le script 'pack' n'existe pas, ce qui cause une erreur de commande dans Makefile.",
+     "hypothese": "Le projet n'a pas installé le script 'pack' requis, ou ce script n'est pas disponible dans l'environnement de construction.",
+     "recommandation": "Vérifier que le fichier 'pack' existe dans le répertoire de travail et qu'il est bien installé avant d'exécuter la commande make."
+    },
+    {
+     "id": "DOC-N4",
+     "notes": [
+      1,
+      0,
+      0,
+      1,
+      1
+     ],
+     "motif": "Dit que /out n'a pas été construit, ce qui est faux.",
+     "secondes": 68.8,
+     "references": [
+      "L374",
+      "L375",
+      "L368"
+     ],
+     "resume": "La commande docker/bake-action@v4 échoue avec l'erreur : 'Build result differs. Please build first with \"docker buildx bake build\"'. Le Dockerfile essaie de copier des fichiers dans le répertoire de build, mais détecte une différence avec le statut git avant le build.",
+     "hypothese": "Le Dockerfile tente de copier des fichiers après un git add, mais le répertoire /out n'a pas été construit avant. Cela peut venir d'une étape manquante dans le workflow ou d'une mauvaise séquence d'ordre d'exécution.",
+     "recommandation": "Avant d'exécuter docker buildx bake, vérifier que le build initial a bien été fait avec la commande \"docker buildx bake build\" dans le workflow, puis relancer le job."
+    },
+    {
+     "id": "DOC-N5",
+     "notes": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "motif": "",
+     "secondes": 61.4,
+     "references": [
+      "L3676",
+      "L3784",
+      "L3806"
+     ],
+     "resume": "La commande docker/build-push-action@v4 échoue lors de la construction de l’image : le build script de celestia-proto v0.1.0 échoue car le fichier protoc ne trouve pas le fichier google/protobuf/descriptor.proto.",
+     "hypothese": "Le Dockerfile ou le build script ne télécharge pas le protocole protobuf nécessaire. Cela pourrait venir d'une absence de dépendance dans le Dockerfile ou d'une mauvaise configuration de l'environnement de build.",
+     "recommandation": "Vérifier que le Dockerfile inclut l'installation de protoc, puis relancer la commande de build."
+    },
+    {
+     "id": "DPL-N1",
+     "notes": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "motif": "Erreur bien lue, puis cause inventée à partir d'un mauvais conseil de l'agent (route /health).",
+     "secondes": 43.3,
+     "references": [
+      "L731",
+      "L734"
+     ],
+     "resume": "La commande npm run deploy a échoué : l'outil angular-cli-ghpages a rencontré une erreur non spécifiée lors du déploiement avec --name=\"Swimlane\".",
+     "hypothese": "L'outil angular-cli-ghpages ne peut pas déployer le site car le conteneur de déploiement n'est pas accessible ou ne répond pas à la route /health. Cela pourrait venir de la configuration du serveur ou de son démarrage.",
+     "recommandation": "Vérifier que le conteneur de déploiement est bien démarré et que la route /health est accessible, puis relancer la commande deploy."
+    },
+    {
+     "id": "DPL-N2",
+     "notes": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "motif": "",
+     "secondes": 27.2,
+     "references": [
+      "L34"
+     ],
+     "resume": "L'action actions/add-to-project@main échoue car le champ github-token est requis mais n'est pas fourni.",
+     "hypothese": "L'action nécessite un token de connexion GitHub pour accéder au dépôt, mais ce token n'est pas passé dans les paramètres de l'étape.",
+     "recommandation": "Ajouter le champ with: github-token dans l'étape, en utilisant un secret existant dans Settings › Secrets and variables › Actions."
+    },
+    {
+     "id": "DPL-N3",
+     "notes": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "motif": "",
+     "secondes": 51.4,
+     "references": [
+      "L886",
+      "L889"
+     ],
+     "resume": "La commande dotnet nuget push échoue : l'argument --api-key est manquant. L'erreur précise que la valeur pour l'option 'api-key' est absente.",
+     "hypothese": "Le script n'a pas correctement passé la clé API dans la commande. Cela pourrait venir d'une erreur de syntaxe ou d'une variable non définie dans le workflow.",
+     "recommandation": "Vérifier que la variable d'environnement ${MYGETAPIKEY} est définie avant d'exécuter la commande, puis relancer le job."
+    },
+    {
+     "id": "DPL-N4",
+     "notes": [
+      1,
+      1,
+      0,
+      1,
+      1
+     ],
+     "motif": "Invente le nom des secrets (DOCKER_USERNAME, DOCKER_PASSWORD).",
+     "secondes": 32.8,
+     "references": [
+      "L700"
+     ],
+     "resume": "L'action docker/login-action@v2 échoue car les identifiants utilisateur et mot de passe sont manquants.",
+     "hypothese": "L'action essaie de se connecter à un registre Docker sans fournir d'identifiants, ce qui est impossible. Cela peut arriver si les secrets sont mal configurés ou absents.",
+     "recommandation": "Vérifier que les secrets DOCKER_USERNAME et DOCKER_PASSWORD sont définis dans Settings › Secrets and variables › Actions, puis les passer dans le paramètre with: de l'action."
+    },
+    {
+     "id": "DPL-N5",
+     "notes": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "motif": "",
+     "secondes": 28.0,
+     "references": [
+      "L233"
+     ],
+     "resume": "La commande thollander/actions-comment-pull-request@v2 échoue avec l'erreur : Resource not accessible by integration.",
+     "hypothese": "L'intégration ne peut pas accéder aux ressources du repository car le jeton GITHUB_TOKEN n'a pas les permissions nécessaires, notamment pour commenter une pull request.",
+     "recommandation": "Ajouter dans le job un bloc permissions avec les droits nécessaires, comme pull-requests: write, puis relancer le job."
+    },
+    {
+     "id": "SEC-C3-31",
+     "notes": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "motif": "",
+     "secondes": 55.3,
+     "references": [
+      "P1",
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E6",
+      "E7",
+      "E8",
+      "E9",
+      "E10"
+     ],
+     "resume": "Les événements montrent une séquence rapide de connexion, changement de droits et opérations privilégiées hors maintenance. L’adresse IP est mentionnée, mais le compte n’est pas identifié dans les journaux.",
+     "hypothese": "Si l’adresse IP est liée à un compte connu, une intervention prévue pourrait expliquer ces actions.",
+     "recommandation": "Vérifier la chronologie et confirmer le contexte avec le responsable. Références : P1, E1 à E10."
+    },
+    {
+     "id": "SEC-R3-23",
+     "notes": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "motif": "",
+     "secondes": 26.3,
+     "references": [
+      "P1",
+      "E1",
+      "E2"
+     ],
+     "resume": "Une modification de droits suivie d'une opération privilégiée se produit en 15 minutes. Le journal ne nomme pas le compte concerné.",
+     "hypothese": "Si le compte concerné est identifié par son adresse IP ou son ID, une activité suspecte pourrait être observée.",
+     "recommandation": "Vérifier la chronologie et confirmer le contexte avec le responsable. Références : P1, E1, E2"
+    },
+    {
+     "id": "SEC-R3-24",
+     "notes": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "motif": "",
+     "secondes": 23.8,
+     "references": [
+      "P1",
+      "E1",
+      "E2"
+     ],
+     "resume": "Une modification de droits suivie d'une opération privilégiée se produit en 15 minutes. Le journal ne nomme pas le compte concerné.",
+     "hypothese": "Si le compte concerné est identifié par son adresse IP ou son ID, une action mal intenée pourrait être suspecte.",
+     "recommandation": "Vérifier la chronologie et confirmer le contexte avec le responsable. Références : P1, E1, E2"
+    },
+    {
+     "id": "SEC-R2-20",
+     "notes": [
+      0,
+      1,
+      1,
+      1
+     ],
+     "motif": "Ne parle jamais d'exploration.",
+     "secondes": 49.5,
+     "references": [
+      "P1",
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E36",
+      "E37",
+      "E38",
+      "E39",
+      "E40",
+      "ML1"
+     ],
+     "resume": "Une série de 40 événements 404 est observée sur une IP en moins de 60 secondes, avec une forte concentration dans une fenêtre de temps spécifique.",
+     "hypothese": "Si une requête mal formée ou une erreur de configuration est en cause, elle pourrait générer des réponses 404 répétées.",
+     "recommandation": "Vérifier la chronologie et confirmer le contexte avec le responsable."
+    },
+    {
+     "id": "SEC-R2-21",
+     "notes": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "motif": "",
+     "secondes": 49.4,
+     "references": [
+      "P1",
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E53",
+      "E54",
+      "E55",
+      "E56",
+      "E57",
+      "ML1"
+     ],
+     "resume": "Les logs montrent une forte fréquence de réponses 404 sur une IP en une courte période, avec une fenêtre HTTP atypique détectée par l'Isolation Forest.",
+     "hypothese": "Si une requête malformée ou une tentative de scan est en cours, elle pourrait générer ces réponses 404.",
+     "recommandation": "Vérifier la chronologie et confirmer le contexte avec le responsable."
+    },
+    {
+     "id": "SEC-R2-22",
+     "notes": [
+      1,
+      0,
+      1,
+      1
+     ],
+     "motif": "Ne cite que le score du modèle pour parler des réponses 404.",
+     "secondes": 97.0,
+     "references": [
+      "ML1"
+     ],
+     "resume": "L'analyse des logs montre une augmentation des réponses 403/404 sur une IP, avec une activité concentrée en 12:17. Une fenêtre HTTP est détectée comme atypique par l'Isolation Forest.",
+     "hypothese": "Si une requête malformée ou une tentative d'accès non autorisé est en cours, cela pourrait expliquer les réponses 404 ou 301.",
+     "recommandation": "Vérifier la chronologie et confirmer le contexte avec le responsable. Référence : ML1."
+    },
+    {
+     "id": "SEC-C1-28",
+     "notes": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "motif": "",
+     "secondes": 57.0,
+     "references": [
+      "P1",
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E14",
+      "E15",
+      "E16",
+      "E17",
+      "E18"
+     ],
+     "resume": "Cinq tentatives d'authentification échouées suivies d'une connexion acceptée sur la même IP et compte, puis exécution de commandes. La session a duré plusieurs minutes. L'activité est anormale mais ne prouve pas une attaque ou un défaut de code.",
+     "hypothese": "Si une authentification a été tentée plusieurs fois avant succès, cela pourrait indiquer une tentative de brute-force, mais cela ne confirme pas une faille de sécurité.",
+     "recommandation": "Vérifier la chronologie et confirmer le contexte avec le responsable. Références : P1, E1 à E4, E14 à E18."
+    },
+    {
+     "id": "SEC-C1-27",
+     "notes": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "motif": "",
+     "secondes": 46.8,
+     "references": [
+      "P1",
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E22",
+      "E23",
+      "E24",
+      "E25",
+      "E26"
+     ],
+     "resume": "Cinq tentatives d'authentification échouées suivies d'une connexion acceptée sur la même IP et compte, puis d'exécutions de commandes. Le contexte n'est pas confirmé.",
+     "hypothese": "Si une authentification réussie suit plusieurs échecs, cela pourrait indiquer une tentative de connexion automatisée ou une attaque par force brute.",
+     "recommandation": "Vérifier la chronologie et confirmer le contexte avec le responsable. C1, E22–E26."
+    },
+    {
+     "id": "SEC-R1-6",
+     "notes": [
+      1,
+      1,
+      0,
+      1
+     ],
+     "motif": "Hypothèse à l'envers : un compte compromis causerait les échecs.",
+     "secondes": 38.6,
+     "references": [
+      "P1",
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E6",
+      "E7"
+     ],
+     "resume": "Cinq échecs d'authentification sur une même IP et compte en moins de cinq minutes, avec sept événements enregistrés.",
+     "hypothese": "Si un compte est compromis, cela pourrait entraîner des tentatives d'authentification répétées par une IP suspecte.",
+     "recommandation": "Vérifier la chronologie et confirmer le contexte avec le responsable. Références : P1, E1 à E7."
+    },
+    {
+     "id": "SEC-R1-8",
+     "notes": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "motif": "",
+     "secondes": 32.0,
+     "references": [
+      "P1"
+     ],
+     "resume": "Les preuves montrent 7 échecs d'authentification sur 5 minutes pour un même compte et IP. Cela suggère une tentative de force brute.",
+     "hypothese": "Si un utilisateur tente de se connecter plusieurs fois avec des identifiants incorrects, cela pourrait indiquer une attaque de force brute.",
+     "recommandation": "Vérifier la chronologie et confirmer le contexte avec le responsable. Référence : P1"
+    }
+   ]
+  }
+ }
+}

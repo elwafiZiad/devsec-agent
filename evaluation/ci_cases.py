@@ -7,7 +7,7 @@ reprennent le format réel des journaux de jobs GitHub (horodatage UTC par ligne
 groupes, ##[error]) et les étapes du workflow .github/workflows/tests.yml.
 
 Ne pas modifier un cas pour améliorer un score : ajouter un nouveau cas et
-dater la nouvelle version du jeu dans evaluation/RESULTATS.md.
+dater la nouvelle version du jeu dans evaluation/README.md.
 """
 from datetime import datetime, timedelta, timezone
 

@@ -1,7 +1,10 @@
+# Environnement et caches Python
 .venv/
-.local/
 __pycache__/
 .pytest_cache/
 *.pyc
+
+# Secrets et données de cette installation : ne jamais publier
+.local/
 .env
 ACCESS_LOCAL.md

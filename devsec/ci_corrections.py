@@ -12,14 +12,16 @@ import os
 import re
 from pathlib import Path
 
-from .ci_diagnosis import DESCRIPTIONS
+from .ci_advice import advise
+from .ci_diagnosis import DESCRIPTIONS, named_failures
 from .config import ROOT
 
 WORKFLOW = ".github/workflows/tests.yml"
+OTHER_DELIVERY = "Ouvrir l'étape de livraison à la ligne citée : identifiants manquants, version déjà publiée ou service injoignable sont les causes à vérifier d'abord."
 BUILD_COMMAND = "docker build -t devsec-demo:local ."
 NAME = r"[A-Za-z0-9][\w.-]*"
 PATH = r"[\w.-]+(?:/[\w.-]+)*"
-TEST_ID = re.compile(r"tests/[\w./-]+\.py::[\w:.\[\]-]+")
+TEST_ID = re.compile(r"(?:[\w.-]+/)*[\w.-]+\.py::[\w:.\[\]-]+")
 OPERAND = r"-?\d+(?:\.\d+)?|'[\w .:/-]{0,40}'|\"[\w .:/-]{0,40}\"|None|True|False|\[\]|\{\}"
 SHA = re.compile(r"[0-9a-f]{7,40}")
 # Import name -> PyPI distribution, when the two differ.
@@ -93,6 +95,8 @@ def dependency(evidence, root):
     module = re.search(r"No module named '([\w.]+)'", evidence)
     if module:
         name, top = module[1], module[1].split(".")[0]
+        if top not in INTERNAL and ("." in name or top in ("setuptools", "pkg_resources", "distutils", "UserDict", "ConfigParser", "Queue", "StringIO")):
+            return advise("dependency", evidence)
         if top in INTERNAL:
             return (f"Le module interne {name} est introuvable : vérifier que son fichier existe et qu'il est "
                     "commité, puis corriger le chemin d'import.", f"git ls-files {top}")
@@ -102,7 +106,7 @@ def dependency(evidence, root):
                 f"(python -m pip show {package}), puis relancer l'installation.",
                 f"python -m pip install {package}")
 
-    conflict = re.search(r"Cannot install (.+?) because", evidence)
+    conflict = re.search(r"Cannot install (?!with)(.+?) because", evidence)
     if conflict:
         rule = re.search(rf"({NAME}) ([\w.+!-]+) depends on ({NAME})([\w.,<>=!~ *]*)$", evidence)
         if not rule:
@@ -185,11 +189,15 @@ def test_failure(evidence, test):
     if error:
         name = error[1] + (f" {error[2]}" if error[2] else "")
         hint = HINTS.get(error[1])
-        if where and not where[0].startswith("tests/"):
+        if where and "test" not in where[0]:
             text = f"{where[0]}, ligne {where[1]}, lève {name} pendant {test or 'le test'} : corriger ce code"
         else:
             text = f"{subject} lève {name} : rejouer le test pour lire la trace, puis corriger le code qui la lève"
         return text + (f" ; {hint}." if hint else "."), command
+    if test and re.search(r" · AssertionError: ", evidence):
+        files = named_failures(evidence)[1]
+        wrong = f"les fichiers qu'il nomme ({', '.join(files[:5])}{'…' if len(files) > 5 else ''})" if files else "le fichier ou le code qu'il nomme"
+        return f"{test} écrit lui-même ce qui ne va pas dans le message cité : corriger {wrong}, puis rejouer ce test.", command
     if test:
         return f"Rejouer {test} pour lire l'assertion complète, puis corriger le code testé ou la valeur attendue.", command
     return None
@@ -267,18 +275,38 @@ def deployment(evidence, root, last_healthy):
     return text, command
 
 
+def absent_log(evidence):
+    """What to do when GitHub gave no log, from the reason kept as evidence (see ci.missing_log)."""
+    if "aucune connexion" in evidence:
+        return ("GitHub ne donne les journaux qu'à un compte connecté, même pour un dépôt public. Connecter Git à GitHub sur ce poste avec la commande citée, "
+                "ou définir DEVSEC_GITHUB_TOKEN (lecture seule) avant de lancer DevSec. Les journaux sont alors relus sans autre action.", "git credential-manager github login")
+    if "pas le droit" in evidence:
+        return "Vérifier que le compte connecté peut ouvrir ce dépôt. Avec un jeton, lui donner le droit Actions en lecture sur ce dépôt.", None
+    if "supprimé" in evidence:
+        return "GitHub efface les journaux après un délai, 90 jours par défaut. Relancer le workflow sur GitHub pour obtenir un nouveau journal.", None
+    return None
+
+
 def propose(category, test="", evidence="", last_healthy=None, root=ROOT):
-    """Return {"text", "command", "precise"}; command is a local check to run, or None."""
+    """Return {"text", "command", "precise"}; command is a local check to run, or None.
+
+    `root` is None for a repository that is not this project: its files are not here, so nothing is looked up in them.
+    """
     evidence = evidence or ""
+    other = root is None
+    root = ROOT / ".local" / "autre-depot" if other else root
     builders = {"dependency": lambda: dependency(evidence, root),
                 "configuration": lambda: configuration(evidence, root),
                 "test": lambda: test_failure(evidence, test),
+                "unavailable": lambda: absent_log(evidence),
                 "build": lambda: build(evidence, root),
                 "deployment": lambda: deployment(evidence, root, last_healthy)}
     try:
-        found = builders[category]() if category in builders else None
+        # Tests other than pytest have their own replay command.
+        found = advise(category, evidence) if category == "test" and ".py::" not in evidence + test else None
+        found = found or (builders[category]() if category in builders else None) or advise(category, evidence)
     except OSError:
         found = None
     if not found:
-        return {"text": DESCRIPTIONS[category][1], "command": None, "precise": False}
-    return {"text": found[0], "command": found[1], "precise": True}
+        return {"text": OTHER_DELIVERY if other and category == "deployment" else DESCRIPTIONS[category][1], "command": None, "precise": False}
+    return {"text": found[0].replace(WORKFLOW, "le workflow du dépôt") if other else found[0], "command": found[1], "precise": category != "unavailable"}

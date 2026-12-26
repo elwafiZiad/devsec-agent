@@ -1,0 +1,52 @@
+{
+  "requetes": 4060391,
+  "fenetres": {
+    "apprentissage": 150129,
+    "reglage": 71307,
+    "test": 93637
+  },
+  "essais": [
+    {
+      "contamination": 0.005,
+      "reglage_signalees": 0.0029029408052505365,
+      "reglage_pire_jour": 0.0038653719242009994,
+      "sondages_vus": 0.11776061776061776
+    },
+    {
+      "contamination": 0.01,
+      "reglage_signalees": 0.008792965627498001,
+      "reglage_pire_jour": 0.013024342046169047,
+      "sondages_vus": 0.3088803088803089
+    },
+    {
+      "contamination": 0.02,
+      "reglage_signalees": 0.018651745270450305,
+      "reglage_pire_jour": 0.03125842091080571,
+      "sondages_vus": 0.5366795366795367
+    },
+    {
+      "contamination": 0.03,
+      "reglage_signalees": 0.02940805250536413,
+      "reglage_pire_jour": 0.04536063954010599,
+      "sondages_vus": 0.5405405405405406
+    },
+    {
+      "contamination": 0.05,
+      "reglage_signalees": 0.04855063317766839,
+      "reglage_pire_jour": 0.07679870654810024,
+      "sondages_vus": 1.0
+    }
+  ],
+  "contamination": 0.02,
+  "ancien_modele_v2_du_laboratoire": {
+    "fenetres_signalees": 0.7041874472697759
+  },
+  "test_final": {
+    "fenetres_signalees": 0.017567841771949123,
+    "pire_jour": 0.022977408766171076,
+    "sondages_vus": 0.4565826330532213,
+    "sondages": 714,
+    "sondages_d_au_moins_5_requetes_vus": 1.0,
+    "sondages_d_au_moins_5_requetes": 182
+  }
+}

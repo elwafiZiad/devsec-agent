@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relecture des 20 échecs CI</title>
+<style>
+:root { --encre:#1d3139; --doux:#526872; --trait:#dae3e7; --vert:#05695e; --fond:#f4f7f8; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--fond); color:var(--encre); font:16px/1.55 "Segoe UI",system-ui,sans-serif; }
+header { position:sticky; top:0; z-index:1; background:#132c34; color:#ecf7f6; padding:12px 24px; display:flex; flex-wrap:wrap; gap:12px 24px; align-items:center; }
+header h1 { font-size:18px; margin:0; } header output { margin-left:auto; font-variant-numeric:tabular-nums; }
+main { max-width:1100px; margin:0 auto; padding:24px 20px 80px; }
+.aide, .cas { background:#fff; border:1px solid var(--trait); border-radius:10px; padding:20px 24px; margin-bottom:20px; }
+h2 { font-size:19px; margin:0 0 4px; } dt { font-weight:600; margin-top:10px; } dd { margin:0; color:var(--doux); }
+.meta { margin:0 0 14px; color:var(--doux); overflow-wrap:anywhere; }
+fieldset { border:0; padding:0; margin:0 0 14px; display:flex; flex-wrap:wrap; gap:8px; } legend { font-weight:600; margin-bottom:6px; }
+fieldset label { border:1px solid #bfced1; border-radius:6px; padding:6px 12px; cursor:pointer; background:#fff; }
+fieldset label:has(input:checked) { background:#e2f3ed; border-color:var(--vert); }
+.journal { height:420px; overflow:auto; border:1px solid var(--trait); border-radius:6px; background:#fbfcfc; font:13px/1.6 Consolas,ui-monospace,monospace; }
+.journal button { display:grid; grid-template-columns:64px 1fr; width:100%; text-align:left; border:0; background:none; font:inherit; color:inherit; padding:0 10px; cursor:pointer; }
+.journal button:hover { background:#eef5f4; } .journal button[aria-pressed=true] { background:#bfe9da; font-weight:600; }
+.journal span:first-child { color:#647981; } .journal span:last-child { white-space:pre-wrap; overflow-wrap:anywhere; }
+.choix { margin:10px 0 0; } .fini h2::after { content:" · fait"; color:var(--vert); }
+button.principal { font:inherit; font-weight:600; color:#10332d; background:#94e5cb; border:0; border-radius:6px; padding:8px 16px; cursor:pointer; }
+:focus-visible { outline:3px solid #58a88a; outline-offset:1px; }
+</style>
+</head>
+<body>
+<header><h1>Relecture des 20 échecs CI</h1><output id="avancement"></output><button class="principal" id="telecharger">Télécharger mes réponses</button></header>
+<main>
+<section class="aide">
+<h2>Comment faire</h2>
+<p>Pour chaque échec, lis le journal en partant de la fin. Choisis la famille de l'erreur, puis clique sur la ligne qui énonce le mieux sa cause. Ne regarde ni le projet DevSec ni ses résultats avant d'avoir fini : on compare deux avis indépendants.</p>
+<dl id="definitions"></dl>
+<p>Un simple rappel de la commande en échec ou du code de sortie n'est pas la cause. Les réponses restent dans ce navigateur jusqu'au téléchargement.</p>
+</section>
+<div id="cas"></div>
+<p class="meta">Journaux : GHALogs, doi 10.5281/zenodo.14796970, licence CC BY-SA 4.0. Lignes raccourcies, secrets et liens masqués.</p>
+</main>
+<script type="application/json" id="donnees">__DONNEES__</script>
+<script>
+const { familles, cas } = JSON.parse(document.getElementById('donnees').textContent);
+const cle = 'devsec-relecture-ci';
+let reponses = {};
+try { reponses = JSON.parse(localStorage.getItem(cle)) || {}; } catch { /* Stockage refusé : les réponses vivent dans la page. */ }
+const creer = (nom, texte, classe) => { const e = document.createElement(nom); if (texte) e.textContent = texte; if (classe) e.className = classe; return e; };
+for (const [nom, definition] of Object.values(familles)) document.getElementById('definitions').append(creer('dt', nom), creer('dd', definition));
+function suivre() {
+  try { localStorage.setItem(cle, JSON.stringify(reponses)); } catch { /* idem */ }
+  let faits = 0;
+  for (const c of cas) {
+    const r = reponses[c.code] || {}, fini = Boolean(r.famille && (r.ligne || r.famille === 'inconnue'));
+    faits += fini;
+    document.getElementById(c.code).classList.toggle('fini', fini);
+  }
+  document.getElementById('avancement').textContent = faits + ' / ' + cas.length + ' faits';
+}
+cas.forEach((c, i) => {
+  const bloc = creer('section', '', 'cas'); bloc.id = c.code;
+  const champ = creer('fieldset'), journal = creer('div', '', 'journal'), choix = creer('p', '', 'choix');
+  champ.append(creer('legend', 'Famille de l’erreur'));
+  const noter = valeurs => { reponses[c.code] = { ...reponses[c.code], ...valeurs }; suivre(); };
+  const dire = () => { const l = (reponses[c.code] || {}).ligne; choix.textContent = l ? 'Ligne choisie : ' + l : 'Aucune ligne choisie.'; };
+  for (const [code, nom] of [...Object.entries(familles).map(([k, v]) => [k, v[0]]), ['inconnue', 'Je ne sais pas']]) {
+    const etiquette = creer('label'), radio = creer('input');
+    radio.type = 'radio'; radio.name = c.code; radio.checked = (reponses[c.code] || {}).famille === code;
+    radio.addEventListener('change', () => noter({ famille: code }));
+    etiquette.append(radio, ' ' + nom); champ.append(etiquette);
+  }
+  for (const [numero, texte] of c.lignes) {
+    const ligne = creer('button'); ligne.type = 'button';
+    ligne.append(creer('span', String(numero)), creer('span', texte));
+    ligne.setAttribute('aria-pressed', (reponses[c.code] || {}).ligne === numero);
+    ligne.addEventListener('click', () => {
+      for (const autre of journal.querySelectorAll('[aria-pressed=true]')) autre.setAttribute('aria-pressed', 'false');
+      ligne.setAttribute('aria-pressed', 'true'); noter({ ligne: numero }); dire();
+    });
+    journal.append(ligne);
+  }
+  bloc.append(creer('h2', 'Échec ' + (i + 1)), creer('p', c.depot + ' · job ' + c.job + ' · commande ' + c.commande, 'meta'), champ, journal, choix);
+  document.getElementById('cas').append(bloc);
+  journal.scrollTop = journal.scrollHeight; dire();
+});
+document.getElementById('telecharger').addEventListener('click', () => {
+  const lignes = ['cas;famille;ligne', ...cas.map(c => { const r = reponses[c.code] || {}; return [c.code, r.famille === 'inconnue' ? '' : r.famille || '', r.ligne || ''].join(';'); })];
+  const lien = creer('a'); lien.href = URL.createObjectURL(new Blob([lignes.join('\r\n') + '\r\n'], { type: 'text/csv' }));
+  lien.download = 'relecture-ci.csv'; lien.click(); URL.revokeObjectURL(lien.href);
+});
+suivre();
+</script>
+</body>
+</html>

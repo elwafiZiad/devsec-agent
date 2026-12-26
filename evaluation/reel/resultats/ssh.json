@@ -1,0 +1,19 @@
+{
+  "echecs": 778866,
+  "adresses_en_echec": 2142,
+  "connexions_acceptees": 53,
+  "incidents_R1": 5581,
+  "couples_compte_adresse": 1433,
+  "adresses_attaquantes": 2141,
+  "adresses_attaquantes_vues": 360,
+  "part_adresses_vues": 0.16814572629612332,
+  "part_tentatives_dans_une_alerte": 0.7058942103006165,
+  "part_tentatives_des_adresses_vues": 0.9290941679163499,
+  "adresses_avec_moins_de_5_essais": 320,
+  "variante_par_adresse_seule": {
+    "adresses_attaquantes_vues": 680,
+    "adresses_legitimes_signalees": 0
+  },
+  "alertes_sur_adresses_legitimes": 0,
+  "adresses_legitimes": 13
+}

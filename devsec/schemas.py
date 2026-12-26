@@ -1,6 +1,6 @@
 from datetime import datetime, timedelta, timezone
 from typing import Annotated, Literal
-from pydantic import BaseModel, ConfigDict, Field, field_validator, TypeAdapter, model_validator
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, field_validator, TypeAdapter, model_validator
 import ipaddress
 
 
@@ -128,7 +128,81 @@ class TaskAction(AuditEvent):
     result: Literal["executed", "denied"]
 
 
-event_adapter = TypeAdapter(Annotated[AuthEvent | AccessEvent | RoleChange | SensitiveAction | TaskGrant | TaskAction, Field(discriminator="event_type")])
+# Public real logs, replayed. A separate contract: nothing above is loosened for them.
+UserId = Annotated[str, Field(pattern=r"^usr-[0-9a-f]{24}$")]
+Address = Annotated[str, AfterValidator(BaseEvent.valid_ip)]
+
+
+class ReplayEvent(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    schema_version: Literal["1.0"]
+    event_id: str = Field(pattern=r"^[0-9a-f]{32}$")
+    event_time: Annotated[datetime, AfterValidator(BaseEvent.timestamp)]
+    service: str = Field(pattern=r"^(bibliotheque|serveur|compte-aws|pot-de-miel-\d{3})$")
+    environment: Literal["replay"]
+    source_ip: Address
+    synthetic: Literal[False]
+
+
+class AccessReplay(ReplayEvent):
+    source: Literal["acces-web"]
+    event_type: Literal["http.access"]
+    method: str = Field(pattern=r"^[A-Za-z0-9!#$%&'*+.^_`|~-]{1,32}$")
+    path: str = Field(max_length=2048, pattern=r"^/[^?#\x00-\x20\x7f]*$")
+    status_code: int = Field(strict=True, ge=100, le=599)
+
+
+class LoginReplay(ReplayEvent):
+    source: Literal["sshd", "panneau", "cowrie"]
+    event_type: Literal["auth.failure", "auth.success"]
+    user_id: UserId | None  # None: this log does not name the account.
+    session_id: SessionId | None = None
+    privileged: bool
+    outcome: Literal["failure", "success"]
+
+    @model_validator(mode="after")
+    def consistent_result(self):
+        if self.event_type != "auth." + self.outcome:
+            raise ValueError("Résultat incohérent")
+        return self
+
+
+class CommandReplay(ReplayEvent):
+    """A command typed in a honeypot session. Its text stays out: it may hold passwords or malicious addresses."""
+    source: Literal["cowrie"]
+    event_type: Literal["session.command"]
+    user_id: UserId
+    session_id: SessionId
+
+
+class OperationReplay(ReplayEvent):
+    source: Literal["systeme", "panneau"]
+    event_type: Literal["audit.rights_change", "audit.privileged_operation"]
+    operation: Literal["account.create", "account.update", "account.delete", "password.change", "permission.change",
+                       "site.create", "site.delete", "database.create", "database.delete", "configuration.update"]
+    source_ip: Address | None
+    # "journal": address written on the line. "session": deduced from the root session open at that time.
+    link: Literal["journal", "session"] | None
+
+    @model_validator(mode="after")
+    def linked(self):
+        if (self.source_ip is None) != (self.link is None):
+            raise ValueError("Lien incohérent avec l’adresse")
+        return self
+
+
+class ApiCallReplay(ReplayEvent):
+    source: Literal["cloudtrail"]
+    event_type: Literal["api.call"]
+    user_id: UserId
+    api: str = Field(pattern=r"^[a-z0-9.-]{1,64}:[A-Za-z0-9_]{1,128}$")
+    result: Literal["allowed", "denied", "error"]
+    sensitive: bool
+
+
+LabEvent = Annotated[AuthEvent | AccessEvent | RoleChange | SensitiveAction | TaskGrant | TaskAction, Field(discriminator="event_type")]
+RealEvent = Annotated[AccessReplay | LoginReplay | CommandReplay | OperationReplay | ApiCallReplay, Field(discriminator="event_type")]
+event_adapter = TypeAdapter(Annotated[LabEvent | RealEvent, Field(discriminator="synthetic")])
 
 
 class Batch(BaseModel):

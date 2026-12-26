@@ -1,14 +1,11 @@
-import copy
 import json
 from pathlib import Path
 import httpx
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import select, func
 from devsec.api import create_app
 from devsec.collector import Collector
 from devsec.config import password_hash
-from devsec.database import Event
 from devsec.demo import create_demo
 
 

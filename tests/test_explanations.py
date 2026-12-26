@@ -18,7 +18,7 @@ def test_local_explanation_routes(config, monkeypatch):
     evaluate(app.state.sessions)
     with app.state.sessions.begin() as db:
         db.add(CIIncident(run_id=77, attempt=1, repo="test/repo", branch="test", sha="a"*40,
-                          job="secret-branch-token", step="step", test="test", evidence="Ligne 3 · FAILED secret-token · assert 1 == 2",
+                          job="secret-branch-token", step="step", test="test", evidence="Ligne 3 · FAILED token=secret-token · assert 1 == 2",
                           updated="2026-12-01T12:00:00Z"))
         db.add(Deployment(id=4, environment="devsec-test", sha="a"*40, state="failure", updated="2026-12-01T12:00:00Z", status_id=1))
     calls = []
@@ -26,6 +26,7 @@ def test_local_explanation_routes(config, monkeypatch):
         calls.append(req)
         assert req.url.host == "127.0.0.1"
         prompt = json.loads(req.content)["prompt"]
+        # The line of a CI error goes to the local model without its secrets; accounts, addresses and job names never do.
         assert "secret-" not in prompt and "127.0.0.1" not in prompt and "usr-" not in prompt
         return httpx.Response(200, json={"done":True,"response":json.dumps({
             "resume":"Résumé", "hypothese":"À confirmer", "recommandation":"Vérifier", "references":["P1"]})})

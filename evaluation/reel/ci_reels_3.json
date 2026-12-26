@@ -1,0 +1,752 @@
+{
+ "version": "ci-reels-2026-12-25-libre",
+ "source": "GHALogs, doi 10.5281/zenodo.14796970, CC BY-SA 4.0",
+ "annotateurs": 1,
+ "protocole": "Lot failed_test (GHALogs), à partir du rang 1165, premier rang jamais lu. Les 20 premiers échecs lisibles, dans l'ordre du tirage.\nÉcartés : 1174 (journal sans ligne d'erreur), 1175, 1178, 1183 (archive de plus de 1,5 Mo, non téléchargée),\n1169 (les lignes d'erreur viennent d'une étape de cache qui n'a pas échoué : le journal seul ne dit pas quelle étape a échoué, alors que GitHub la nomme dans l'usage réel).\nCause trouvée : la ligne citée par l'agent est dans un des passages (la vraie erreur y est écrite). La famille est notée à part.\nUne seule mesure. Cibles fixées avant : 16 causes trouvées sur 20, 16 erreurs vraiment expliquées sur 20.",
+ "etiquettes_sha256": "3eb3addd2792e002c484064b9e09e3374c75534b037d3156c7a22d317d916ff7",
+ "dernier_rang_lu": 1191,
+ "code_fige": {
+  "le": "2026-12-25T17:48:03Z",
+  "fichiers": {
+   "__init__.py": "3d257fe46f3a6954edace24e61647b795e1b6e549d18de7be11dde7dfd67e0b5",
+   "anomalies.py": "7ebfd1e28b8c92b9d8a4078e90365542b2bacc37d187517ca2c9a65810157745",
+   "api.py": "f21bc0f9577c8d6a972d76f6617a42b41085cdf58f5ccf51579b35422c49acdf",
+   "blocking.py": "f21d7eed52ace5b978f0be19479d8eced3230e76421ad87019432f734a23c764",
+   "ci.py": "542d728e997311576a03027365fd7e8fd8f30b8c8112d77963ee7af56933b043",
+   "ci_advice.py": "5a9ac22e9eea3bab1a088238a99c7cb0dfed83cf227e1bd54b36beedb1c327e5",
+   "ci_corrections.py": "c8a9c2ad49d35c68e6dfb833f5b602334c4236e3586bb660e9ceaf2d2bc17032",
+   "ci_diagnosis.py": "e7a93f98fbc2366e46c745faf918bdb4ea76fbb682b06131211a9854f47d6289",
+   "ci_excerpt.py": "8f21fdb3a4a4517f9be61d1cb61e51ba5d112bec5f5988e0e2bdad87c13d33cd",
+   "ci_fixes.py": "cf955b5f0759ff751a13ded1e7427b102d0e3b11f88ee3427f91652a142c6f11",
+   "ci_meaning.py": "57dcca088066cdc44c2e73c474e7d63315fbdd4891084247a5f9746b88dc3bb2",
+   "ci_model.py": "f9bf1e561ad0b96f6945e8d2855ebcba9bc23d97caa550e8be31334004e62cf6",
+   "ci_neighbours.py": "68d4d275960f74bfbf296d936652ce3dcf719c1716a96a834e4a17fdfb8d0942",
+   "ci_packages.py": "0009efa37713168948665148dcf909afdd6ce1ab3c74dff43a23f314872063b2",
+   "ci_repository.py": "a98b66f552e958fb9ec81e834cdece5076c7de12da797e69686939f3ee6a999d",
+   "ci_signatures.py": "b8599cb31618f17fa86316bec41814373f864e0b44c3cd0848ff7d846d910d5c",
+   "ci_source.py": "23b17d0c2b0d90a5dc187762e574950ed4b889c8287dced2231cb92c13d34318",
+   "ci_text.py": "f39f4287f41cefb92aaca92269be16447bb8b367eb685365072345fda3b13b3d",
+   "ci_twins.py": "5b52148cf605e14489c5b041c8cdc86a5d59e3b8b419f58002aa08024afc711d",
+   "client.py": "bfc4e2a4f084632a359b394329521420b002495a08365ac2ffb7b3449c170f8c",
+   "collector.py": "88ebbe30c624bdf250f574af95dc5d150fc941e884e0fa17cbcfe0d59247d70b",
+   "config.py": "ba467422e92930659bfb3ccbf6216a8c9086228900eadfd8dff5c864832778cf",
+   "database.py": "608ce4a065e9cde77ddff6db09e8a324935e49eeb942c55e2ab995176a098d9a",
+   "demo.py": "8e4d4e4d3172db907415a4f37e9b94c4fcba1e7475ce2f82d349f6aa3b27f31a",
+   "denylist.py": "87c805b11346ae608b0711bdeaa5710c72fb3608523dd59101f9bdceab6d514f",
+   "deployments.py": "de56b4ad62af99cb89ab4f8ef02a0727ee8bbed375ba63b8419890452c7136cb",
+   "explanations.py": "a2647e7a840fd21247768050f88c5bcc0df240b3dc6755807d1a259395a7efef",
+   "incidents.py": "a600c6b781553a039849b5041bcce012d425c3098b13b711d50448b15c817b87",
+   "modes.py": "10d97c379e447301271ffd31e2c368fa2fc2dd39139ff728a9afb98d1b4e6eef",
+   "replay.py": "874ee37da130675296f8288b5a3247ec30b148a8d997008d9d14fa727eab07ec",
+   "reruns.py": "ef27f21d34c02bcbde1fa2f8bce6c89fe305fab359dd6514042faa15f917c6e0",
+   "rules.py": "7e1a0bf353eba63e42b30c37d14805fef558fce831773e2018da66737233f485",
+   "run.py": "50ede90356601969d9cdccb4c20b8154f379c902935a54a61b10e3d17ae0789e",
+   "schedules.py": "0779b01011f610c5b64eccc07cebc88f2f7922814fa2220d221fec49481d19cd",
+   "schemas.py": "7dbb9d2216f94448bad6e8721b93eb9409cc1ea9d5dddb8c65b6b6d17affea0b",
+   "setup.py": "3be9e5d7e0511bc4a9780dcc1bd1b81a89177a16ebfab9f91c1d32ad108d1d7a",
+   "sources.py": "18a3848517e4f2cce5d788091a1283dde5f5406f586f92c026fb02b9c99168a3",
+   "stack_setup.py": "279a2af8fedcbe25a6ef35ef934b53d4dac817dceddf7a4442884679dfcf32ae"
+  }
+ },
+ "cas": [
+  {
+   "id": "LIB-1",
+   "categories": [
+    "located",
+    "test"
+   ],
+   "rang": 1165,
+   "depot": "restic/restic",
+   "execution": "https://github.com/restic/restic/actions/runs/6738181698",
+   "date": "2023-11-02T21:12:00Z",
+   "journal": {
+    "archive": "logs/restic/restic/test_9f86/3364-1.tar.gz",
+    "position": 118297392254,
+    "taille": 148602,
+    "sha256": "c246a1242f23f29ba43a1fcc5b755f560797fea9e19c24e7d466ba46be8f99dd",
+    "fichier": "0_Analyze results.txt"
+   },
+   "job": "Analyze results",
+   "etape": {
+    "commande": "python -m normalize_needed_jobs_status \\",
+    "debut": "2023-11-02T21:11:57Z",
+    "fin": "2023-11-02T21:11:57Z",
+    "premiere_ligne": 52,
+    "derniere_ligne": 91
+   },
+   "passages": [
+    [
+     85,
+     91
+    ]
+   ],
+   "cause": "Ce job ne fait que vérifier les autres : il échoue parce que le job « test » a échoué."
+  },
+  {
+   "id": "LIB-2",
+   "categories": [
+    "dependency",
+    "located",
+    "code"
+   ],
+   "rang": 1166,
+   "depot": "mozilla/glean",
+   "execution": "https://github.com/mozilla/glean/actions/runs/6807776452",
+   "date": "2023-11-09T05:23:27Z",
+   "journal": {
+    "archive": "logs/mozilla/glean/cargo_vet_9916/711-1.tar.gz",
+    "position": 95681707792,
+    "taille": 5933,
+    "sha256": "5d938f43d144773ac8c5bb19858b1cbf6c35abda10166bc8e359e544f1d4a3aa",
+    "fichier": "0_Vet Dependencies.txt"
+   },
+   "job": "Vet Dependencies",
+   "etape": {
+    "commande": "cargo vet --locked",
+    "debut": "2023-11-09T05:23:22Z",
+    "fin": "2023-11-09T05:23:25Z",
+    "premiere_ligne": 173,
+    "derniere_ligne": 184
+   },
+   "passages": [
+    [
+     179,
+     183
+    ]
+   ],
+   "cause": "cargo vet refuse deux dépendances qui n'ont pas été vérifiées : jsonschema-valid 0.5.2 et textwrap 0.16.0 (critère safe-to-run)."
+  },
+  {
+   "id": "LIB-3",
+   "categories": [
+    "dependency"
+   ],
+   "rang": 1167,
+   "depot": "cdklabs/construct-hub",
+   "execution": "https://github.com/cdklabs/construct-hub/actions/runs/6835775044",
+   "date": "2023-11-11T18:07:06Z",
+   "journal": {
+    "archive": "logs/cdklabs/construct-hub/build_4457/3523-1.tar.gz",
+    "position": 48501898281,
+    "taille": 19197,
+    "sha256": "cbe715f10710661bd6755217638ea49532dad0df97775f3bc9d098fd1e5ad72e",
+    "fichier": "0_build.txt"
+   },
+   "job": "build",
+   "etape": {
+    "commande": "npx projen build",
+    "debut": "2023-11-11T18:06:45Z",
+    "fin": "2023-11-11T18:07:02Z",
+    "premiere_ligne": 504,
+    "derniere_ligne": 623
+   },
+   "passages": [
+    [
+     613,
+     620
+    ]
+   ],
+   "cause": "jsii charge avec require() le paquet wrap-ansi, dont la version installée est un module ES : les versions sont incompatibles."
+  },
+  {
+   "id": "LIB-4",
+   "categories": [
+    "build",
+    "configuration"
+   ],
+   "rang": 1168,
+   "depot": "podkrepi-bg/frontend",
+   "execution": "https://github.com/podkrepi-bg/frontend/actions/runs/6833801059",
+   "date": "2023-11-11T11:07:52Z",
+   "journal": {
+    "archive": "logs/podkrepi-bg/frontend/Check_PR_6d45/1032-1.tar.gz",
+    "position": 109265099646,
+    "taille": 313189,
+    "sha256": "7fb262857f74cf9123c12b947a2184516e710b176ec9e8bf41fa82bdc40d3fc3",
+    "fichier": "0_Tests  Build and scan maintenance container image.txt"
+   },
+   "job": "Tests  Build and scan maintenance container image",
+   "etape": {
+    "commande": "docker/build-push-action@v5",
+    "debut": "2023-11-11T11:00:04Z",
+    "fin": "2023-11-11T11:00:06Z",
+    "premiere_ligne": 149,
+    "derniere_ligne": 272
+   },
+   "passages": [
+    [
+     266,
+     266
+    ],
+    [
+     271,
+     272
+    ]
+   ],
+   "cause": "Docker ne trouve pas la référence refs/pull/1664/merge dans le dépôt : le contexte de construction ne peut pas être lu."
+  },
+  {
+   "id": "LIB-5",
+   "categories": [
+    "test"
+   ],
+   "rang": 1170,
+   "depot": "kunitoki/LuaBridge3",
+   "execution": "https://github.com/kunitoki/LuaBridge3/actions/runs/6363186427",
+   "date": "2023-09-30T13:52:19Z",
+   "journal": {
+    "archive": "logs/kunitoki/LuaBridge3/Build_Windows_c19b/519-1.tar.gz",
+    "position": 85329522364,
+    "taille": 94286,
+    "sha256": "735b49086795b9efec51dc57f255c12bde79a0571d90fd1eb53780da113cafaf",
+    "fichier": "1_build.txt"
+   },
+   "job": "build",
+   "etape": {
+    "commande": "./LuaBridgeTests51.exe",
+    "debut": "2023-09-30T13:52:14Z",
+    "fin": "2023-09-30T13:52:15Z",
+    "premiere_ligne": 1898,
+    "derniere_ligne": 3767
+   },
+   "passages": [
+    [
+     2159,
+     2162
+    ],
+    [
+     3763,
+     3766
+    ]
+   ],
+   "cause": "Le test ClassProperties.FieldPointersNonRegistered échoue : une exception est attendue et rien n'est levé."
+  },
+  {
+   "id": "LIB-6",
+   "categories": [
+    "code"
+   ],
+   "rang": 1171,
+   "depot": "neutrinolabs/xrdp",
+   "execution": "https://github.com/neutrinolabs/xrdp/actions/runs/6679088370",
+   "date": "2023-10-28T20:44:19Z",
+   "journal": {
+    "archive": "logs/neutrinolabs/xrdp/build_and_test_bf59/1599-1.tar.gz",
+    "position": 98112335450,
+    "taille": 783754,
+    "sha256": "8b7010e22cf51b90d43b1fde546bc99f01c5535d31cc285083709944b8fd394a",
+    "fichier": "3_max features with gcc.txt"
+   },
+   "job": "max features with gcc",
+   "etape": {
+    "commande": "make distcheck -j $(nproc)",
+    "debut": "2023-10-28T20:36:21Z",
+    "fin": "2023-10-28T20:36:50Z",
+    "premiere_ligne": 2451,
+    "derniere_ligne": 3427
+   },
+   "passages": [
+    [
+     3408,
+     3415
+    ]
+   ],
+   "cause": "painter_utils.c définit do_rop et pixel_convert sans prototype déclaré, et gcc traite cet avertissement comme une erreur (-Werror)."
+  },
+  {
+   "id": "LIB-7",
+   "categories": [
+    "test"
+   ],
+   "rang": 1172,
+   "depot": "watir/watir",
+   "execution": "https://github.com/watir/watir/actions/runs/5764112655",
+   "date": "2023-08-04T16:35:18Z",
+   "journal": {
+    "archive": "logs/watir/watir/Edge_Tests_4a94/129-1.tar.gz",
+    "position": 137799567619,
+    "taille": 367382,
+    "sha256": "4937dd1bba871c5fea8d52950bc7f6883e8a1136261288c3727bd7b978db243a",
+    "fichier": "1_Local Tests (macos-latest, 3).txt"
+   },
+   "job": "Local Tests (macos-latest, 3)",
+   "etape": {
+    "commande": "bundle exec rake spec:edge",
+    "debut": "2023-08-04T16:22:35Z",
+    "fin": "2023-08-04T16:35:11Z",
+    "premiere_ligne": 696,
+    "derniere_ligne": 3405
+   },
+   "passages": [
+    [
+     3391,
+     3395
+    ],
+    [
+     3398,
+     3402
+    ]
+   ],
+   "cause": "Le test browser_spec.rb:427 était marqué comme devant échouer et il réussit maintenant : la marque « guard » n'est plus à sa place."
+  },
+  {
+   "id": "LIB-8",
+   "categories": [
+    "code",
+    "dependency"
+   ],
+   "rang": 1173,
+   "depot": "ardatan/graphql-tools",
+   "execution": "https://github.com/ardatan/graphql-tools/actions/runs/6824387135",
+   "date": "2023-11-10T12:05:37Z",
+   "journal": {
+    "archive": "logs/ardatan/graphql-tools/Tests_e5c9/10321-1.tar.gz",
+    "position": 38983293036,
+    "taille": 749771,
+    "sha256": "8d28e4a3b35f9d68e0e681acfddac82cc846a7aa9cc519786176263a3b20cb56",
+    "fichier": "0_Type Check on GraphQL v15.txt"
+   },
+   "job": "Type Check on GraphQL v15",
+   "etape": {
+    "commande": "yarn ts:check",
+    "debut": "2023-11-10T11:46:38Z",
+    "fin": "2023-11-10T11:46:47Z",
+    "premiere_ligne": 294,
+    "derniere_ligne": 307
+   },
+   "passages": [
+    [
+     304,
+     304
+    ]
+   ],
+   "cause": "types.ts importe ConstDirectiveNode, que le paquet graphql installé (version 15) n'exporte pas."
+  },
+  {
+   "id": "LIB-9",
+   "categories": [
+    "located",
+    "configuration",
+    "deployment",
+    "code"
+   ],
+   "rang": 1176,
+   "depot": "CloudSnorkel/cdk-github-runners",
+   "execution": "https://github.com/CloudSnorkel/cdk-github-runners/actions/runs/6185655245",
+   "date": "2023-09-14T12:50:42Z",
+   "journal": {
+    "archive": "logs/CloudSnorkel/cdk-github-runners/update_snapshot_e146/107-1.tar.gz",
+    "position": 4678878533,
+    "taille": 23632,
+    "sha256": "f987ba1214da3594332332bb2a090bca374520c60aecc9a78a84d044eb84d480",
+    "fichier": "1_on-failure (1).txt"
+   },
+   "job": "on-failure (1)",
+   "etape": {
+    "commande": "git checkout hotfix/updated-permissions",
+    "debut": "2023-09-14T12:50:36Z",
+    "fin": "2023-09-14T12:50:36Z",
+    "premiere_ligne": 828,
+    "derniere_ligne": 835
+   },
+   "passages": [
+    [
+     834,
+     834
+    ]
+   ],
+   "cause": "La branche hotfix/updated-permissions n'existe pas dans la copie du dépôt : git checkout échoue."
+  },
+  {
+   "id": "LIB-10",
+   "categories": [
+    "test",
+    "configuration"
+   ],
+   "rang": 1177,
+   "depot": "sparckles/Robyn",
+   "execution": "https://github.com/sparckles/Robyn/actions/runs/6513317811",
+   "date": "2023-10-13T22:33:36Z",
+   "journal": {
+    "archive": "logs/sparckles/Robyn/Python_Continuous_integration_1cf3/1593-1.tar.gz",
+    "position": 126129152173,
+    "taille": 520903,
+    "sha256": "537fad88476a54847bb200031582cbb42ecdaae835e229798698bae72dec1166",
+    "fichier": "9_macos tests with python 3.8.txt"
+   },
+   "job": "macos tests with python 3.8",
+   "etape": {
+    "commande": "pytest",
+    "debut": "2023-10-13T22:26:00Z",
+    "fin": "2023-10-13T22:26:07Z",
+    "premiere_ligne": 1187,
+    "derniere_ligne": 1350
+   },
+   "passages": [
+    [
+     1348,
+     1349
+    ]
+   ],
+   "cause": "Le test test_global_index_request est en erreur : un nom de machine ne peut pas être résolu (gaierror) sur macOS."
+  },
+  {
+   "id": "LIB-11",
+   "categories": [
+    "deployment",
+    "configuration"
+   ],
+   "rang": 1179,
+   "depot": "python-lsp/python-lsp-server",
+   "execution": "https://github.com/python-lsp/python-lsp-server/actions/runs/6421851802",
+   "date": "2023-10-05T16:34:10Z",
+   "journal": {
+    "archive": "logs/python-lsp/python-lsp-server/PyLS_Release_9a71/23-1.tar.gz",
+    "position": 113208828159,
+    "taille": 35832,
+    "sha256": "eb60a33da288319694ff5bbc7c10ec41cad4bc24130f0935a1c46c0c7e3ff848",
+    "fichier": "1_Linux Py3.8.txt"
+   },
+   "job": "Linux Py3.8",
+   "etape": {
+    "commande": "python setup.py bdist_wheel --universal",
+    "debut": "2023-10-05T16:34:02Z",
+    "fin": "2023-10-05T16:34:04Z",
+    "premiere_ligne": 836,
+    "derniere_ligne": 1142
+   },
+   "passages": [
+    [
+     1138,
+     1141
+    ]
+   ],
+   "cause": "PyPI refuse l'envoi (403) : l'identifiant de publication est absent ou n'est pas valable."
+  },
+  {
+   "id": "LIB-12",
+   "categories": [
+    "located",
+    "configuration",
+    "code"
+   ],
+   "rang": 1180,
+   "depot": "ParabolInc/parabol",
+   "execution": "https://github.com/ParabolInc/parabol/actions/runs/6504184952",
+   "date": "2023-10-13T04:57:31Z",
+   "journal": {
+    "archive": "logs/ParabolInc/parabol/Validate_PR_Title_8931/6992-1.tar.gz",
+    "position": 18991040962,
+    "taille": 2397,
+    "sha256": "899f73556176e8af788001ccb3b07d68a64a86acde44c0c0fa744f957c6517ca",
+    "fichier": "1_Validate PR title.txt"
+   },
+   "job": "Validate PR title",
+   "etape": {
+    "commande": "amannn/action-semantic-pull-request@v4",
+    "debut": "2023-10-13T04:57:26Z",
+    "fin": "2023-10-13T04:57:27Z",
+    "premiere_ligne": 42,
+    "derniere_ligne": 63
+   },
+   "passages": [
+    [
+     50,
+     50
+    ]
+   ],
+   "cause": "Le titre de la pull request n'a pas le préfixe de type attendu (fix:, feat:, …)."
+  },
+  {
+   "id": "LIB-13",
+   "categories": [
+    "deployment",
+    "configuration",
+    "located"
+   ],
+   "rang": 1181,
+   "depot": "altive/flutter_app_template",
+   "execution": "https://github.com/altive/flutter_app_template/actions/runs/5957843746",
+   "date": "2023-08-24T00:19:12Z",
+   "journal": {
+    "archive": "logs/altive/flutter_app_template/Create_release_pull_request_ba3f/51-1.tar.gz",
+    "position": 33036371591,
+    "taille": 58013,
+    "sha256": "409044ba01867d4dc0b3840b223c60a62c79ac6e68e0a6c017fce82064e6653e",
+    "fichier": "1_create  Create Pull-Request for release.txt"
+   },
+   "job": "create  Create Pull-Request for release",
+   "etape": {
+    "commande": "gh pr create -B $GITHUB_REF -t release/1.0.0 -b \"\" -a $GITHUB_ACTOR -H release/1.0.0",
+    "debut": "2023-08-24T00:19:07Z",
+    "fin": "2023-08-24T00:19:09Z",
+    "premiere_ligne": 538,
+    "derniere_ligne": 547
+   },
+   "passages": [
+    [
+     546,
+     546
+    ]
+   ],
+   "cause": "Une pull request existe déjà pour la branche release/1.0.0."
+  },
+  {
+   "id": "LIB-14",
+   "categories": [
+    "code",
+    "dependency"
+   ],
+   "rang": 1182,
+   "depot": "pingcap/tidb",
+   "execution": "https://github.com/pingcap/tidb/actions/runs/6833405521",
+   "date": "2023-11-11T09:32:00Z",
+   "journal": {
+    "archive": "logs/pingcap/tidb/BR_Lightning_2434/10845-1.tar.gz",
+    "position": 108331843896,
+    "taille": 25800,
+    "sha256": "53522f23ccb02fef54fa9a55ef13860b46d559a7d74d685062b11c005e9db5ab",
+    "fichier": "0_Compile for Windows job.txt"
+   },
+   "job": "Compile for Windows job",
+   "etape": {
+    "commande": "make build_tools",
+    "debut": "2023-11-11T09:25:24Z",
+    "fin": "2023-11-11T09:31:55Z",
+    "premiere_ligne": 585,
+    "derniere_ligne": 757
+   },
+   "passages": [
+    [
+     745,
+     754
+    ]
+   ],
+   "cause": "L'édition de liens échoue avec gcc 12 (mingw64) : le symbole __imp___iob_func, demandé par le code cgo de Go 1.19.13, est introuvable."
+  },
+  {
+   "id": "LIB-15",
+   "categories": [
+    "located",
+    "code"
+   ],
+   "rang": 1184,
+   "depot": "Gallopsled/pwntools",
+   "execution": "https://github.com/Gallopsled/pwntools/actions/runs/6328637864",
+   "date": "2023-09-27T16:15:51Z",
+   "journal": {
+    "archive": "logs/Gallopsled/pwntools/Changelog_ead0/1703-1.tar.gz",
+    "position": 8565977834,
+    "taille": 6525,
+    "sha256": "8844023cb448ee53dc9d5f6a12af8668790b5fc9763d6afe2fba178eecdf7493",
+    "fichier": "1_check (ubuntu-latest).txt"
+   },
+   "job": "check (ubuntu-latest)",
+   "etape": {
+    "commande": "if git log --stat ${GITHUB_BASE}..HEAD | grep CHANGELOG.md; then",
+    "debut": "2023-09-27T16:15:47Z",
+    "fin": "2023-09-27T16:15:47Z",
+    "premiere_ligne": 239,
+    "derniere_ligne": 256
+   },
+   "passages": [
+    [
+     254,
+     255
+    ]
+   ],
+   "cause": "Le code de pwnlib a changé sans que CHANGELOG.md soit mis à jour : le contrôle l'exige."
+  },
+  {
+   "id": "LIB-16",
+   "categories": [
+    "code",
+    "located"
+   ],
+   "rang": 1185,
+   "depot": "Kas-tle/java2bedrock.sh",
+   "execution": "https://github.com/Kas-tle/java2bedrock.sh/actions/runs/6492909153",
+   "date": "2023-10-12T08:02:40Z",
+   "journal": {
+    "archive": "logs/Kas-tle/java2bedrock.sh/Conversion_Request_ca95/13986-1.tar.gz",
+    "position": 11741624986,
+    "taille": 215716,
+    "sha256": "28018336c35a0abca9aa4286a2762e377440e0347826c8ffae4f9b2d3e0eb7b1",
+    "fichier": "1_convert-pack.txt"
+   },
+   "job": "convert-pack",
+   "etape": {
+    "commande": "mkdir -p staging",
+    "debut": "2023-10-12T08:02:17Z",
+    "fin": "2023-10-12T08:02:20Z",
+    "premiere_ligne": 7037,
+    "derniere_ligne": 7188
+   },
+   "passages": [
+    [
+     7146,
+     7147
+    ]
+   ],
+   "cause": "Le fichier assets/minecraft/models/item/empty2.json n'est pas un JSON valable (ligne 989, colonne 9)."
+  },
+  {
+   "id": "LIB-17",
+   "categories": [
+    "configuration",
+    "deployment",
+    "located"
+   ],
+   "rang": 1186,
+   "depot": "dbt-labs/dbt-docs",
+   "execution": "https://github.com/dbt-labs/dbt-docs/actions/runs/6698773730",
+   "date": "2023-10-30T21:11:28Z",
+   "journal": {
+    "archive": "logs/dbt-labs/dbt-docs/Update_Triage_Label_24aa/175-1.tar.gz",
+    "position": 55018520837,
+    "taille": 3691,
+    "sha256": "0ceb60330b8353f141bb8b608f70caef2d22b8700e77ad25e9518a564c3d0b9b",
+    "fichier": "0_triage_label  triage_label.txt"
+   },
+   "job": "triage_label  triage_label",
+   "etape": {
+    "commande": "actions/github-script@v6",
+    "debut": "2023-10-30T21:11:19Z",
+    "fin": "2023-10-30T21:11:20Z",
+    "premiere_ligne": 55,
+    "derniere_ligne": 121
+   },
+   "passages": [
+    [
+     71,
+     74
+    ],
+    [
+     121,
+     121
+    ]
+   ],
+   "cause": "L'action veut retirer l'étiquette awaiting_response, que le ticket ne porte pas : GitHub répond 404."
+  },
+  {
+   "id": "LIB-18",
+   "categories": [
+    "test"
+   ],
+   "rang": 1187,
+   "depot": "jpadilla/pyjwt",
+   "execution": "https://github.com/jpadilla/pyjwt/actions/runs/6821538768",
+   "date": "2023-11-10T06:30:22Z",
+   "journal": {
+    "archive": "logs/jpadilla/pyjwt/CI_fe8e/877-1.tar.gz",
+    "position": 81162561759,
+    "taille": 244324,
+    "sha256": "280b3be892a5317e92a63966a9b265b8fcb8f5c3ced22c63f07c4f47c1e6b3e1",
+    "fichier": "0_Python 3.8 on ubuntu-latest.txt"
+   },
+   "job": "Python 3.8 on ubuntu-latest",
+   "etape": {
+    "commande": "python -m tox",
+    "debut": "2023-11-10T06:28:53Z",
+    "fin": "2023-11-10T06:29:23Z",
+    "premiere_ligne": 238,
+    "derniere_ligne": 802
+   },
+   "passages": [
+    [
+     360,
+     362
+    ],
+    [
+     467,
+     468
+    ],
+    [
+     573,
+     575
+    ],
+    [
+     580,
+     581
+    ],
+    [
+     686,
+     688
+    ],
+    [
+     793,
+     794
+    ]
+   ],
+   "cause": "Le test test_raise_exception_token_with_aud_none_and_without_audience attend MissingRequiredClaimError et reçoit InvalidAudienceError."
+  },
+  {
+   "id": "LIB-19",
+   "categories": [
+    "code"
+   ],
+   "rang": 1188,
+   "depot": "FlaxEngine/FlaxEngine",
+   "execution": "https://github.com/FlaxEngine/FlaxEngine/actions/runs/6509425985",
+   "date": "2023-10-13T14:38:37Z",
+   "journal": {
+    "archive": "logs/FlaxEngine/FlaxEngine/Build_iOS_89ff/870-1.tar.gz",
+    "position": 7956887417,
+    "taille": 44913,
+    "sha256": "17ec4a1de559b4c7daa70ce4194f47d53055f62438f34830c8a9a6826ac82855",
+    "fichier": "1_Game (iOS, Release ARM64).txt"
+   },
+   "job": "Game (iOS, Release ARM64)",
+   "etape": {
+    "commande": "./Development/Scripts/Mac/CallBuildTool.sh -build -log -arch=ARM64 -platform=iOS -configuration=Release -buildtargets=FlaxGame",
+    "debut": "2023-10-13T14:30:49Z",
+    "fin": "2023-10-13T14:38:29Z",
+    "premiere_ligne": 926,
+    "derniere_ligne": 1438
+   },
+   "passages": [
+    [
+     1295,
+     1319
+    ]
+   ],
+   "cause": "AppleFileSystem.cpp emploie le modèle Array sans tous ses paramètres : quatre erreurs de compilation."
+  },
+  {
+   "id": "LIB-20",
+   "categories": [
+    "located",
+    "configuration",
+    "dependency"
+   ],
+   "rang": 1189,
+   "depot": "nextcloud/end_to_end_encryption",
+   "execution": "https://github.com/nextcloud/end_to_end_encryption/actions/runs/6601226901",
+   "date": "2023-10-22T03:06:54Z",
+   "journal": {
+    "archive": "logs/nextcloud/end_to_end_encryption/Npm_audit_fix_and_compile_6d09/23-1.tar.gz",
+    "position": 98790662536,
+    "taille": 218902,
+    "sha256": "3ee4ada49c5722cd9e01860631d9958b6dcb0d013d3b407b1bab28e37f76a36e",
+    "fichier": "0_npm-audit-fix-main.txt"
+   },
+   "job": "npm-audit-fix-main",
+   "etape": {
+    "commande": "actions/checkout@8e5e7e5ab8b370d6c329ec480221332ada57f0ab",
+    "debut": "2023-10-22T03:04:42Z",
+    "fin": "2023-10-22T03:05:16Z",
+    "premiere_ligne": 33,
+    "derniere_ligne": 89
+   },
+   "passages": [],
+   "cause": "Pendant actions/checkout, git ne parvient pas, trois fois de suite, à récupérer les branches main* du dépôt. Le journal ne donne pas la raison.",
+   "passages_avant_correction": [
+    [
+     82,
+     89
+    ]
+   ],
+   "correction": "Fait après la mesure, au détriment de l'agent : le passage noté ne contenait que le rappel de la commande, ce que la règle des jeux précédents ne compte pas. Le journal ne donne pas la cause."
+  }
+ ]
+}

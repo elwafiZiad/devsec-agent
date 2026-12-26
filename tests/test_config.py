@@ -50,3 +50,16 @@ def test_custom_database_address_is_left_alone(folders):
     (folders / ".local" / "config.json").write_text(json.dumps(data), encoding="utf-8")
     assert config_module.initialize() is None
     assert stored(folders)["postgres_url"].endswith("@db.lab.test:55432/devsec")
+
+
+def test_older_installation_gains_the_action_key_once(folders):
+    config_module.initialize()
+    data = stored(folders)
+    created = data.pop("action_token"), data.pop("client_url")
+    (folders / ".local" / "config.json").write_text(json.dumps(data), encoding="utf-8")
+
+    assert config_module.initialize() == "upgraded"
+    upgraded = stored(folders)
+    assert upgraded["action_token"] not in (created[0], upgraded["collector_token"]) and upgraded["client_url"] == created[1]
+    assert {key: upgraded[key] for key in data} == data
+    assert config_module.initialize() is None

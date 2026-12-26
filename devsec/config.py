@@ -23,17 +23,24 @@ def settings():
     config = json.loads(path.read_text(encoding="utf-8"))
     if os.environ.get("DEVSEC_STACK") == "1":
         config["database_url"] = make_url(config["postgres_url"]).set(host="db", port=5432).render_as_string(hide_password=False)
-    for field in ("api_url", "demo_url"):
-        config[field] = os.environ.get("DEVSEC_" + field.upper(), config[field])
+    for field in ("api_url", "demo_url", "client_url"):
+        config[field] = os.environ.get("DEVSEC_" + field.upper(), config.get(field, ""))
     config["database_url"] = os.environ.get("DATABASE_URL", config["database_url"])
+    # Set by devsec.run only: without a supervisor (Docker stack), the page offers no change of mode.
+    config["switch_file"], config["notice"] = os.environ.get("DEVSEC_SWITCH_FILE", ""), os.environ.get("DEVSEC_NOTICE", "")
     return config
 
 
+def action_settings():
+    """Key of the actions, distinct from the collector's, and address of the test client."""
+    return {"action_token": secrets.token_urlsafe(32), "client_url": "http://127.0.0.1:8012"}
+
+
 def operator_account():
-    """Read-and-analyse account: it consults incidents but cannot decide actions."""
+    """Read-and-analyse account: it classifies incidents but cannot approve actions."""
     password, salt = secrets.token_urlsafe(16), secrets.token_hex(16)
     fields = {"operator_username": "operateur", "operator_salt": salt, "operator_hash": password_hash(password, salt)}
-    access = f"- Compte opérateur (consultation, sans décision) : operateur / `{password}`\n"
+    access = f"- Compte opérateur (consultation et classement des incidents, sans accord d’action) : operateur / `{password}`\n"
     return fields, access
 
 
@@ -59,6 +66,10 @@ def initialize():
             # 55432 falls in Windows' dynamic range, where Hyper-V/WSL reservations refuse the bind.
             data["postgres_url"] = postgres.set(port=POSTGRES_PORT).render_as_string(hide_password=False)
             changed = True
+        if "action_token" not in data:
+            # Installation from before the blocks.
+            data.update(action_settings())
+            changed = True
         if not changed:
             return None
         path.write_text(json.dumps(data, indent=2), encoding="utf-8")
@@ -72,7 +83,7 @@ def initialize():
         "postgres_url": f"postgresql+psycopg://devsec:{dbpass}@127.0.0.1:{POSTGRES_PORT}/devsec",
         "admin_username": "admin", "password_salt": salt,
         "password_hash": password_hash(password, salt), **operator,
-        "collector_token": secrets.token_urlsafe(32),
+        "collector_token": secrets.token_urlsafe(32), **action_settings(),
         "pseudonym_key": secrets.token_hex(32),
         "api_url": "http://127.0.0.1:8010",
         "demo_url": "http://127.0.0.1:8011",
@@ -85,9 +96,10 @@ def initialize():
         "# Accès au laboratoire local\n\n"
         "Ces identifiants sont propres à cette installation. Ne pas les publier.\n\n"
         "- Tableau de bord : http://127.0.0.1:8010\n"
-        f"- Compte mainteneur (seul autorisé à décider d’une relance) : admin / `{password}`\n"
+        f"- Compte mainteneur (seul autorisé à approuver une relance ou un blocage) : admin / `{password}`\n"
         f"{operator_access}\n"
         "- Application observée : http://127.0.0.1:8011\n"
+        "- Poste client de test : http://127.0.0.1:8012\n"
         "- Compte fictif de démonstration : `etudiant` / `demo-lab`\n",
         encoding="utf-8",
     )
